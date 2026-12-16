@@ -1,0 +1,26 @@
+{
+  "name": "云野列车",
+  "short_name": "云野列车",
+  "lang": "zh-CN",
+  "description": "沿无尽双线铁路驾驶列车，遇到岔道时，自由决定下一站。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#102734",
+  "theme_color": "#102734",
+  "icons": [
+    {
+      "src": "./rail-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./rail-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}

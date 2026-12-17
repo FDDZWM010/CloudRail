@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>云野列车 Ⅹ · 山海行</title>
+<title>云野列车 Ⅺ · 大地与人间</title>
 <meta name="theme-color" content="#102734">
-<meta name="description" content="从站台出发，沿山绕行或乘高铁跨谷穿隧，在无尽的旅途中选择下一站。">
+<meta name="description" content="沿河谷穿过乡间和大都会，跨越雨影里的荒漠，穿行于冰川峡湾与热带季风林间。">
 <meta name="apple-mobile-web-app-title" content="云野列车">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -634,6 +634,19 @@ article summary{cursor:pointer;color:var(--ice);font-size:13px;margin:8px 0}
 #former10{margin-top:10px;min-height:44px;width:100%;color:#ffdb95;background:#ffca7015;border-radius:9px}
 @media(max-width:480px){#profile10{font-size:11px}}
 
+</style><style>#tabs11{margin:12px 0 0;display:flex;gap:4px;background:#071c29a8;border-radius:11px;padding:4px}
+#tabs11[hidden],#profile10[hidden],#relief11[hidden]{display:none!important}
+#tabs11 button{flex:1;border-radius:8px;background:transparent;color:#a8c8d4;font:600 13px/1.32 system-ui;min-height:37px;padding:4px 2px;font-variant-numeric:tabular-nums}
+#tabs11 button[aria-pressed=true]{color:#c6f7e9;background:#205150;box-shadow:0 0 0 1px #90eee538 inset}
+#relief11{margin:6px 0 0;background:#0b2230;border-radius:9px;padding:10px 10px 8px}
+#relief11 svg{display:block;width:100%;height:auto;max-height:142px;margin:0 0 5px}
+.ecoNames11{color:#ebd6a4;font-size:13px;font-weight:600;line-height:1.55;word-break:keep-all}
+.ecoNames11 em{font-style:normal;color:#8fb1bd;padding:0 2px}
+.ecoLegend11{display:flex;justify-content:space-between;gap:4px;font-size:12px;color:#c6dce1}
+.ecoLegend11 i{display:inline-block;width:8px;height:8px;background:#ffe1ad;border-radius:1px}
+@media(max-width:575px){.ecoNames11,#tabs11 button{font-size:12px}.ecoLegend11{font-size:11px}}
+@media(pointer:coarse){#tabs11 button{min-height:43px}}
+
 </style></head>
 <body>
 <canvas id="world" aria-label="列车与沿途风景"></canvas><canvas id="glass" aria-label="拖动观察，双击复位"></canvas>
@@ -687,8 +700,8 @@ article summary{cursor:pointer;color:var(--ice);font-size:13px;margin:8px 0}
 </div>
 </div>
 <div id="dialog" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading">
-<header class="row apart"><div><h1 id="heading">云野列车 Ⅹ</h1><p id="trainInfo" class="minor"></p></div><span data-ic="train"></span></header>
-<div id="journal"><div id="landDetails"></div><div class="row apart"><div id="result"></div><small id="journeylog"></small></div><div id="stops"></div><div id="profile10" aria-label="前方平面线形示意"></div><button id="former10" hidden>接续第九版行程</button></div>
+<header class="row apart"><div><h1 id="heading">云野列车 Ⅺ</h1><p id="trainInfo" class="minor"></p></div><span data-ic="train"></span></header>
+<div id="journal"><div id="landDetails"></div><div class="row apart"><div id="result"></div><small id="journeylog"></small></div><div id="stops"></div><div id="tabs11"><button type="button" id="wide11" aria-controls="relief11">沿线地理 · 36 km</button><button type="button" id="local11" aria-controls="profile10">前方弯道 · 3.6 km</button></div><div id="relief11" aria-label="沿线地理纵览"></div><div id="profile10" aria-label="前方平面线形示意"></div><button id="former10" hidden>接续旧版行程</button></div>
 <section id="hubPlan8" aria-label="线路预选" hidden>
   <button type="button" id="planToggle8" aria-expanded="false" aria-controls="planBody8">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
@@ -739,7 +752,7 @@ article summary{cursor:pointer;color:var(--ice);font-size:13px;margin:8px 0}
  <div class="runCaption9"><h2>主题线路</h2><span id="routeHeight9"></span></div>
  <div class="pair9">
  <label><small>选择行程</small><select id="tripMode9" aria-label="选择行程">
- <option value="mountain">山腰慢车 · 连续弯道</option><option value="ridge">穿岭高铁 · 桥隧直通</option><option value="hsr">高普同站 · 50 站台面</option><option value="pair">高普邻站 · 双站房</option><option value="express">高铁专站 · 城际快车</option>
+ <option value="basin">江河入城 · 城郊渐变</option><option value="frontier">内陆长途 · 穿越荒原</option><option value="monsoon">潮汐雨林 · 红树林</option><option value="fjord">极北航道 · 冰蚀峡湾</option><option value="rift">稀树草原 · 季风边界</option><option value="mountain">山腰慢车 · 连续弯道</option><option value="ridge">穿岭高铁 · 桥隧直通</option><option value="hsr">高普同站 · 50 站台面</option><option value="pair">高普邻站 · 双站房</option><option value="express">高铁专站 · 城际快车</option>
  <option value="night">夜行货列 · 城市高架</option><option value="metro">穿城铁路 · 地下枢纽</option><option value="rural">乡间慢车 · 小站渡线</option><option value="pass">雪岭长坡 · 高原下行</option><option value="gorge">云峡飞桥 · 渡江入山</option></select></label>
  <label><small>城市风格</small><select id="cityStyle9" aria-label="城市风格">
  <option value="-1">沿线随机</option><option value="0">上海 · 滨江</option><option value="1">重庆 · 山城</option><option value="2">纽约 · 街谷</option>
@@ -3376,8 +3389,8 @@ const span=3456,stationPitch=1500
 // 世界生成与线路等级。城市采用轨道走廊的种子，不因转动镜头而改名或换风格。
 const stops9=['','村落','乡野','镇区','小城','大城','都会']
 const styles9=['海派滨江','山城层台','摩天街谷','西岸棕榈','北方中轴','南部商都','红砖港湾']
-const modes9={mountain:['passenger',12],ridge:['hsr',12],hsr:['hsr',4],pair:['hsr',4],express:['hsr',4],metro:['passenger',4],night:['coal',4],rural:['passenger',1],pass:['passenger',3],gorge:['passenger',6]}
-const entry9=(/[?&]start=(mountain|ridge|hsr|pair|express|metro|night|rural|pass|gorge)(?:&|$)/.exec(typeof location==='undefined'?'':location.search||'')||[])[1]||''
+const modes9={basin:['passenger',1],frontier:['hsr',13],monsoon:['passenger',14],fjord:['passenger',11],rift:['passenger',13],mountain:['passenger',12],ridge:['hsr',12],hsr:['hsr',4],pair:['hsr',4],express:['hsr',4],metro:['passenger',4],night:['coal',4],rural:['passenger',1],pass:['passenger',3],gorge:['passenger',6]}
+const entry9=(/[?&]start=(basin|frontier|monsoon|fjord|rift|mountain|ridge|hsr|pair|express|metro|night|rural|pass|gorge)(?:&|$)/.exec(typeof location==='undefined'?'':location.search||'')||[])[1]||''
 const initialStyle9=Number((/[?&]style=([0-6])(?:&|$)/.exec(typeof location==='undefined'?'':location.search||'')||[])[1]??-1)
 const yardEntry9=['hsr','pair','express'].includes(entry9)&&/[?&]view=yard(?:&|$)/.test(typeof location==='undefined'?'':location.search||'')
 let journey9={mode:'',style:-1},launch9=null
@@ -3388,12 +3401,14 @@ function setup9(q){
  if(i===1&&fastJourney9()&&q.urban8&&q.urban8.from===0)q.independent=q.fork=false
 }
 function urbanMode9(q){
+ if(earth11())return q.urban8?.power11||0
  if(!q.urban8)return 0
  let u=q.urban8
  // 同一城市跨多个车站保留同一规模。仅在大城和都会的中大型地面站安排并场。
  return u.from===0?6:u.size>=4?6:u.size===3?5+(hash(u.salt+34)>.6):hash(u.salt+317)>.58?5:4
 }
 function placeData9(q){
+ if(earth11())return q.place9||(q.place9=placeEarth11(q))
  if(q.place9)return q.place9
  const u=q.urban8,style=u?.from===0&&journey9.style>=0?journey9.style:floor(hash((u?.salt??q.salt)+4297+121*(u?.from??q.id))*7)
  const level=u?urbanMode9(q):q.id<0?0:q.level<3?1+(hash(q.salt+77+q.id*4016)>.63?1:0):q.level===3?2+(hash(q.salt+1001*q.id)>.27?1:0):3
@@ -3402,6 +3417,7 @@ function placeData9(q){
 }
 const wilderness9=Object.freeze({level:0,style:0,name:'郊野'})
 function settlement9(d){
+ if(earth11())return settlementEarth11(d)
  const c=cityAt8(d)
  if(c&&c.density>.045)return placeData9(knot(c.i))
  const q=knot(floor(d/span))
@@ -3497,6 +3513,14 @@ const seedURL10=(/[?&]seed=(\d{1,10})(?:&|$)/.exec(query10)||[])[1]
 const levelURL10=+((/[?&]level=([1-6])(?:&|$)/.exec(query10)||[])[1]||0)
 function firstLevel10(){
  if(journey9.level>0)return journey9.level
+ if(earth11()){
+  const f=({basin:2,frontier:1,monsoon:2,fjord:1,rift:2})[journey9.mode]
+  if(f)return f
+  if(!journey9.mode&&starting7==='auto'&&firstLand!==4&&(firstLand>=0||journey9.eco11)){
+   const k=env11[journey9.eco11||landEco11[firstLand]]
+   return k[8]<.36?1+floor(hash(seed+335)*1.37):1+floor(hash(seed+337)*(k[8]>.72?4:3))
+  }
+ }
  const m=journey9.mode
  if(fastJourney9()||m==='night'||m==='metro')return 6
  if(m==='rural')return 3
@@ -3504,7 +3528,426 @@ function firstLevel10(){
  if(starting7!=='auto')return 4+floor(hash(seed+37833)*3)
  return 1+floor(hash(seed+125792)*6)
 }
+
+// 地形区、生态带、聚落与车站分开采样。分路更改局部谷地，山系与气候仍在同一地点。
+// 各量均为游戏尺度的相对指数，不代表真实气象台测量。
+const earth11=()=>journey9.rev11===true
+const env11={
+ // 名称，热量，降水，霜雪，冠层，地形起伏，淡水可达，土壤，通达性，地势，原有地貌，林地与裸地色
+ rainforest:['赤道雨林',.96,1,0,1,.59,.8,.29,.24,100,[17,8,0],'#155544','#68a956'],
+ monsoon:['季风阔叶林',.86,.83,0,.88,.35,.73,.79,.73,84,[12,19,1],'#357a45','#b3c956'],
+ mangrove:['红树林海湾',.88,.91,0,.85,.09,.34,.18,.48,9,[14,20,5],'#316b4c','#9cb753'],
+ savanna:['热带稀树草原',.87,.39,0,.45,.21,.39,.51,.36,109,[13,16,19],'#a18a41','#edc968'],
+ steppe:['温带干草原',.53,.23,.03,.17,.24,.28,.46,.35,146,[13,1,16],'#998745','#d9c677'],
+ desert:['风积沙海',.83,.03,0,.04,.16,.02,.03,.05,123,[9,9,15],'#bd723b','#ffe098'],
+ badlands:['干旱丹霞',.68,.15,0,.12,.66,.11,.1,.12,162,[7,15,7],'#a95134','#f3ac70'],
+ salt:['内流盐盆地',.57,.08,0,.05,.15,.05,.03,.07,128,[21,9,21],'#bba999','#fff1d9'],
+ mediterranean:['地中海灌丛',.7,.43,0,.55,.36,.54,.67,.69,62,[16,1,19],'#747b41','#dfc579'],
+ delta:['冲积三角洲',.69,.73,0,.74,.11,.98,.98,1,14,[1,14,0],'#699748','#d3cb6a'],
+ prairie:['河谷大平原',.57,.56,.01,.57,.14,.77,.98,.9,68,[1,16,1],'#749748','#dac564'],
+ temperate:['温带混交林',.52,.65,.03,.96,.41,.7,.65,.65,110,[2,0,16],'#477849','#b0b95d'],
+ redwood:['温带雨林',.49,.94,.04,1,.61,.68,.37,.32,99,[0,17,2],'#255848','#80a95f'],
+ karst:['石灰岩峰林',.74,.84,0,.91,.79,.55,.38,.39,120,[8,8,17],'#37734c','#99b861'],
+ bamboo:['亚热带竹林',.73,.83,0,1,.65,.67,.55,.49,125,[12,12,19],'#408049','#afce61'],
+ taiga:['北方针叶林',.26,.57,.39,.99,.54,.53,.24,.26,169,[18,18,0],'#305747','#8ca687'],
+ tundra:['北极苔原',.11,.27,.58,.018,.27,.33,.04,.05,122,[13,18,13],'#8d7956','#c2b580'],
+ alpine:['高山草甸',.21,.6,.54,.29,.85,.46,.16,.18,233,[13,18,3],'#577f66','#bbca93'],
+ glacier:['冰川雪峰',.04,.69,1,.05,.99,.23,.01,.025,278,[3,11,3],'#8ca6ba','#f2f9ff'],
+ volcanic:['玄武岩熔岩台',.39,.44,.15,.19,.73,.29,.16,.17,176,[10,10,13],'#514748','#908072'],
+ moor:['海洋性荒原',.36,.8,.15,.34,.41,.56,.33,.32,87,[13,0,16],'#596748','#ae985c'],
+ fjord:['冰蚀峡湾',.19,.79,.55,.44,.91,.48,.09,.23,28,[11,18,5],'#546c77','#bbd7da'],
+ coast:['海蚀岬湾',.59,.69,0,.74,.48,.47,.42,.72,20,[5,20,5],'#527f60','#cfcb74'],
+ plateau:['大陆高原',.36,.32,.19,.18,.59,.29,.21,.19,212,[13,13,6],'#847843','#d2b260'],
+ canyon:['深切河峡',.54,.5,.01,.61,.94,.47,.13,.21,162,[6,17,6],'#765e3a','#d5b76a'],
+ wetland:['湖泊湿地',.54,.8,.02,.7,.13,.82,.49,.5,35,[14,0,14],'#547740','#b8ba55']
+}
+const belts11=Object.keys(env11),landEco11='wetland delta temperate glacier delta coast canyon badlands karst desert volcanic fjord bamboo plateau wetland badlands prairie canyon taiga monsoon coast salt'.split(' ')
+// 每条剖面从温带交汇处进入，沿水系或分水岭依次穿过相邻环境，再在适宜的低地相接。
+// 不逐段抽签，不会因为进入分支而突然换纬度。
+const transects11=[
+ 'prairie wetland delta coast mediterranean savanna monsoon rainforest mangrove monsoon karst bamboo',
+ 'redwood moor taiga alpine glacier tundra fjord taiga moor redwood coast wetland',
+ 'prairie steppe plateau badlands desert salt badlands steppe prairie wetland delta coast',
+ 'canyon plateau alpine glacier alpine taiga volcanic plateau steppe prairie wetland',
+ 'prairie delta monsoon bamboo karst rainforest monsoon savanna desert badlands steppe prairie',
+ 'prairie steppe badlands salt desert badlands plateau canyon temperate redwood wetland',
+ 'coast redwood moor fjord tundra taiga volcanic moor coast mediterranean delta prairie',
+ 'taiga moor tundra alpine glacier alpine plateau canyon bamboo karst monsoon delta',
+ 'prairie delta wetland prairie temperate redwood coast mediterranean delta prairie canyon',
+ 'canyon plateau steppe savanna monsoon rainforest karst bamboo delta wetland prairie'
+].map(v=>['temperate',...v.split(' '),'temperate'])
+const featured11={
+ frontier:'steppe badlands desert salt badlands plateau steppe prairie',
+ basin:'prairie delta delta wetland prairie temperate',
+ monsoon:'mangrove monsoon rainforest karst bamboo delta prairie',
+ fjord:'fjord taiga alpine glacier tundra taiga moor redwood',
+ rift:'savanna monsoon savanna steppe badlands desert salt badlands steppe prairie',
+ pass:'glacier alpine plateau taiga moor',
+ gorge:'canyon plateau steppe prairie wetland',
+ mountain:'bamboo karst temperate taiga alpine glacier alpine plateau canyon',
+ rural:'prairie wetland delta prairie'
+}
+let world11=null
+function clearEarth11(){world11=null;reliefPlan9=null}
+function system11(){
+ if(world11)return world11
+ const m=journey9.mode,selected=journey9.eco11||landEco11[firstLand],level=firstLevel10()
+ let start=featured11[m==='ridge'?'mountain':m]
+ const r=rng(seed+120035)
+ let origin=selected|| (level>=4?pick(['prairie','delta','temperate','coast','mediterranean'],r):pick(belts11,r))
+ if(firstLand===4&&!journey9.eco11)start='delta delta prairie wetland temperate'
+ if(!start){
+  if(origin==='temperate')start=pick(transects11,r).join(' ')
+  else{
+   const variants=[]
+   for(const list of transects11)for(let i=0;i<list.length;i++)if(list[i]===origin){
+    if(i>1)variants.push(list.slice(0,i+1).reverse())
+    if(i<list.length-2)variants.push(list.slice(i))
+   }
+   start=(variants.length?pick(variants,r):[origin,'temperate']).join(' ')
+  }
+ }
+ const path=start.split(' ')
+ if(path[path.length-1]!=='temperate')path.push('temperate')
+ const cityStart=!!(firstLand===4&&!journey9.eco11||level>=4&&starting7!=='auto'||level>3&&!selected&&!featured11[m]||level>3&&journey9.level>=4&&env11[origin][8]>.45)
+ const first=path[0],e=env11[first],base= m==='pass'?1784:({glacier:1360,alpine:1150,plateau:928,taiga:382,volcanic:420,canyon:274,steppe:165})[first]||e[9]
+ const reserve=cityStart?{start:0,count:level===6||firstLand===4?3:2,power:level>=5||firstLand===4?6:4}:m==='basin'?{start:1,count:4,power:6}:null
+ world11={m,origin:first,level,cityStart,reserve,base,blocks:new Map(),geo:new Map(),human:new Map(),centers:new Map(),stations:new Map(),heights:new Map(),rural:new Map()}
+ // 高海拔起步必须缓慢下山。未下降到低地前，同一高原上的冷杉林和草甸会延续数十公里。
+ if(base>620){
+  while(path.length>1&&['temperate','coast','wetland','delta','prairie','canyon','redwood','moor','steppe','badlands'].includes(path.at(-1)))path.pop()
+  if(path.at(-1)==='glacier')path.push('alpine')
+  const length=max(path.length,ceil((base-200)/85))
+  for(let j=0;path.length<length;j++)path.push(['plateau','alpine','plateau','taiga','alpine','taiga'][j%6])
+  path.push('taiga','temperate')
+ }
+ world11.first=path
+ world11.initial=makeBelt11(0,path)
+ return world11
+}
+function keep11(map,k,v,n=192){
+ if(map.size>=n)map.delete(map.keys().next().value)
+ map.set(k,v);return v
+}
+function makeBelt11(i,path){
+ const r=rng(seed+Math.imul(i,709891)+1761)
+ if(!path){
+  const first=floor(hash(seed+21443)*transects11.length)
+  // 邻接大陆以不同横断面拼接，长度和走向按地形种子变化。
+  const index=mod(first+i*3+floor(r(3)),transects11.length)
+  path=transects11[index].slice()
+  if(r()<.5)path.reverse()
+ }
+ const pos=[0]
+ for(let j=1;j<path.length;j++)pos.push(pos[j-1]+2.6+r(2.6))
+ const length=i===0?pos.at(-1):52
+ if(i)for(let j=1;j<pos.length;j++)pos[j]=pos[j]*length/pos.at(-1)
+ return {path,pos,length}
+}
+function ecoAt11(x){
+ const w=system11(),left=w.initial.length
+ let a=w.initial
+ if(x>=left){
+  let i=1+floor((x-left)/52)
+  a=w.blocks.get(i)||keep11(w.blocks,i,makeBelt11(i),6)
+  x=x-left-(i-1)*52
+ }
+ let j=0
+ while(j<a.pos.length-2&&x>a.pos[j+1])j++
+ const u=clamp((x-a.pos[j])/(a.pos[j+1]-a.pos[j]))
+ const t=smooth(.08,.92,u),from=a.path[j],to=a.path[j+1],p=env11[from],q=env11[to],id=t<.5?from:to
+ const m=k=>mix(p[k],q[k],t)
+ 
+ return {from,to,id,t,heat:m(1),rain:m(2),frost:m(3),cover:m(4),relief:m(5),water:m(6),soil:m(7),trade:m(8),h:m(9)}
+}
+function heightEarth11(i){
+ const w=system11()
+ if(!reliefPlan9)reliefPlan9={alt:w.base,seed}
+ if(w.heights.has(i))return w.heights.get(i)
+ function y(j){
+  const a=ecoAt11(j)
+  // 对目标地形做坡度约束。谷口尽量贴近平原，雪峰只在两侧抬升，铁路不强爬峰顶。
+  let h=a.h
+  for(let k=1;k<=12&&k*23<h;k++)h=min(h,min(ecoAt11(j-k).h,ecoAt11(j+k).h)+k*23)
+  // 从较高海拔出发时，先在高原内部连续下降，再并入普通纵断面。
+  h=max(h,w.base-21*max(0,j))
+  if(j>=0)h=min(h,w.base+23*j)
+  return h+3.9*sin(j*.51)+2*sin(.28*j)
+ }
+ const a=y(i),b=y(i+1)
+ return keep11(w.heights,i,{a,b,g:(b-a)/1624})
+}
+function ecoNode11(i){
+ const w=system11()
+ if(w.geo.has(i))return w.geo.get(i)
+ const a=ecoAt11(i+.44),h=heightEarth11(i).a
+ const seed11=seed+Math.imul(i,371971)
+ // 迎风坡偏湿，过脊后在背风面变干。河流冲积地与海岸通道促进耕作、运输和贸易。
+ const wind=hash(seed+7782)<.5?-1:1
+ const rain=clamp(a.rain+(ecoAt11(i+wind*1.9).relief-ecoAt11(i-wind*1.9).relief)*.19)
+ const heat=clamp(a.heat-max(0,h-a.h)/3600)
+ const water=clamp(a.water*.78+rain*.22)
+ const fertile=clamp(a.soil*(1-.83*a.frost)*(.28+.72*smooth(.15,.65,rain))*(1-.48*a.relief))
+ const access=clamp(a.trade*.64+(.09+.21*water+.16*(1-a.relief))*(1-.68*a.frost))
+ const climateFit=smooth(.07,.44,heat)*(1-.35*smooth(.83,1,heat))
+ const density=clamp((.38*fertile+.41*access+.21*water)*(.23+.77*climateFit)*(1-.47*a.relief)*(1-.46*smooth(740,1860,h)))
+ const wave=noise(0,(i+.5)/4.77,88259)
+ const activity=clamp(density*(.66+.57*wave))
+ const roll=hash(seed11+801)
+ const score=activity*(.76+.29*roll)
+ return keep11(w.geo,i,{...a,heat,rain,h,water,fertile,access,activity,score,roll})
+}
+
+
+// 核心城市选在一片区域内最有发展条件的节点。近邻共享同一城市，郊区可跨越区间边界。
+function center11(i){
+ const w=system11()
+ if(w.centers.has(i))return w.centers.get(i)
+ const forced=w.reserve,a=ecoNode11(i),m=w.m
+ const start=forced?.start,hold=m==='frontier'?12:mountain10()?6:3
+ let c=null
+ if(forced&&i===start){
+  c=urbanRun8(start,seed,forced.count);c.power11=forced.power
+ }else if(i>=max(hold,forced?forced.start+forced.count+4:3)&&a.score>.53&&a.relief<.52&&a.water>.43&&a.frost<.3){
+  let top=true
+  for(let j=i-5;j<=i+5;j++)if(j!==i&&ecoNode11(j).score>a.score){top=false;break}
+  if(top){
+   const power=a.score>.81?6:a.score>.66?5:4
+   let count=power===6?3+floor(hash(seed+i*3712)*2):power===5?2:1
+   while(count>1&&(ecoNode11(i+count-1).activity<.37||ecoNode11(i+count-1).relief>.58))count--
+   c=urbanRun8(i,seed+Math.imul(i,39971),count);c.power11=power
+  }
+ }
+ if(c){
+  c.water11=a.water>.7||['coast','delta','wetland','mangrove'].includes(a.id)
+  c.center=(c.from+c.size*.5)*span-230
+  c.radius11=(c.size*.5+.67)*span
+  c.style11=journey9.style>=0&&i===0?journey9.style:floor(hash(c.salt+94151)*7)
+ }
+ return keep11(w.centers,i,c)
+}
+function urbanEarth11(i){
+ const w=system11()
+ if(w.human.has(i))return w.human.get(i)
+ for(let j=max(0,i-3);j<=i;j++){
+  const c=center11(j)
+  if(c&&i<=c.to)return keep11(w.human,i,c)
+ }
+ return keep11(w.human,i,null)
+}
+function cityEarth11(d){
+ const i=floor(d/span)
+ const c=urbanEarth11(i)||urbanEarth11(i+1)||urbanEarth11(i-1)
+ if(!c)return null
+ const f=(d-c.center)/c.radius11,w=abs(f)
+ if(w>=1)return null
+ const t=(1+f)*.5
+ const den=smooth(1,.115,w)
+ const density=clamp(den*(.947+.053*noise(0,d/550,5827))*(c.power11===4?.87:1))
+ const kind=density<.26?'outer':density>.78?'core':t>.54&&c.water11?'port':'residential'
+ const district=density<.13?'近郊田园':density<.26?'城郊工坊':kind==='core'?(c.power11>=5?'中央商务区':'市街中心'):kind==='port'?'滨水港区':density<.5?'低层住宅':'城市街区'
+ return {kind,density,name:c.name,salt:c.salt,center:c.center,district,i:max(c.from,min(c.to,i)),c}
+}
+function stationBand11(i){
+ const w=system11()
+ if(w.stations.has(i))return w.stations.get(i)
+ const a=ecoNode11(i),city=urbanEarth11(i),m=w.m
+ const dice=hash(seed+Math.imul(i,79127)+48337)
+ let level=0
+ if(i<=0)level=i?1:w.level
+ else if(city){
+  level=city.power11===4?4:city.power11===5?i===city.from?5:4:i===city.from+1?6:i===city.from?5:4
+  if(city.from===0&&fastJourney9())level=i===1?3:5
+  if(i===1&&(m==='night'||m==='metro'))level=5
+ }else if(twins10()&&i<=3)level=[0,2,3,3][i]
+ else if(m==='frontier'&&i<=9)level=i===9?1:0
+ else if(m==='basin'&&i===5)level=3
+ else if(m==='rural'&&i===1)level=3
+ else if((m==='pass'||m==='gorge')&&i===1)level=1
+ else if(m==='monsoon'&&i===1)level=2
+ else{
+  const outskirts=!!urbanEarth11(i-1)||!!urbanEarth11(i+1)
+  // 低密度地区仅保留线路作业点。最长十个区间内设一次会让或补给点。
+  const must=outskirts||i===1&&w.level>=4||mod(i+floor(hash(seed+1583)*10),10)===0
+  if(must||dice<.037+.974*smooth(.08,.62,a.activity)){
+   const score=a.activity+.26*hash(seed+i*9729)-.13+(outskirts?.13:0)
+   level=score>.55?3:score>.26?2:1
+  }
+ }
+ const wilderness=level===0
+ const type=city?city.power11:wilderness||i<0||level===1&&a.activity<.16&&i>0?0:level>2?3:level
+ return keep11(w.stations,i,{level:max(1,level),wild:wilderness,type})
+}
+// 乡村是沿道路与水源形成的斑块，住宅、田野与中心城区的覆盖范围并不相同。
+function rural11(d){
+ if(!earth11())return {pop:0,wild:0,farm:1}
+ const w=system11(),cache=Number.isInteger(d)
+ if(cache&&w.rural.has(d))return w.rural.get(d)
+ const x=(d-stationPitch)/span,i=floor(x),t=smooth(0,1,x-i),a=ecoNode11(i),b=ecoNode11(i+1)
+ const c=cityEarth11(d),urban=c?.density||0
+ let pop=0,margin=0,people=0
+ for(let j=i;j<=i+1;j++){
+  const p=stationBand11(j)
+  if(!p.type||p.type>=4)continue
+  const km=abs(d-(j*span+stationPitch-45)),n=ecoNode11(j).activity
+  const amp=[0,.21,.42,.79][p.type],reach=[0,805,1290,2060][p.type]*(.8+.42*n)
+  pop=max(pop,amp*smooth(reach,reach*.086,km))
+  margin=max(margin,smooth(reach+1390,reach*.16,km))
+  people=max(people,smooth(2370,890,km))
+ }
+ const active=mix(a.activity,b.activity,t)
+ const hab=smooth(.15,.7,active)
+ const track=noise(0,d/283,21905)
+ const grains=mix(a.fertile,b.fertile,t)*(.68+.37*noise(0,d/1520,12192))
+ const farm=clamp(grains*(1-smooth(.06,.63,urban))*(.06+.94*max(margin,hab,.58*smooth(.008,.16,urban)))*(1-smooth(.24,.86,pop)))
+ const wild=clamp(1-max(hab*.84,people,smooth(.005,.32,urban)))
+ pop=clamp((pop*(.81+.27*track)+.073*hab*(.34+.66*track)*(.17+.83*margin))*(1-smooth(.04,.43,urban)))
+ const out={pop,farm,wild}
+ return cache?keep11(w.rural,d,out,4608):out
+}
+function placeEarth11(q){
+ const u=q.urban8,a=stationBand11(q.id),level=u?u.power11:a.type
+ if(!level)return wilderness9
+ const style=u?u.style11:floor(hash(q.salt+78412+q.id*911)*7)
+ return {level,style,name:u?u.name:rawStation(q.id).name.replace(/站$/,'')}
+}
+function settlementEarth11(d){
+ const c=cityEarth11(d)
+ if(c&&c.density>.04)return placeData9(knot(c.i))
+ const q=knot(indexAt(d))
+ if(q.urban8||q.wild11||q.id<0)return wilderness9
+ return rural11(d).pop>.037?placeData9(q):wilderness9
+}
+function ecoLand11(x,salt,k=0){
+ const a=ecoAt11(x),p=env11[a.id][10]
+ return p[floor(hash(salt+floor(x*2)*13037+37431+k*1171)*p.length)]
+}
+function jobOptions11(i){
+ const w=system11(),e=ecoNode11(i),city=urbanEarth11(i),mode=w.m
+ const cold=e.frost>.43,wet=e.water>.56,hill=e.relief>.47
+ const coastal=['coast','fjord','mangrove'].includes(e.id)&&e.h<95
+ let list=city?['city','city','plain',...(wet?['cable']:[])]:
+  coastal?['sea','stone','plain','cable']:
+  hill?e.rain<.27?['plain','plain','plain','stone']:['plain','stone','arch',...(cold?['stone']:['plain'])]:
+  wet?['plain','plain','cable']:['plain','plain','plain']
+ const roll=hash(seed+Math.imul(i,139421)+3256)
+ let job=list[floor(roll*list.length)]
+ const geo=ecoAt11(i).id
+ if(city&&city.from===0&&i===1)job='city'
+ if(i===1){
+  if(twins10()||mode==='gorge')job='arch'
+  else if(mode==='pass')job='stone'
+  else if(mode==='basin')job='plain'
+  else if(mode==='monsoon')job='cable'
+  else if(mode==='fjord')job='sea'
+  else if(mode==='frontier'||mode==='rift')job='plain'
+  else if(!mode&&firstLand>=0&&!journey9.eco11)job=[9,21,15,7,10].includes(firstLand)?'plain':kind6(firstLand)
+ }
+ if(i===2&&twins10())job='stone'
+ if(geo==='desert'||geo==='salt')job='plain'
+ const primary=job,alternate=Array.from(new Set(list.filter(k=>k!==primary)))
+ return {primary,alternate}
+}
+function railPlace11(q){
+ const i=q.id,w=system11(),a=ecoNode11(i),station=stationBand11(i),src=corridor(i)
+ q.wild11=station.wild
+ q.job11=src.from===i&&src.job11||jobOptions11(i).primary
+ q.urban8=urbanEarth11(i)
+ q.valley=ecoLand11(i,q.salt)
+ q.upland=ecoLand11(i+.5,q.salt)
+ if(i===0&&firstLand>=0&&!journey9.eco11&&firstLand!==4&&!featured11[w.m])q.upland=firstLand
+ if(i===1&&(twins10()||w.m==='gorge'))q.valley=17
+ if(q.urban8)q.upland=4
+ if(q.job11==='city')q.valley=4
+ if(src.from===i&&src.land11!==undefined)q.upland=src.land11
+ q.kind=[0,1,2,3,4,5,3,0,2,1,3,3,2,1,0,1,1,0,2,1,5,0][q.upland]
+ const front=noise(0,(i+.7)/2.6,61735)
+ q.weather=clamp(.04+.38*a.rain+.45*front+.16*(hash(seed+i*23513)-.5)-.16*smooth(.35,.05,a.rain),.013,.97)
+ if(i===0)q.weather=min(q.weather,.46)
+}
+function limitSpread11(q){
+ if(q.wild11||q.urban8||q.id<0)q.independent=q.fork=false
+ if(q.id>0&&stationBand11(q.id).type<1)q.independent=q.fork=false
+ if(q.fork&&q.level<3)q.altLevel=min(q.altLevel,max(q.level,2))
+ if(q.wild11)q.altLevel=1
+ if(q.fork)q.altName=stationName7(q.id,q.newSeed,q.upland).replace(/站$/,q.altLevel>1?'南站':'站')
+}
+// 六路分别在同一水系内沿河、穿越、沿坡或穿过城镇，分叉不能改变整片地区的气候。
+function departures11(q){
+ const i=q.id+1,c=urbanEarth11(i),e=ecoNode11(i),opts=jobOptions11(i)
+ const r=rng(q.salt+17311+Math.imul(i,92113)),out=[]
+ const tags=['西','中','东','北','南','新']
+ for(let k=0;k<6;k++){
+  const primary=k===1,j=k<1?0:k-1
+  const job=primary||!opts.alternate.length?opts.primary:opts.alternate[mod(j,opts.alternate.length)]
+  const candidates=env11[e.id][10],land=c?4:primary?ecoLand11(i+.5,q.salt):candidates[mod(k,candidates.length)]
+  const salt=primary?q.salt:floor(r(4294967295))
+  let title=c?primary?metroLabel8(c,i):c.name+['西郊','中心','东城','滨河','南郊','新区'][k]+'站':stationName7(i,salt,land)
+  if(out.some(o=>o.title===title))title=title.replace(/站$/,tags[k]+'站')
+  const kind=job,service=service9(kind,k)
+  const label=({city:'市区',sea:e.id==='fjord'?'峡湾':'海湾',arch:'峡谷',stone:'山桥',cable:'跨江',plain:c?'郊区':e.relief>.46?'沿坡':e.fertile>.36?'田野':'旷野'})[job]
+  const path=k>=3?'支线':k===0?'西行':k===1?'直行':q.design7==='flat'?'东行':'跨线'
+  out.push({kind,job11:job,land11:land,salt,valley:ecoLand11(i,salt),title,service9:service,label11:label,
+   detail:(spec.hsr?serviceText9[service]:path)+' · '+label,level:stationBand11(i).level,metro:c})
+ }
+ return q.departures7=out
+}
+
+
+function climateEarth11(d){
+ const x=d/span,q=knot(indexAt(d)),e=ecoAt11(x)
+ const j=floor(x-.44),f=smooth(0,1,x-.44-j),a=ecoNode11(j),b=ecoNode11(j+1)
+ e.heat=mix(a.heat,b.heat,f);e.rain=mix(a.rain,b.rain,f)
+ const urban=cityEarth11(d)?.density||0,near=q.wild11?1e5:abs(d-q.station),people=rural11(d)
+ const town=clamp(max(urban,people.pop,smooth(390,105,near)*.15))
+ const w=new Float32Array(ranges4.length)
+ const pair=(id,gain)=>{
+  const ids=env11[id][10]
+  w[ids[0]]+=gain*.65;w[ids[1]]+=gain*.24;w[ids[2]]+=gain*.11
+ }
+ const z=(d-140)/(span*.5),ix=floor(z),t=smooth(0,1,z-ix),from=landAnchor(ix),to=landAnchor(ix+1)
+ // 生态带提供大尺度背景。小流域只改变临近山坡、河谷和沿线作物。
+ const share=.23
+ pair(e.from,(1-share)*(1-e.t));pair(e.to,(1-share)*e.t)
+ w[from]+=share*(1-t);w[to]+=share*t
+ const P=env11[e.from],Q=env11[e.to]
+ let lo=color(P[11],Q[11],e.t),hi=color(P[12],Q[12],e.t)
+ let forest=0,alpine=0,water=0,red=0
+ for(let n=0;n<w.length;n++)if(w[n]){
+  const v=ranges4[n],p=w[n],l=rgb(v[7]),u=rgb(v[8])
+  forest+=p*v[2];alpine+=p*v[1];water+=p*v[5];red+=p*v[4]
+  for(let k=0;k<3;k++){lo[k]+=.28*p*(l[k]-lo[k]);hi[k]+=.28*p*(u[k]-hi[k])}
+ }
+ const forestGain=mix(.63,1.18,e.rain)
+ const snow=clamp(e.frost+.024*(noise(0,d/1143,1701)-.5))
+ const ice=clamp(w[3]+w[11]*.87)
+ const arid=clamp(w[6]*.35+w[7]*.76+w[9]+w[10]*.56+w[15]*.76+w[21])
+ return {eco11:e,near,from,to,t,weights:w,lo,hi,red,snow,water,ice,arid,alpine:mix(alpine,e.relief,.51)*(1-.82*urban),
+  forest:clamp((forest*.63+e.cover*.37)*forestGain),town,city:max(urban,people.pop),urban8:urban,
+  rock:w[6]+w[7]+w[15]+w[10],sea:w[20]+w[5],walls:w[6]+w[17],steppe:w[1]+w[13]+w[16],farm11:people.farm}
+}
+function sceneName11(e){
+ const a=env11[e.from][0],b=env11[e.to][0]
+ return e.t<.24||a===b?a:e.t>.76?b:a+' → '+b
+}
+function habitatSite11(q,b,kind,d){
+ if(kind==='falls')return b.eco11.rain>.42&&b.eco11.frost<.47
+ if(q.wild11)return false
+ const e=b.eco11,a=rural11(d)
+ if(a.wild>.78&&kind!=='beacon')return false
+ if(kind==='garden')return e.heat>.45&&e.rain>.47&&e.frost<.14
+ if(kind==='pagoda')return e.heat>.37&&e.rain>.36
+ if(kind==='lift')return e.relief>.42&&e.heat<.49
+ if(kind==='rotor')return e.frost<.56&&e.relief<.62
+ if(kind==='chalet')return e.heat<.67&&e.rain>.33
+ if(kind==='beacon')return e.rain<.37
+ return e.frost<.45
+}
+
+
+
 function terrainPair10(q){
+ if(earth11())return railPlace11(q)
  const i=q.id,m=journey9.mode
  if(!newWorld10()||i<0)return
  // 站外第一处工程接续起点地貌。站前的入口线路也有完整地形，方便自由回望。
@@ -3604,11 +4047,11 @@ function alignment10(q){
  const at=q.station
  const leading=q.hub7?at-965:q.fork?q.begin-10:at-(q.level===1?312:445)
  const trailing=q.hub7?at+1333:q.fork?q.exit+7:at+(q.level===1?164:398)
- const inward=profile10(q,start+468,leading,false,q)
- const outward=profile10(q,trailing,end-301,true,next)
+ const inward=q.wild11?profile10(q,start+468,end-301,false,next):profile10(q,start+468,leading,false,q)
+ const outward=q.wild11?inward:profile10(q,trailing,end-301,true,next)
  // 石拱桥共有一条弧形桥轴。用桥本身的里程和种子，保证跨区间时切线和曲率连续。
  function bridge(u,x){
-  if(kind6(u.valley)!=='stone')return 0
+  if((u.job11||kind6(u.valley))!=='stone')return 0
   const gain=spec.hsr?(designClass10(u,false)==='hsr'?.017:.062):.244
   return (hash(u.salt+u.id+320)>.5?gain:-gain)*sin(PI*x/364)*smooth(364,217,abs(x))
  }
@@ -3661,6 +4104,8 @@ function setHub7(q){
  if(choice==='auto'&&q.id>journey9.old&&q.urban8){
   if(q.id===0&&fastJourney9()){q.form7='ground';q.design7='mix'}
   if(q.id!==0&&urbanMode9(q)>=5&&(hash(q.salt+2199+q.id)<.68||fastJourney9()&&q.id===2))q.form7='ground'
+  if(earth11()&&q.urban8?.from===q.id&&q.id>0&&q.form7==='sub')q.form7='ground'
+  if(earth11()&&journey9.mode==='basin'&&q.id===2)q.form7='ground'
  }
  q.dive8=!!(q.urban8&&q.form7==='sub')
 }
@@ -3741,6 +4186,7 @@ function urbanRun8(from,salt,total){
  return {from,to:from+total-1,salt,name:pick(cityNames8,r),size:total,center:(from+total*.5)*span-535}
 }
 function metroFor8(i,src,valley){
+ if(earth11())return urbanEarth11(i)
  if(i<0||i<=legacyUntil8)return null
  if(src.metro&&i>=src.metro.from&&i<=src.metro.to)return src.metro
  if(src.from===i&&src.valley7!==undefined)return valley===4?urbanRun8(i,src.salt,3):null
@@ -3755,10 +4201,12 @@ function metroFor8(i,src,valley){
  return valley===4?urbanRun8(i,src.salt,2):null
 }
 function metroLabel8(c,i){
+ if(earth11())return c.name+(c.size===1?'':i===c.from?'西':i===c.to?(c.water11?'港':'东'):i===c.from+1?'中央':'北')+'站'
  const j=i-c.from
  return c.name+(j===0?'西':j===c.size-1?'港':j===1?'中央':'东')+'站'
 }
 function cityAt8(d){
+ if(earth11())return cityEarth11(d)
  const i=floor((d+535)/span),q=knot(i),c=q.urban8
  if(!c)return null
  const a=c.from*span-535
@@ -3781,6 +4229,7 @@ function kindName8(kind){return ({arch:'峡谷',stone:'雪岭',plain:'田野',ci
 // Ⅳ～Ⅵ 级车站中心外有三组正线，每组扇出后有一座分路所，提供一条独立支线。
 function departureCodes7(q){
  if(q.departures7)return q.departures7
+ if(earth11())return departures11(q)
  const i=q.id+1,r=rng(q.salt+441923+Math.imul(i,92113))
  const city=!!(q.urban8&&i<=q.urban8.to)||crossingBiome6(i,q.salt)===4||r()<(q.urban8?.10:q.id===0?.55:.24)
  const west=r()>.5?'arch':'stone',east=r()>.5?'cable':'sea'
@@ -3843,7 +4292,7 @@ function junctionChoice7(){
  if(!b.outLock&&z>=-245&&z<24){
   if(!q.outPairs8)q.outPairs8=routes.slice(0,3).map((r,k)=>({
    title:['西行线','直通线',q.design7==='flat'?'东行线':'跨线桥'][k],
-   detail:kindName8(r.kind)+' / '+kindName8(routes[k+3].kind)
+   detail:(r.label11||kindName8(r.kind))+' / '+(routes[k+3].label11||kindName8(routes[k+3].kind))
   }))
   return {q,stage:'out',remaining:24-z,total:269,options:q.outPairs8,selected:b.dir+1}
  }
@@ -3894,11 +4343,11 @@ function commitRoute8(q,b,final){
  const previousSector=corridor(q.id),old=corridor(i)
  if(old.from===i&&old.salt===route.salt&&(!final||!b.alt))return
  while(corridors.length&&corridors[corridors.length-1].from>=i)corridors.pop()
- corridors.push({from:i,offset:previousSector.offset,salt:route.salt,valley7:route.valley,metro:route.metro,service9:route.service9})
+ corridors.push({from:i,offset:previousSector.offset,salt:route.salt,valley7:route.valley,metro:route.metro,service9:route.service9,job11:route.job11,land11:route.land11,label11:earth11()?route.title:undefined})
  while(corridors.length>3&&corridors[1].from<q.id-3)corridors.shift()
  for(let k of hubs7.keys())if(k>q.id)hubs7.delete(k)
  invalidate8(q,q.station+(final?780:824))
- if(target.id>q.id)target=station(i)
+ if(target.id>q.id)target=nextStop11(i)
 }
 function setDeparture7(q,b){
  b.outLock=true
@@ -4096,7 +4545,7 @@ function knot(i){
  let o={salt,originX:source.offset,valley,upland,kind,weather,station:i*span+stationPitch+floor(r(188))-140,bridge:i*span+round(i===0?0:r(62)-31),length:i===0?148+floor(64*hash(salt+884)):64+floor(r(90)),city:r()}
  o.urban8=metroFor8(i,source,valley)
  if(o.urban8){o.valley=4;o.upland=4;o.kind=4}
- o.id=i;terrainPair10(o);initSector(o,i);setup9(o);chooseSection10(o);setHub7(o);atlas.set(i,o);return o
+ o.id=i;terrainPair10(o);initSector(o,i);setup9(o);chooseSection10(o);if(earth11())limitSpread11(o);setHub7(o);atlas.set(i,o);return o
 }
 function region(d){
  let x=(d-stationPitch)/span,i=floor(x),a=knot(i),b=knot(i+1),t=smooth(.19,.926,x-i)
@@ -4115,6 +4564,7 @@ function rawStation(i){
  r()
  let name=a+pick(ranges4[k.upland][9].split('|'),r)+'站'
  if(k.urban8)name=metroLabel8(k.urban8,i)
+ if(earth11()&&corridor(i).from===i&&corridor(i).label11)name=corridor(i).label11
  return {id:i,d:k.station,name,kind:k.kind,people:15+floor(r(76)),roof:pick(['#9b4836','#496575','#456c66','#bd5b32','#5a6881'],r),style:floor(r(3))}
 }
 let freqs=[]
@@ -4163,7 +4613,8 @@ function terrain(m,start){
    if(b.urban8>.02&&abs(x)<1060){
     const avenue=abs(x)>310&&abs(mod(d-4+48,96)-48)<7
     const c=avenue?'#656d70':abs(x)<11?'#948d84':abs(x)<63?'#818b75':hash(floor(d/96)+floor(x/62)*217)>.64?'#798f61':'#a89f90'
-    col=color(col,c,.96*smooth(.02,.48,b.urban8)*smooth(1060,796,abs(x)),2)
+    const depth11=earth11()?smooth(.07,.74,b.urban8)*smooth(1060,340,abs(x)*(1.38-.65*b.urban8)):smooth(.02,.48,b.urban8)*smooth(1060,796,abs(x))
+    col=color(col,c,.96*depth11,2)
    }
    col=terrainTone6(x,d-4,v,(max(A[1],B[1],C[1],D[1])-min(A[1],B[1],C[1],D[1]))/stride8,col)
    if(min(A[1],B[1],C[1],D[1])<sea+.15){
@@ -4177,7 +4628,321 @@ function terrain(m,start){
   prev=prev?.next||row
  }
 }
+
+// 同一棵树的枝叶只消耗自己的随机序列。过渡带逐株混生，地貌标签变化不会触发整片换树。
+const flora11=(()=>{
+ const types=(e,r)=>e.from&&e.to?(r()<e.t?e.to:e.from):e.id
+ const off=(p,x,y,z)=>[p[0]+x,p[1]+y,p[2]+z]
+ const step=(p,a,w,h)=>off(p,w*cos(a),h,w*sin(a))
+ function stem(m,a,b,w,v,c,far=false){
+  // 枝杈用相交的两面，近处树干用闭合四面。倾斜的枝干依然保持横截面。
+  if(far){
+   const n=unit(sub(b,a)),t=unit(cross(abs(n[1])>.9?[1,0,0]:up,n))
+   for(let d of [t,cross(n,t)]){
+    const l=mul(d,w),k=mul(d,v)
+    m.quad(sub(a,l),add(a,l),add(b,k),sub(b,k),c)
+   }
+  }else{
+   const ring=(p,x)=>[off(p,x,0,0),off(p,0,0,x),off(p,-x,0,0),off(p,0,0,-x)]
+   m.connect(ring(a,w),ring(b,v),c,false)
+  }
+ }
+ function crown(m,p,w,h,c,a,far,shape=1){
+  const top=step(p,a,.15*w,h),low=off(p,0,-h*.85,0),count=far?5:6
+  let prev
+  for(let i=0;i<=count;i++){
+   const t=a+TAU*i/count,x=w*cos(t),z=w*shape*sin(t)
+   const q=off(p,x,h*.14*sin(3*t),z)
+   if(i){
+    m.tri(top,prev,q,tint(c,1.02+.12*cos(2*t)))
+    m.tri(low,q,prev,tint(c,.68+.05*sin(2*t)))
+   }
+   prev=q
+  }
+ }
+ function fronds(m,p,h,r,far,fern){
+  // 棕榈的木质躯干会向有光一面弯折，桫椤的莲座更矮、叶片更宽。
+  const a=r(TAU),root=off(p,0,far?-2.4:-1.15,0),b=step(p,a,h*.033,h*.41)
+  const tip=step(b,a,h*(fern?.024:.102),h*.37)
+  const bark=fern?'#624b38':'#976b48'
+  if(far)stem(m,root,tip,h*.03,h*.019,bark,true)
+  else{
+   stem(m,root,b,h*.03,h*.022,bark)
+   stem(m,b,tip,h*.022,h*.017,tint(bark,1.2))
+  }
+  const count=far?6:10
+  for(let j=0;j<count;j++){
+   const t=a+j*2.4,u=cos(t),v=sin(t),k=(j+.5)/count
+   const len=h*(fern?.52:.401)*(.79+r(.27))*(1-.29*k),w=len*(fern?.26:.209)
+   const mid=step(tip,t,len*.54,h*(.054+.188*k)),end=step(tip,t,len,h*(.385*k-.196))
+   const l=off(mid,-v*w,-w*.46,u*w),d=off(mid,v*w,-w*.46,-u*w)
+   const c=color(fern?'#145740':'#286945',fern?'#80b639':'#93bd3e',k*.81+r(.16))
+   if(far){m.tri(tip,l,d,c);m.tri(d,l,end,c)}
+   else{
+    m.tri(tip,l,mid,c);m.tri(mid,d,tip,tint(c,.84))
+    m.tri(mid,l,end,c);m.tri(end,d,mid,tint(c,.79))
+   }
+  }
+ }
+ function broad(m,p,h,r,far,id){
+  const mangrove=id==='mangrove',umbr=id==='savanna'||id==='mediterranean'
+  const jungle=id==='rainforest'||id==='monsoon'||id==='karst'
+  const a=r(TAU),w=h*(umbr?.5:mangrove?.49:.331),H=h*(umbr?.137:.22)
+  const bark=mangrove?'#604230':umbr?'#714838':'#604932'
+  const base=off(p,0,mangrove?h*.195:far?-2.3:-1.29,0)
+  const fork=step(p,a,h*.075,h*.45),top=step(fork,a+.5,h*.058,h*(umbr?.34:.32))
+  const c=umbr?color('#718044',id==='savanna'?'#a8aa3d':'#315d3a',r()):
+   jungle||mangrove?color('#0d5846','#51963c',r()):color('#507945','#8fac49',r())
+  if(mangrove||jungle&&!far){
+   // 支柱根分叉锚入滩地；热带林下的板根贴紧树干。
+   for(let i=0;i<(far?3:5);i++){
+    const t=a+i*2.4,u=step(p,t,h*(mangrove?.245:.122),-1.75)
+    if(mangrove)stem(m,u,off(base,0,h*.105,0),.081,.15,bark,true)
+    else m.tri(u,off(p,0,h*.31,0),base,tint(bark,.78+i*.052))
+   }
+  }
+  if(far){
+   stem(m,base,top,h*.041,h*.021,bark,true)
+   crown(m,top,w,H*1.17,c,a,true)
+   return
+  }
+  stem(m,base,fork,h*.055,h*.038,bark)
+  stem(m,fork,top,h*.038,h*.019,bark,true)
+  for(let i of [-1,1]){
+   const q=step(fork,a+i*(umbr?1.38:1.66),w*(.46+r(.28)),h*(umbr?.231:.135)+r(h*.129))
+   stem(m,fork,q,h*.025,h*.009,bark,true)
+   crown(m,q,.62*w,H*.86,tint(c,.83+r(.21)),a+i,false)
+  }
+  crown(m,top,w*.77,H*1.13,tint(c,1.14),a,false)
+ }
+ function baobab(m,p,h,r,far){
+  // 干湿季分明的稀树草原偶见膨大的储水树干和低矮、分离的枝冠。
+  const a=r(TAU),low=off(p,0,far?-2.36:-1,0),base=off(p,0,h*.54,0),wood='#98674a'
+  stem(m,low,base,h*.161,h*.117,wood,far)
+  if(far){
+   for(let side of [-1,1])stem(m,base,step(base,a,side*h*.227,h*.313),h*.052,h*.021,wood,true)
+   crown(m,off(base,0,h*.315,0),h*.378,h*.158,'#7b913b',a,true)
+   return
+  }
+  crown(m,base,h*.135,h*.108,wood,a,true)
+  for(let i=0;i<3;i++){
+   const t=a+i*2.42,q=step(base,t,h*(i===2?.041:.262),h*(.14+r(.122)))
+   const end=step(q,t+.63,h*.054,h*(i===2?.286:.126))
+   stem(m,base,q,h*.05,h*.017,wood,true)
+   stem(m,q,end,h*.022,h*.012,wood,true)
+   crown(m,end,h*(.133+r(.055)),h*.088,tint('#7b913b',.8+r(.26)),a,true)
+  }
+ }
+ function conifer(m,p,h,r,far,b,giant=false){
+  const a=r(TAU),side=giant?.022:.08,trunk=giant?'#8d4d36':'#664938'
+  const low=off(p,0,far?-2.2:-1.16,0),bare=giant?.38:.117
+  const mid=t=>step(p,a,h*side*t,h*t)
+  stem(m,low,mid(.85),h*(giant?.047:.035),h*.009,trunk,far)
+  const coat=color(giant?'#135246':'#235755',giant?'#438050':'#4c8561',r())
+  const rings=far?3:4,n=far?5:6
+  for(let i=0;i<rings;i++){
+   const t=i/(rings-1),f=mix(bare,.78,t),w=h*(giant?.166:.211)*(1-.575*t)
+   const peak=mid(min(1,f+(giant?.31:.37))),base=mid(f)
+   const c=color(tint(coat,.75+t*.56),'#effaff',clamp((b.snow-.22)*(.76+.42*t)))
+   let prev
+   for(let j=0;j<=n;j++){
+    const u=a+.53*i+j*TAU/n,q=step(base,u,w*(1+.097*sin(3*u)),.062*w*sin(2*u))
+    if(j){
+     m.tri(prev,q,peak,tint(c,.89+.218*cos(u*3)))
+     if(!far)m.tri(q,prev,base,tint(coat,.53))
+    }
+    prev=q
+   }
+  }
+ }
+ function willow(m,p,h,r,far){
+  const a=r(TAU),top=step(p,a,h*.089,h*.68),coat=color('#4f873e','#9db346',r())
+  stem(m,off(p,0,far?-2.32:-1.24,0),top,h*.049,h*.018,'#634633',far)
+  crown(m,top,h*.377,h*.242,coat,a,far)
+  for(let i=0;i<(far?6:11);i++){
+   const t=a+i*2.4,u=step(top,t,h*.309,0),v=step(u,t,h*.06,-h*(.28+r(.25)))
+   const c=tint(coat,.76+r(.31)),w=h*.092
+   m.tri(step(u,t+PI*.5,w,0),step(u,t-PI*.5,w,0),v,c)
+   if(!far)m.tri(step(u,t+PI*.5,w,0),v,off(v,w*.28,.3,-w*.31),tint(c,.79))
+  }
+ }
+ function dwarf(m,p,h,r,far,ice){
+  const col=color(ice?'#64664a':'#4c7140',ice?'#b34f3e':'#a1a851',r())
+  const a=r(TAU),w=h*.24
+  crown(m,off(p,0,h*.033,0),w,w*.66,col,a,far,.84)
+  if(!far)crown(m,step(p,a,w*.83,h*.043),w*.59,w*.381,tint(col,1.17),a+1,false)
+ }
+ function plant(m,p,h,b,r,far){
+  const e=b.eco11
+  if(!e)return false
+  const id=types(e,r),choice=r()
+  const y=p[1],base=off(p,0,far&&!m.map?1.79:.385,0)
+  // 车站的小绿化带有人工灌溉。自然林线以上和无水盐壳则不填树。
+  const garden=!!m.map
+  const count=garden?max(.47,e.cover):e.cover
+  if(r()>count)return true
+  const hot=r()<smooth(.42,.64,e.heat)*smooth(.31,.1,e.frost)
+  const k=h*(garden?.83:1)
+  if(id==='glacier'||id==='tundra'||id==='salt'||id==='badlands'||id==='desert'){
+   if(id!=='glacier'&&id!=='salt')dwarf(m,base,k,r,far,id==='tundra')
+  }else if(id==='alpine'||id==='taiga'||id==='fjord'||id==='redwood'){
+   if(id==='alpine'&&choice<.37)dwarf(m,base,k,r,far,true)
+   else conifer(m,base,k*(id==='redwood'&&!garden?2.19:1.16),r,far,b,id==='redwood')
+  }else if(id==='mangrove'&&hot){
+   if(choice<.78&&!garden)broad(m,base,k*.809,r,far,y<6?'mangrove':'monsoon')
+   else fronds(m,base,k*1.11,r,far,false)
+  }else if(hot&&(id==='rainforest'||id==='monsoon'||id==='karst'||id==='bamboo')){
+   if(choice<(id==='rainforest'?.412:.315)){
+    const fern=choice<.195
+    fronds(m,base,k*(fern?.65:1.19),r,far,fern)
+   }else broad(m,base,k*(garden?.94:1.38),r,far,id==='bamboo'?'karst':id)
+  }else if(id==='savanna'||id==='mediterranean'){
+   if(id==='savanna'&&choice<.115&&!garden)baobab(m,base,k*1.18,r,far)
+   else if(id==='mediterranean'&&choice<.23)conifer(m,base,k,r,far,b)
+   else broad(m,base,k*.936,r,far,id)
+  }else if(id==='coast'&&hot&&choice<.74){
+   fronds(m,base,k*1.19,r,far,false)
+  }else if(id==='wetland'||id==='delta'){
+   if(hot&&choice<.34)fronds(m,base,k*1.02,r,far,false)
+   else willow(m,base,k,r,far)
+  }else if((id==='steppe'||id==='prairie'||id==='plateau'||id==='moor')&&choice<.64){
+   dwarf(m,base,k,r,far,e.frost>.34)
+  }else return false
+  return true
+ }
+
+ // 小型景物只画在铁路、农场、道路与大型景点的预留区外。
+ function agave(m,p,h,r){
+  const a=r(TAU),col=color('#49745e','#91a953',r())
+  for(let i=0;i<13;i++){
+   const t=a+i*2.4,k=i/13,w=h*(.89-.69*k),q=step(p,t,w,h*(.34+.82*k))
+   const b=step(p,t,w*.17,-.21),tail=step(p,t,w*.64,h*(.13+.47*k))
+   const c=tint(col,.76+.3*k+r(.22))
+   const l=step(tail,t+PI/2,.126*h,0),v=step(tail,t-PI/2,.126*h,0)
+   m.tri(b,l,v,c);m.tri(q,v,l,tint(c,1.23))
+  }
+  if(r()<.2){
+   const top=off(p,0,h*2.35,0)
+   stem(m,p,top,.046,.032,'#a17741',true)
+   for(let i=0;i<6;i++){
+    const u=off(top,0,-i*.133*h,0),q=step(u,a+i*2.4,.17*h,.05)
+    m.tri(u,q,off(q,.08,.18,0),'#ffb242')
+   }
+  }
+ }
+ function cactus(m,p,h,r){
+  const a=r(TAU),bark=color('#40715a','#688047',r()),w=.059*h
+  const cap=(q,w)=>{
+   crown(m,q,w,w,tint(bark,1.13),a,true)
+   if(r()<.41)m.tri(off(q,-w,w*.78,0),off(q,0,w*1.56,w*.3),off(q,w,w*.7,0),'#f68949')
+  }
+  const top=off(p,0,h,0)
+  stem(m,off(p,0,-.94,0),top,w,w*.88,bark)
+  cap(top,w)
+  for(let i of [-1,1]){
+   const low=off(p,0,h*(.19+r(.31)),0),q=step(low,a,i*h*.242,h*.076)
+   const tip=off(q,0,h*(.178+r(.207)),0)
+   stem(m,low,q,w*.73,w*.66,bark,true)
+   stem(m,q,tip,w*.75,w*.56,bark)
+   cap(tip,w*.69)
+  }
+ }
+ function stone(m,p,h,r,id){
+  // 沿共同风向拉长的风蚀残丘、风化碎块、节理玄武岩和盐壳脊。
+  const salt=id==='salt',vol=id==='volcanic',pillar=id==='badlands'&&r()<.24
+  const c=salt?'#ffefc9':vol?'#514952':id==='glacier'||id==='tundra'?'#777f7f':id==='desert'?'#c68648':'#b0613c'
+  const a=salt?r(TAU):.46+.51*hash(seed+9117)+r(.36),w=h*(salt?2.1:vol?.427:pillar?.43:.96)
+  const course=pillar?[[-.7,.78],[.21,.65],[.53,.42],[.77,1.03],[.88,.96]]:
+   vol?[[-.62,1],[.88,.94]]:[[-.54,1],[.48,.87]]
+  const n=vol?6:5
+  let prev
+  for(let [y,t] of course){
+   const ring=[]
+   for(let j=0;j<n;j++){
+    const u=a+j*TAU/n,x=w*t*cos(u),z=w*t*sin(u)
+    ring.push(off(p,x*(salt?.56:pillar||vol?1:1.64),y<0?min(-1,y*h):y*h+h*.118*sin(u*2),z))
+   }
+   if(prev)m.connect(prev,ring,tint(c,.72+y*.31),false)
+   prev=ring
+  }
+  const top=step(p,a,.28*w,h*(vol||pillar?1:salt?.67:.834))
+  for(let j=0;j<n;j++)m.tri(prev[j],prev[(j+1)%n],top,tint(c,1.08+r(.18)))
+  if(id==='glacier'&&r()<.75){
+   const k=off(top,0,h*.107,0)
+   for(let j=0;j<n;j++)m.tri(prev[j],prev[(j+1)%n],k,'#dde9eb')
+  }
+ }
+ function tussock(m,p,h,r,id){
+  const shade=id==='moor'?'#b0798a':id==='tundra'?'#a66740':id==='savanna'?'#d3ad4e':'#b8a35d'
+  const c=color('#71774a',shade,.33+r(.67))
+  for(let i=0;i<13;i++){
+   const a=i*2.4,u=cos(a),v=sin(a),w=h*r(.51)
+   const q=off(p,u*w,-.22,v*w)
+   const tip=off(q,(u+.72)*.21*h,h*(.7+r(.65))+.22,v*.21*h)
+   m.tri(off(q,-v*.123,0,u*.123),tip,off(q,v*.123,0,-u*.123),tint(c,.76+r(.52)))
+   if(i%3===0)m.tri(tip,off(tip,.147,.25,0),off(tip,.12,.03,.06),tint(shade,1.12))
+  }
+ }
+ function scrub(m,start,b){
+  const e=b.eco11
+  if(!e||!earth11()||b.urban8>.16)return
+  const r=rng(seed+Math.imul(197831,start)+53387),site=ridgeVillages10.layout(start)
+  const rain=e.rain,heat=e.heat,frost=e.frost
+  const coastal=clamp(b.sea+b.weights[14]),dry=1-smooth(.09,.48,rain)
+  const grass=clamp(b.steppe+max(0,.72-1.33*b.forest))
+  const density=max(dry,grass,coastal,smooth(.29,.86,frost),smooth(.59,.92,rain)*smooth(.5,.75,heat)*.7)
+  if(density<.015)return
+  const count=touchRender?25:36
+  for(let i=0;i<count;i++){
+   // 独立抽样，改变一种林下植物的细节不会导致原有的其他景物整体移位。
+   const rr=rng(floor(r(4294967295)))
+   if(rr()>density*(1-b.town*.92))continue
+   const id=types(e,rr),x=(rr()<.5?-1:1)*(12+rr(91)),d=start+4+rr(88)
+   if(site&&site.reserved(x,d,6)||clearWay(x,d,9))continue
+   const y=ground(x,d),water=tide6(d,x),bank=y-water
+   if(bank<-.85||y>62||abs(ground(x+1.8,d)-ground(x-1.8,d))>2.4||abs(ground(x,d+2)-ground(x,d-2))>2.5)continue
+   const p=[tx(d)+x,y,tz(d)],v=rr(),n=noise(x/27,d/36,831)
+   if(id==='mangrove'&&bank<3.2&&rr()<smooth(.43,.59,heat)){
+    broad(m,p,3.2+rr(3.2),rr,false,'mangrove')
+   }else if(bank<.06)continue
+   else if(id==='salt'){
+    // 盐湖边缘的浅色结晶只沿低处集结。
+    if(bank<7||n>.53)stone(m,p,.31+rr(.73),rr,id)
+   }else if(id==='volcanic'||id==='badlands'||id==='canyon'||id==='glacier'){
+    if(v<.44||n>.57){
+     const size=(id==='volcanic'||id==='badlands'?1.61:1)*(.48+rr(2.33))
+     stone(m,p,size,rr,id)
+     if(id==='volcanic'){
+      const k=step(p,.92,size*.51,-.4)
+      stone(m,k,size*.69,rr,id)
+     }
+    }
+   }else if(id==='desert'){
+    // 部分暖荒漠有柱状多肉和剑叶植丛，严寒和极端干旱时保留裸地。
+    if(n>.45&&rr()<smooth(.52,.67,heat)*smooth(.016,.064,rain)*smooth(.19,.09,frost)){
+     if(v<.28&&hash(seed+5371)>.29)cactus(m,p,2.41+rr(2.1),rr)
+     else agave(m,p,.73+rr(1.08),rr)
+    }else if(v<.42)stone(m,p,.45+rr(1.94),rr,id)
+   }else if(id==='tundra'||id==='plateau'||id==='alpine'||id==='moor'||id==='fjord'){
+    if(n>.69)stone(m,p,.42+rr(1.46),rr,'tundra')
+    else if(v<.52&&b.snow<.66)dwarf(m,p,1.86+rr(2.68),rr,false,true)
+    else if(b.snow<.77)tussock(m,p,.33+rr(.64),rr,id)
+   }else if(id==='prairie'||id==='steppe'||id==='savanna'||id==='wetland'||id==='delta'){
+    tussock(m,p,.61+rr(.88),rr,id)
+   }else if(id==='mediterranean'&&v<.64)dwarf(m,p,2.3+rr(2.9),rr,false,false)
+   else if((id==='rainforest'||id==='monsoon'||id==='karst')&&n>.41&&rr()<smooth(.49,.65,heat)*smooth(.49,.62,rain))fronds(m,p,1.7+rr(2.15),rr,false,true)
+   else if(id==='coast'&&v<.61)stone(m,p,.62+rr(1.21),rr,'tundra')
+  }
+ }
+ return {plant,scrub}
+})()
+
+
 function tree(m,p,h,b,r,far){
+ if(b.eco11&&earth11()){
+  r=rng(floor(r(4294967295)))
+  if(flora11.plant(m,p,h,b,r,far))return
+ }
  let [x,y,z]=p,conifer=b.snow>.4||r()<clamp(.56+(b.weights?.[18]||0)*.48-b.red*.46)
  let green=conifer?pick(['#1b6755','#2f7652','#25614c','#376750','#447851','#285d50'],r):pick(['#65973d','#8dab40','#629844','#78af49','#518848'],r)
  let coat=color(green,pick(['#dc642b','#efb536','#d24527','#c57d25'],r),b.red*(conifer?.45:1))
@@ -4242,7 +5007,7 @@ function place(m,p,f,reverse=false){
 }
 // 灯火、屋顶轮廓与街巷是辨认城区的主要线索。近处可见店面、雨棚和退台，
 // 穿过近郊后，街坊逐渐变高，远处只绘制天际线与有灯光的立面。
-function builtCity8(d){return (cityAt8(d)?.density||0)>.14}
+function builtCity8(d){return earth11()||(cityAt8(d)?.density||0)>.14}
 // 从镜头到车头前后各一截车厢的投影，组成有宽度的观察通道。
 // 相机转到高处时，屋顶低于通道的楼、树木和铺装保留在画面中。
 function hiddenBlock9(x,y,z,w,h,l){
@@ -4290,10 +5055,180 @@ function suburbanOffset9(d){
  const end=min((q.id+1)*span-127,q.station+1934)
  return -line.hubBias*smooth(end,q.station+1194,d)
 }
+// 同一块地由城镇建筑、农舍和植被共用。城镇瓦片先于植被生成，
+// 进路变化后重建记录；随区间一起回收，沿长途线路不累积。
+function parcels11(start,reset=false){
+ const q=knot(floor(start/span))
+ if(!q.parcels11||q.parcels11.rev!==routeVersion)q.parcels11={rev:routeVersion}
+ const map=q.parcels11
+ if(reset||!map[start])map[start]={urban:[],rural:null,planned:false}
+ return map[start]
+}
+function occupied11(plots,X,Z,pad){
+ for(const p of plots)if(abs(p.X-X)<p.w+pad&&abs(p.Z-Z)<p.l+pad)return true
+ return false
+}
+// 由田地和通勤条件形成疏密不同的房屋组团。空旷区不设置保底生成概率。
+// 地块按世界坐标检查相邻建筑与轨道，不让弯道内侧的房屋彼此重叠。
+function hamlet11(start,site,density){
+ let slots=parcels11(start)
+ if(slots.rural)return slots
+ if(density>.04&&!slots.planned){
+  cityBlocks8(new Mesh(track(start)),start)
+  slots=parcels11(start)
+ }
+ const lots=slots.rural=[]
+ const sector=knot(floor(start/span))
+ if(sector.wild11||density>=.3||sector.id<0)return slots
+ const salt=sector.salt+Math.imul(6151,start)
+ const radii=[27,47,67,88,110,138,177,225]
+ for(let i=0;i<6;i++){
+  const d=start+8+i*16,s=rural11(d),pop=clamp(s.pop)*(1-smooth(.015,.30,density))
+  if(pop<.002||s.wild>=.995)continue
+  const x0=tx(d),Z=tz(d),b=climate(d)
+  for(let side of [-1,1]){
+   const band=noise(side*2.3,d/211,91331)
+   for(let j=0;j<radii.length;j++){
+    const n=salt+Math.imul(i,5747)+j*8719+side*19211,r=rng(n)
+    const near=j<3,rad=radii[j]+r(4)-2,x=rad*side,X=x0+x
+    const group=.44+.43*band+.63*noise(x/72,d/83,53166)
+    let p=pop*group*(near?.52:j<6?.32:.17)
+    if(r()>p||site?.reserved(x,d,11)||occupied11(slots.urban,X,Z,8)||occupied11(lots,X,Z,7))continue
+    if(clearWay(x,d,9.1)||clearWay(X-tx(d-6),d-6,7.8)||clearWay(X-tx(d+6),d+6,7.8))continue
+    const y=ground(x,d,b)
+    if(y<=max(1,tide6(d,x)+.86)||y>ty(d)+38||abs(ground(x+5,d,b)-y)>2.3||abs(ground(x-5,d,b)-y)>2.3||
+      abs(ground(X-tx(d+6),d+6)-y)>2.6||abs(ground(X-tx(d-6),d-6)-y)>2.6)continue
+    const urban=pop*(.72+.45*band)
+    const type=urban>.5&&r()<smooth(.5,.96,urban)*.73?urban>.88&&j>=2&&r()<.21?3:2:
+       j<2&&side<0&&i===1&&urban>.27&&r()<.094?1:0
+    lots.push({X,Z,w:6.5,l:5.58,y:y-.39,type,n,side,near,style:dwellStyle11(b.eco11,r),snow:b.snow})
+   }
+  }
+ }
+ return slots
+}
+// 近处用精细民居，稍远处使用带窗材质、山墙和烟囱的轻量住宅。
+function hamletMesh11(m,plan,near){
+ let count=0
+ for(const {X,Z,y,type,n,side,near:close,snow,style} of plan.rural){
+  if(close!==near)continue
+  const r=rng(n+1291)
+  place(m,[X,y,Z],()=>{
+   if(style&&type<2){regionalHome11(m,style,r,snow,near);return}
+   if(type===1||near&&count++<3){cottage(m,r,type,snow);return}
+   const tile=snow>.35?'#eef7ff':pick(['#b3583a','#bb673e','#73584b','#456a77','#975140'],r)
+   const wall=pick(['#ffe1b2','#e5c9a3','#dfba9c','#f0ebdc','#dcc9b8','#c7d6cf'],r)
+   const h=type===3?21+r(6):type===2?10.2+r(6.5):3.9+r(2.7),w=4+r(.84),l=3.6+r(.94)
+   m.box(0,(h-3.16)/2,0,w*2,h+3.16,l*2,tint(wall,1,17.25))
+   if(type){
+    m.box(0,h+.03,0,2*w+.42,.41,2*l+.42,tile)
+    m.box(0,h+.67,0,w,1.27,l*.82,'#817e77')
+   }else{
+    for(let side of [-1,1]){
+     m.quad([-w-.25,h,side*(l+.37)],[w+.25,h,side*(l+.37)],[w+.25,h+2.37,0],[-w-.25,h+2.37,0],side===1?tile:tint(tile,.86))
+     m.tri([side*w,h,-l],[side*w,h,l],[side*w,h+2.37,0],wall)
+    }
+    m.box(-1.76,h+1.64,.84,.82,3.15,.82,'#8a614c')
+   }
+  },side===1)
+ }
+}
+
+
+// 民居随当地气候渐变。高脚宽檐便于通风避水，干热区以厚墙围出小院，
+// 多雪区采用陡屋面。远景保留轮廓，近景才有台阶、栏杆和炉烟囱。
+function dwellStyle11(e,r){
+ if(!e)return 0
+ if(r()<max(smooth(.21,.46,e.frost),smooth(.37,.18,e.heat)))return 3
+ if(r()<smooth(.62,.84,e.heat)*smooth(.51,.75,e.rain))return 1
+ if(r()<smooth(.43,.17,e.rain)*smooth(.26,.51,e.heat))return 2
+ return 0
+}
+function regionalHome11(m,style,r,snow,near){
+ const timber='#644435',glass='!#405460',linen='#f3d9a7'
+ const pane=(x,y,z,w,h,c)=>m.quad([x,y,z-w],[x,y,z+w],[x,y+h,z+w],[x,y+h,z-w],c)
+ function post(x,z,lo,hi,t,c){
+  pane(x,lo,z,t,hi-lo,c)
+  m.quad([x-t,lo,z],[x+t,lo,z],[x+t,hi,z],[x-t,hi,z],c)
+ }
+ if(style===2){
+  const body=pick(['#c2885e','#e2b387','#d1a379','#edcc9a','#aa7854'],r)
+  const crown=tint(body,1.17),door=pick(['#276869','#4e6982','#6b4038'],r)
+  const h=3.6+r(2.1),h2=3.1+r(.7)
+  m.box(-1.63,(h-3)/2,0,5.49,h+3,8.6,tint(body,1,17.25))
+  m.box(3.06,(h2-3)/2,-2.63,4.14,h2+3,3.35,tint(body,.94,17.25))
+  m.box(-1.63,h,0,5.71,.39,8.78,crown)
+  m.box(3.06,h2,-2.63,4.34,.29,3.53,body)
+  m.box(3.08,-.43,4.04,4.14,4.48,.33,body)
+  pane(5.07,-2,1.51,2.57,3.82,body)
+  if(near){
+   m.box(3.1,.35,1.58,4.1,.19,4.95,crown)
+   pane(5.13,.01,1.69,.87,1.92,door)
+   pane(1.15,.44,1.76,.91,2.09,timber)
+   m.box(5.11,1.98,1.68,.67,.24,2.13,timber)
+   for(let x of [-4.2,.95])m.box(x,h+.23,0,.42,.54,8.53,body)
+   for(let z of [-4.12,4.12])m.box(-1.63,h+.23,z,5.48,.54,.37,body)
+  }
+  return
+ }
+ const high=style===1,w=4.29,l=3.62+r(.6),floorY=high?1.49+r(.42):.45
+ const wall=high?pick(['#b78960','#ac6e46','#e0b976','#916043'],r):pick(['#78543f','#965a3f','#a25736','#c1a77d'],r)
+ const h=floorY+(high?3.38:3.96+r(1.1)),rise=high?1.76+r(.81):3.54+r(.76)
+ const roof=snow>.48?'#f0f7ff':pick(high?['#BB7644','#906b43','#8d4e31']:['#3f565f','#38545a','#7b3c2f'],r)
+ const bottom=high?floorY:-3
+ m.box(0,(h+bottom)/2,0,2*w,h-bottom,2*l,tint(wall,1,17.125))
+ if(high){
+  for(let x of [-3.84,3.87])for(let z of [l-.45,.45-l])post(x,z,-2.94,floorY,.2,timber)
+  m.box(.55,floorY,0,2*w+1.52,.27,l*2+.44,timber)
+ }
+ const e=high?.93:.53
+ for(let s of [-1,1]){
+  m.tri([s*w,h,-l],[s*w,h,l],[s*w,h+rise,0],wall)
+  const b=h-e*rise/l,a=w+e,c=(l+e)*s
+  m.quad([-a,b,c],[a,b,c],[a,h+rise,0],[-a,h+rise,0],s>0?roof:tint(roof,.85))
+  if(near)m.quad([-a,b,c],[a,b,c],[a,b-.23,c],[-a,b-.23,c],timber)
+ }
+ if(!near)return
+ pane(w+.051,floorY,0,.81,2.4,timber)
+ pane(w+.08,floorY+.88,0,.55,1.18,glass)
+ pane(w+.051,h+.14,0,.7,high?.51:1.24,linen)
+ pane(w+.096,h+.19,0,.57,high?.39:1.08,glass)
+ if(high){
+  for(let s of [-1,1]){
+   for(let z of [1.23,l-.2])post(5.36,s*z,-2.54,h-.22,.104,timber)
+   pane(5.36,floorY+.94,s*(l+1.03)/2,(l-1.43)/2,.15,linen)
+  }
+  m.quad([5.59,floorY,-.86],[5.59,floorY,.86],[6.64,.14,.86],[6.64,.14,-.86],timber)
+ }else{
+  m.box(-1.41,h+rise-.94,1.25,1.13,3.51,1.01,'#77594f')
+  m.box(-1.41,h+rise+.84,1.25,1.39,.24,1.28,timber)
+  m.box(w+.6,floorY+2.51,0,1.45,.21,2.76,roof)
+  m.box(w+.37,.29,0,1.14,.61,2.72,'#a29482')
+ }
+}
+
+
 function cityBlocks8(m,start){
  const mid=start+48,city=cityAt8(mid)
- if(!city||city.density<=.14)return
- const place=settlement9(mid),style=place.style|0
+ const next11=earth11()
+ if(!city||city.density<=(next11?.04:.14))return
+ const slots=next11?parcels11(start,true):null
+ if(slots)slots.planned=true
+ const node11=next11?knot(floor(mid/span)):null
+ if(node11?.wild11)return
+ const place=next11&&Number.isInteger(city.i)&&knot(city.i).urban8?placeData9(knot(city.i)):settlement9(mid),style=place.style|0
+ const side11=next11?city.density:0
+ // 活动强度随里程和距干道远近变化，街巷比两侧高层更早出现。
+ function spill11(x,d){
+  const edge=smooth(80,1260,abs(x)),k=noise(x/233,d/340,7825)
+  const front=(.07-.2*edge)*(1-side11)*smooth(0,.34,side11)
+  return clamp(side11+front+(.31*k-.155)*smooth(.025,.25,side11)-edge*.096)
+ }
+ const bare11=next11&&side11<.68
+ function claim11(X,Z,w,l){
+  if(bare11)slots.urban.push({X,Z,w,l})
+ }
+ const snowRoof11=next11&&climate(mid).snow>.34
  const local=urbanPalettes9[style]||urbanPalettes9[0]
  const core=city.kind==='core',outer=city.kind==='outer',port=city.kind==='port'
  const level=clamp((place.level||4)-4,0,2),density=smooth(.1,.91,city.density)
@@ -4378,20 +5313,25 @@ function cityBlocks8(m,start){
  // 内侧街道与音障之间留检修步道。路沿、分隔线、树池、站前斑马线按同一里程采样。
  function road9(side){
   const rand=rng(salt+side*29393),edge9=side>0?'right':'left'
+  if(next11&&side11<.055)return
   function point(u){
    const a=rowFor(u),x=a[edge9]+side*9.1,dx=x-a.x
    if(crossing(a)||suburban(a,x-6.2,x+6.2)||waterOrRoad(a,x))return null
    const base=ground(dx,u),g1=ground(dx-6,u),g2=ground(dx+6,u)
    if(min(base,g1,g2)<.21||max(abs(g1-base),abs(g2-base))>1.34)return null
-   return {x,y:max(base,g1,g2)+.124,z:a.z0,d:u}
+   const width11=next11?smooth(.048,.273,cityAt8(u)?.density||0):1
+   return {x,y:max(base,g1,g2)+.124,z:a.z0,d:u,width11}
   }
   let A=point(start)
   for(let u=start+12;u<=start+96;u+=12){
    let B=point(u)
    if(A&&B&&abs(A.x-B.x)<7&&abs(A.y-B.y)<1.24){
-    const P=(a,k,t=0)=>[a.x+side*k,a.y+t,a.z]
+    const P=(a,k,t=0)=>[a.x+side*k*a.width11,a.y+t,a.z]
     const lane=(i,j,y,c)=>m.quad(P(A,i,y),P(A,j,y),P(B,j,y),P(B,i,y),c)
-    lane(-6.3,6.3,0,paving);lane(-3.91,3.91,.032,'#465466')
+    const span11=min(A.width11,B.width11)
+    lane(-6.3,6.3,0,paving);lane(-3.91,3.91,.032,next11&&span11<1?color('#b09871','#465466',span11):'#465466')
+    claim11((A.x+B.x)/2,(A.z+B.z)/2,6.3*max(A.width11,B.width11)+abs(A.x-B.x)*.5,6.05)
+    if(span11<.86){A=B;continue}
     lane(-.071,.071,.063,'#d9b578')
     lane(-3.43,-3.28,.079,'#c6c8c1');lane(3.28,3.43,.079,'#c6c8c1')
     if(u===start+96&&mod(start,192)===0)for(let i=0;i<7;i++){
@@ -4409,7 +5349,7 @@ function cityBlocks8(m,start){
     }else{
      const e=x-5.01*side
      flat(e,y+.099,z,1.1,1.71,'#637a4c')
-     plant(e,y+.11,z,rand,style===3)
+     plant(e,y+.11,z,rand,style===3&&!snowRoof11)
     }
    }
    A=B
@@ -4420,7 +5360,7 @@ function cityBlocks8(m,start){
   flat(X,y+.24,Z,w,1.18,paving)
   flat(X,y+.25,Z,1.04,l,paving)
   for(const i of [-1,1]){
-   plant(X+i*w*.55,y+.17,Z-i*l*.5,r,style===3)
+   plant(X+i*w*.55,y+.17,Z-i*l*.5,r,style===3&&!snowRoof11)
    if(r()>.48)plant(X-i*w*.56,y+.17,Z-i*l*.65,r)
   }
   if(w>7&&l>7){
@@ -4454,6 +5394,7 @@ function cityBlocks8(m,start){
     if(rows.some(it=>suburban(it,X-w-2,X+w+2)))continue
     const xx=X-center.x,y=ground(xx,center.d)
     if(y<.24||abs(y-ty(center.d)+.81)>2.5||abs(ground(xx+w,center.d)-y)>1.38||abs(ground(xx-w,center.d)-y)>1.38)continue
+    claim11(X,Z,w,l)
     let type=r()
     if(w>9&&type<.34){
      mass(X,Z,w,l,y-3,y+.21,'#747574','#5a6267')
@@ -4501,7 +5442,11 @@ function cityBlocks8(m,start){
     if(near)w=(step-2.93)*.45
     let x=side*(pos+step*.5),X=center.x+x
     pos=limit
-    if(!near&&r()>(far?.93:.985)*mix(.59,1,density)*(small?.82:1))continue
+    const flux=next11?spill11(x,d):1
+    if(next11){
+     const chance=(near?.993:far?.93:.987)*smooth(far?.16:near?.046:.083,far?.815:near?.416:.664,flux)*(small&&!near?.87:1)
+     if(r()>chance)continue
+    }else if(!near&&r()>(far?.93:.985)*mix(.59,1,density)*(small?.82:1))continue
     let l=gap*(near?.84:far?.62+r(.23):.58+r(.27))-.92
     if(l<3.46)continue
     let blocked=false
@@ -4521,11 +5466,24 @@ function cityBlocks8(m,start){
     if(y<.51||y>ty(d)+37)continue
     const slope=max(abs(ground(x-w,d)-y),abs(ground(x+w,d)-y))
     if(slope>8.8)continue
+    if(next11){
+     if(y<tide6(d,x)+.77||slope>2.3+6.5*smooth(.22,.55,flux))continue
+     if(abs(x)<285&&rows.some(row=>farmSpace6(X-row.x,row.d,w+1.1)))continue
+     const g=ground(X-rows[0].x,rows[0].d),h=ground(X-rows[4].x,rows[4].d)
+     if(max(abs(y-g),abs(y-h))>max(4,7*smooth(.21,.58,flux)))continue
+     claim11(X,Z,w+.6,l+.66)
+     // 宅地逐步混入修理厂、仓储、铺面和公寓。沿街与远侧空地错峰更新。
+     if(flux<.316+r(.195)){
+      const use11=j>=1&&w>8&&r()<.11+.41*smooth(.138,.47,flux)?2:1
+      blocks.push({X,Z,w,l,y,side,near,far,hero:false,j,slope,r:rng(salt+Math.imul(d,1137)+j*3613+side*29443),use11,flux})
+      continue
+     }
+    }
     if(!far&&j<2&&r()<(near?.107:.045)&&slope<1.82){
      park9(X,Z,y,w,l,r)
      continue
     }
-    const hero=(j===1||j===4||far&&j===1)&&mod(floor(start/96)+j*8+side*7+floor(hash(city.salt)*50),
+    const hero=(!next11||flux>.71)&&(j===1||j===4||far&&j===1)&&mod(floor(start/96)+j*8+side*7+floor(hash(city.salt)*50),
       core?7:12)===0&&(far||first===start)
     if(near){
      mass(X,Z,w+.49,l+.6,y-3.8,y+.19,'#88877d','#c4b8a5')
@@ -4537,23 +5495,59 @@ function cityBlocks8(m,start){
       m.box(x0,y+.94,a,1.08,.51,2.34,'#4c824c')
      }
     }
-    blocks.push({X,Z,w,l,y,side,near,far,hero,j,slope,r:rng(salt+Math.imul(d,1137)+j*3613+side*29443)})
+    blocks.push({X,Z,w,l,y,side,near,far,hero,j,slope,flux,r:rng(salt+Math.imul(d,1137)+j*3613+side*29443)})
    }
   }
  }
  for(const side of [-1,1])road9(side)
  lots9(start,48,false);lots9(start+48,48,false);lots9(start,96,true)
  function building9(B){
-  let {X,Z,w,l,y,side,near,far,hero,j,slope,r}=B
+  let {X,Z,w,l,y,side,near,far,hero,j,slope,r,flux}=B
+  if(B.use11){
+   const shop=B.use11===2,foot=y-max(slope+3.8,6)
+   const tint11=pick(['#ad6548','#91624c','#53727f','#574f4f','#af583d'],r)
+   const tile11=snowRoof11?'#e2ebee':shop?pick(['#66859c','#aebbc1','#4a6f7f'],r):tint11
+   const c=local[floor(r(4))]
+   const a=min(w*.82,(shop?14:5.1)+r(shop?10:2)),b=min(l*.78,(shop?11:4.5)+r(shop?5:2.6))
+   const h=y+(shop?5.8+r(2.9):r()>.53?6.2:3.86),v=shop?1.69:2.34
+   if(!far){
+    mass(X,Z,w*.98,l*.98,foot,y+.08,'#77827f',shop?'#a09f95':'#879c56')
+    flat(X-side*(w+a)*.5,y+.113,Z,(w-a)*.5,min(l*.47,shop?6:1.22),paving)
+   }
+   mass(X,Z,a,b,far?foot:y+.06,h,c,tile11,shop?2:1.125)
+   for(const k of [-1,1]){
+    const x=X+k*(a+.39)
+    m.quad([x,h,Z-b-.3],[x,h,Z+b+.3],[X,h+v,Z+b+.3],[X,h+v,Z-b-.3],k===1?tile11:tint(tile11,.83))
+    m.tri([X-a,h,Z+k*b],[X+a,h,Z+k*b],[X,h+v,Z+k*b],c)
+   }
+   if(far)return
+   const F=X-side*(a+.03)
+   if(shop){
+    for(let k of [-1,1]){
+     panel(F,Z+b*k*.46,y+.1,y+4.13,min(2.71,b*.31),'#50616b')
+     panel(F-.04*side,Z+b*k*.46,y+4.13,y+4.42,min(2.85,b*.34),'!#ffce86')
+    }
+    if(w-a>4.7)car9(X-side*(w+a)*.5,y+.16,Z+b*.28,r)
+    for(let i of [-1,1])m.box(X+.45*a,h+1.41,Z+i*.44*b,1.96,1.51,2.32,'#a8b6bb')
+   }else{
+    panel(F,Z,y+.1,y+2.48,.94,'#633e30')
+    flat(F-side*.48,y+2.52,Z,.72,1.3,'#d7ccb6')
+    m.box(X+.36*a,h+v-.16,Z+.46*b,.83,v+.78,.86,'#986752')
+    if(l>b+4.4&&r()<.75)plant(X-.46*w*side,y+.02,Z+(l+b)*.5,r)
+    if(near&&w-a>3&&l>8.9&&r()<.52)car9(X-side*(w+a)*.5,y+.12,Z-.61*l,r)
+   }
+   return
+  }
   const form=floor(r(4)),tint9=pick(sign,r)
   let glass=hero||r()<(core?.72:near?.14:port?.24:.32)
   const c=glass?local[5+floor(r(3))]:local[floor(r(5))]
   const glass2=local[5+floor(r(3))],cap=pick([tile,'#888c8b','#74838b','#c0b09c','#586474'],r)
   const intensity=[1.04,1.09,1.17,.59,.71,.65,.63][style]||1
-  const skyline=(core?164:port?48:outer?28:83)*intensity*scale*density
+  const spire11=smooth(.36,1,flux)
+  const skyline=next11?(6+151*spire11*spire11)*intensity*scale:(core?164:port?48:outer?28:83)*intensity*scale*density
   const cluster=.78+.32*sin(start/123+side*j*.49)+.28*sin(X/117+Z*.003)
   const rise=near?min(19,skyline*.32):far?skyline:skyline*.85
-  const height9=hero?max(44,(core?189+r(75):98+r(46))*intensity*scale*max(.55,density)):
+  const height9=hero?next11?max(35,(62+135*spire11+r(65))*intensity*scale*spire11):max(44,(core?189+r(75):98+r(46))*intensity*scale*max(.55,density)):
     7.27+3.33*floor((3.8+rise*(.26+.86*r()**1.46)*cluster)/3.33)
   const roof=y+height9,base=y-max(6,slope+4)
   const glassType=(glass?0:form===0?2:1)+.125*(form%3)
@@ -4733,16 +5727,23 @@ function cityBlocks8(m,start){
 function district(m,start,near){
  const garden10=ridgeVillages10.layout(start)
  if(gorgeRegion8(start))return
- if((cityAt8(start+48)?.density||0)>.14)return
+ const active11=earth11(),urban11=cityAt8(start+48)?.density||0
+ if(active11?urban11>=.68:urban11>.14)return
+ const layout11=active11?hamlet11(start,garden10,urban11):null
  const r=rng(seed+start*51+(near?770:314)),c=climate(start+48)
  let n=near?48:144
  for(let k=0;k<n;k++){
   let d=start+r(96),b=climate(d),x=(r()<.5?-1:1)*(near?6+r(71):77+r(270)),u=abs(x)
   if((garden10&&garden10.reserved(x,d,5))||clearWay(x,d,5))continue
   let y=ground(x,d,b)
-  if(r()<(b.arid*.98+b.weights[11]*.98)||y>69+102*(1-b.ice)||abs(ground(x+2,d,b)-ground(x-2,d,b))>3.55)continue
-  if(x>10&&x<22&&abs(d-knot(indexAt(d)).station)<840||u<9||y<2||abs(d-knot(indexAt(d)).station+62)<138&&u<26)continue
-  if((u>=20&&u<74||u>=77&&u<148)&&abs(d-knot(indexAt(d)).station)<385&&abs(mod(u-(near?26:84)+9,near?18:19)-9)<7.5)continue
+  if(r()<(b.arid*(active11?.88:.98)+b.weights[11]*.98)||y>69+102*(1-b.ice)||abs(ground(x+2,d,b)-ground(x-2,d,b))>3.55)continue
+  const local11=knot(indexAt(d))
+  if(u<9||y<2||!local11.wild11&&(x>10&&x<22&&abs(d-local11.station)<840||abs(d-local11.station+62)<138&&u<26))continue
+  if(active11){
+   if(urban11>.035&&r()<smooth(.035,.68,urban11))continue
+   const X=tx(d)+x,Z=tz(d),pad=near?3.45:5.1
+   if(occupied11(layout11.rural,X,Z,pad)||occupied11(layout11.urban,X,Z,pad))continue
+  }else if((u>=20&&u<74||u>=77&&u<148)&&abs(d-knot(indexAt(d)).station)<385&&abs(mod(u-(near?26:84)+9,near?18:19)-9)<7.5)continue
   if(x<0&&!near&&b.water>.53&&u<145)continue
   if(u<14||u<23&&b.town>.18||r()>(.45+b.forest*.89)*(1-b.town*.8))continue
   let h=(near?4+r(6):6.7+r(7.1))
@@ -4752,7 +5753,8 @@ function district(m,start,near){
   if(near&&b.weights[12]>.12&&r()<b.weights[12])bamboo(m,pos,h,r)
   else tree(m,pos,h,b,r,!near)
  }
- for(let k=0;k<6;k++){
+ if(active11)hamletMesh11(m,layout11,near)
+ else for(let k=0;k<6;k++){
   let d=start+8+16*k,b=climate(d),place9=settlement9(d)
   const range=[155,245,434,731,772,880,1080][place9.level],town=smooth(range,range*.24,abs(d-knot(indexAt(d)).station+60))
   for(let sign of [-1,1]){
@@ -4780,7 +5782,8 @@ function district(m,start,near){
  if(near){
   for(let k=0;k<120;k++){
    let d=start+r(96),x=(4.5+r(12))*(r()<.5?-1:1),y=ground(x,d,c),p=[tx(d)+x,y-.12,tz(d)]
-   if(r()<c.arid*.96||clearWay(x,d)||x>11&&abs(d-knot(indexAt(d)).station)<840||y<3||abs(d-knot(indexAt(d)).station+68)<134)continue
+   const local11=knot(indexAt(d))
+   if(r()<c.arid*.96||clearWay(x,d)||y<3||!local11.wild11&&(x>11&&abs(d-local11.station)<840||abs(d-local11.station+68)<134))continue
    let col=pick(['#b2c649','#729432','#557e49','#e8bb55','#efe99d'],r)
    if(c.snow>.52)col='#d4e7eb'
    for(let i=0;i<4;i++){
@@ -4803,6 +5806,7 @@ const works6={arch:['峡谷钢拱桥',432,-83],cable:['跨江斜拉桥',432,0],
 const kind6=n=>Object.keys(tripGroups6).find(k=>tripGroups6[k].includes(n))
 const itineraries6=new Map()
 function crossingBiome6(i,salt){
+ if(earth11())return ecoLand11(i,salt)
  if(i<=0)return biomeAt(0,salt)
  const cycle=floor(i/6),base=cycle*6,key=seed+'_'+firstLand+'_'+cycle
  let bag=itineraries6.get(key)
@@ -4832,7 +5836,7 @@ function crossingBiome6(i,salt){
 function passageAt(d){
  const i=round((d-72)/span),q=knot(i)
  if(q.passage)return q.passage
- const kind=kind6(q.valley),[name,len,water]=works6[kind],c=i*span+72
+ const kind=q.job11||kind6(q.valley),[name,len,water]=works6[kind],c=i*span+72
  // 山峡双线共用岸边隧道。入口与桥台共用同一里程，出口在第一处允许分岔的位置之前。
  const gorge8=kind==='arch'&&i>=0&&i>legacyUntil8&&(q.valley===6||q.valley===17||hash(q.salt+i*9181)>.62)
  const bore8=gorge8?{id:i,c:c+300,a:c+216,b:c+384,ridge:true,kind:'ridge',len:168}:null
@@ -4951,6 +5955,7 @@ function gallery8(roof){
 // 每一段都直接按世界种子与区间号取样，切线、回档、丢弃旧网格不需要累加历次爬升。
 let reliefPlan9=null
 function heightBand9(i){
+ if(earth11())return heightEarth11(i)
  const pass=typeof journey9!=='undefined'?journey9?.mode==='pass':
   typeof location!=='undefined'&&/(?:^|[?&])start=pass(?:&|$)/.test(location.search||'')
  let plan=reliefPlan9
@@ -4996,6 +6001,7 @@ function reliefRun9(t,n){
 }
 function datum9(d){
  const i=floor(d/span),t=d-i*span,p=heightBand9(i)
+ if(earth11()&&stationBand11(i).wild)return p.a+(p.b-p.a)*reliefRun9(t-424,2664)/2536
  return p.a+p.g*(reliefRun9(t-424,632)+reliefRun9(t-1840,1248))
 }
 function elevation9(d){return ty(d)+datum9(d)+hubLift7(d)}
@@ -5246,7 +6252,13 @@ function relief6(x,d,g,base,n,fine,wide){
   y=mix(y,g,smooth(219,388,v))
  }else if(u.kind==='plain'){
   const patch=smooth(-365,-266,t)*smooth(394,302,t)*smooth(319,206,X)
-  y=mix(g,h-.81,patch)
+  // 未开发的原野保留自然起伏。耕地按实际占用范围逐渐整平。
+  if(earth11()){
+   if(passageUse11(u).farm){
+    const reach=farms6.extent11(u,x)
+    if(reach)y=mix(g,h-.81,patch*smooth(reach+56,reach,X))
+   }
+  }else y=mix(g,h-.81,patch)
  }else if(u.kind==='city'){
   // 桥墩、公路、人行道以及街区共享一个标高，路堤只在桥台处升起。
   let deck=mix(h-10,h-.81,smooth(148,192,v)*smooth(24,10,X))
@@ -5456,6 +6468,7 @@ function resetLands(choice){
  corridors.length=0;independentCount=0;landPacks.clear();climateCache.clear()
 }
 function biomeAt(j,salt){
+ if(earth11())return ecoLand11(j*.5,salt)
  if(j<0)j=0
  const N=ranges4.length,pack=floor(j/N),id=pack+'_'+salt
  let list=landPacks.get(id)
@@ -5486,6 +6499,10 @@ function landAnchor(j){
 function climate(d){
  const cache=Number.isInteger(d)
  if(cache&&climateCache.has(d))return climateCache.get(d)
+ if(earth11()){
+  const c=climateEarth11(d)
+  return cache?keep11(climateCache,d,c,7168):c
+ }
  const f=(d-164)/(span*.5),i=floor(f),a=landAnchor(i),c=landAnchor(i+1)
  const t=smooth(.14,.904,f-i),w=new Float32Array(ranges4.length)
  w[a]+=1-t;w[c]+=t
@@ -5512,6 +6529,7 @@ function climate(d){
  return b
 }
 function zoneText(b){
+ if(b.eco11)return sceneName11(b.eco11)
  let from=ranges4[b.from][0],to=ranges4[b.to][0]
  return from===to||b.t<.15?from:b.t>.84?to:from+' → '+to
 }
@@ -5526,6 +6544,145 @@ function urbanProfile8(x,d,b){
  const q=knot(floor(d/span))
  return q.dive8?approachLevel8(q,x,d,y):y
 }
+// 以同一组山脊和地层噪声为底。在所有路基、桥隧、站场开挖之前完成自然塑形。
+// 地貌间按生态带的连续权重过渡。同一里程无论从哪一侧、哪种精度生成，采样值都一致。
+function regionalBed11(x,d,y,h,b,fine,n,wide,ridge,crest){
+ const e=b.eco11,u=abs(x),f=smooth(19,94,u)*(1-.67*b.town)*(1-smooth(.01,.53,b.urban8))
+ if(f<=0)return y
+ const a=bedForm11(e.from,x,d,y,h,fine,n,wide,ridge,crest)
+ if(e.from===e.to||e.t<=0)return mix(y,a,f)
+ const c=bedForm11(e.to,x,d,y,h,fine,n,wide,ridge,crest)
+ return mix(y,mix(a,c,e.t),f)
+}
+function bedForm11(kind,x,d,y,h,fine,n,wide,ridge,crest){
+ const u=abs(x),side=x<0?-1:1,away=smooth(72,390,u)
+ switch(kind){
+  case 'glacier':
+  case 'fjord':{
+   // 能辨认出平底的冰蚀槽谷。峡湾一岸没入水中，另一岸露出磨蚀过的肩台。
+   const inlet=kind==='fjord'&&x<0,w=96+34*sin(.0057*d+side)+57*wide+15*n+(inlet?88:0)
+   const r=clamp((u-w)/166),wall=r*r*(1.9-.9*r)
+   const floorY=inlet?-12+4*fine+4*n:h-3+5*(n-.5)+2*ridge
+   const rim=82+113*crest+75*n+59*ridge+smooth(192,540,u)*(57+126*wide)
+   return mix(floorY+wall*rim,y,.12+.28*wall)
+  }
+  case 'alpine':{
+   const cirque=crest*crest*(1-wide)*smooth(140,420,u)
+   return y+cirque*(83*ridge-121)+away*(19*ridge+8*n)
+  }
+  case 'karst':{
+   // 石灰岩由低地中陡然升起。岩性起伏决定峰形，峰林之间留有相连的洼地。
+   const mass=.63*n+.21*ridge+.16*wide+.083*(fine-.5)
+   const peaks=smooth(.44,.67,mass),summit=smooth(.63,.84,mass)
+   const apron=1+7*n+4*wide+2.4*fine+away*(8+31*crest)
+   const cap=(76+52*wide+25*ridge)*peaks+71*summit
+   return .26*y+.74*(apron+cap)
+  }
+  case 'volcanic':{
+   // 一个喷发中心对应一个火山锥。锥底始终落在本地噪声格内，格边只有连续的熔岩台阶。
+   const k=floor(d/1824),v=seed+Math.imul(k,169211)
+   const lava=.72*n+.3*wide+.08*ridge
+   const steps=smooth(.27,.34,lava)*14+smooth(.50,.59,lava)*25+smooth(.72,.825,lava)*31
+   let q=h-6+6*fine+6*ridge+steps+away*(13+37*wide)+.11*(y-h)
+   if(side!==(hash(v+53)<.5?1:-1))return q
+   const axis=d-1824*k-912+(hash(v+79)-.5)*480
+   if(abs(axis)>=610||u>=1390)return q
+   const cx=434+274*hash(v+11),radius=460+140*hash(v+1051)
+   const r=sqrt((u-cx)**2+axis**2)/radius
+   if(r>=1)return q
+   const summit=263+83*hash(v+161)
+   const cone=(1-r)*(1-r*.57)
+   const crater=1-smooth(.035,.178,r)
+   return q+summit*(cone-.35*crater)+31*smooth(.13,.46,r)*smooth(.92,.51,r)*ridge
+  }
+  case 'badlands':{
+   // 长风向的侵蚀脊，脊端逐步破碎为孤立的桌山。
+   const axial=sin(.032*x+.008*d+.53*sin(d*.011)+1.55*wide)
+   const remnant=smooth(.15,.91,axial+.55*(n-.5))*(12+32*ridge+22*wide)
+   const cap=smooth(.38,.57,n)*22+smooth(.63,.71,n)*36
+   return .42*y+.58*(h-5+4*fine+8*n+cap+remnant+away*wide*45)
+  }
+  case 'desert':{
+   // 沙脊的迎风面长，背风面陡。两列不同波长的沙脊沿相同的主风向展布。
+   const w=x*.024+d*.008+1.5*sin(.009*d+side)+.96*n+.73*wide
+   const ripple=.5+.40*sin(w)-.105*sin(2*w)
+   const sheet=.5+.5*sin(.014*x+.005*d+2.1*n+.35*sin(.021*d))
+   return h-5+fine*2+sheet*9+(11+15*wide+8*away)*ripple+away*(.15*y+12*crest)
+  }
+  case 'salt':{
+   // 盐壳沿湖岸的等高线铺展，盆地边缘向冲洪积扇缓缓抬升。
+   const playa=-.2+1.25*n+.45*wide+.16*fine-.86*smooth(.53,.84,crest)
+   return mix(playa,5+.67*y+13*ridge,smooth(286+117*wide,757,u))
+  }
+  case 'wetland':
+  case 'mangrove':
+  case 'delta':
+  case 'rainforest':{
+   // 一条主河汊和两岸高于常水位的滩脊。内弯与旧河道之间的小水洼受同一条曲流控制。
+   const jungle=kind==='rainforest',tidal=kind==='mangrove',plain=kind==='delta'
+   const axis=174+43*sin(.011*d+side)+54*sin(.0048*d-2*side)+29*(wide-.5)
+   const bank=abs(u-axis+15*(fine-.5))
+   const reed=tidal?.27:plain?2.8:jungle?3.2:1.05
+   const levee=1.13*smooth(20,40,bank)*smooth(77,42,bank)
+   const silt=reed+levee+(n-.5)*4.4+(fine-.5)*1.31+1.03*(wide-.5)
+   const bed=mix(-3.7+.87*fine,silt,smooth(9+9*n,37+15*n,bank))
+   const flood=mix(bed,y,smooth(jungle?229:391,jungle?490:978,u))
+   return jungle&&x>0?y:flood
+  }
+  case 'tundra':
+  case 'moor':{
+   // 低丘间的小冰蚀湖和泥炭沼。
+   const bog=smooth(.43,.71,.52*wide+.44*n+.21*ridge)
+   return mix(1.2*(fine-.41)+2.5*(n-.58),h-6+13*wide+5*ridge,bog)+smooth(225,994,u)*.28*y
+  }
+  case 'plateau':{
+   const rim=smooth(.39,.49,.63*wide+.21*n+.16*ridge)
+   return mix(y,h+9*(n-.5)+4*(fine-.5)+away*(31+71*rim+22*n),.66)
+  }
+  case 'prairie':
+  case 'savanna':
+  case 'steppe':{
+   const swell=kind==='steppe'?34:kind==='savanna'?22:13
+   return mix(h+2*(fine-.5)+6*(n-.5)+swell*(wide-.39),y,.18+.33*away)
+  }
+  case 'coast':{
+   if(x<0)return y
+   const cliff=smooth(79+28*n,174+42*wide,u)
+   return .47*y+.53*(h+5*(n-.5)+cliff*(39+23*ridge+29*n+31*away))
+  }
+  case 'canyon':{
+   const slip=smooth(.39,.62,n+.14*ridge)*27
+   return y+smooth(93,240,u)*(slip+17*crest)
+  }
+  default:return y
+ }
+}
+// 下伏岩层与积雪、道路铺装分层着色。只在有露头的区间调用颜色混合。
+function regionalStone11(col,x,d,y,b,rock,n,v){
+ const e=b.eco11,f=smooth(19,74,abs(x))*(1-.65*b.town)*(1-smooth(.02,.42,b.urban8))
+ if(f<=0)return col
+ const a=stoneForm11(e.from,col,y,rock,n,v)
+ if(e.t<=0||e.from===e.to)return a===col?col:color(col,a,f)
+ const c=stoneForm11(e.to,col,y,rock,n,v)
+ return a===col&&c===col?col:color(col,color(a,c,e.t),f)
+}
+function stoneForm11(kind,col,y,rock,n,v){
+ switch(kind){
+  case 'salt':return color(col,n*.75+v*.25>.44?'#fffbef':'#d8e8e6',.88*smooth(9,.8,y))
+  case 'volcanic':return color(col,n<.52?'#3b3840':'#644d43',.36+.43*rock)
+  case 'karst':return color(col,n>.46?'#c0bca3':'#95a699',rock*.76)
+  case 'fjord':
+  case 'glacier':return color(col,n<.46?'#526a7d':'#8ca0b1',rock*.68)
+  case 'mangrove':
+  case 'delta':
+  case 'rainforest':
+  case 'wetland':return color(col,n>.52?'#897d51':'#6f8346',smooth(5,.2,y)*.79)
+  case 'tundra':
+  case 'moor':return color(col,n>.41?'#85795a':'#a69966',smooth(8,.1,y)*.50)
+  default:return col
+ }
+}
+
 function stationGround7(x,d,b){
  const u=abs(x),h=ty(d)-.76,w=b.weights,side=x<0?-1:1
  const fine=noise(x/41,d/49,24),n=noise(x/158,d/204,735),wide=noise(x/381,d/352,745)
@@ -5558,11 +6715,11 @@ function stationGround7(x,d,b){
   y+=smooth(36,145,u)*(terrace*(w[7]+w[15]*.64)+w[19]*.24*terrace)*(1-.34*b.town)
   y+=w[19]*smooth(27,120,u)*sin(y*1.16)*.68
  }
- if(w[9]>.0001){
+ if(!b.eco11&&w[9]>.0001){
   let A=x*.053+d*.016+sin(d*.024+1.4*n)*1.39,B=d*.068-x*.011
   y+=w[9]*cut*(7.6+11*sin(A)+6*sin(B)+10*noise(x/73,d/91,11))
  }
- if(w[10]>.0001){
+ if(!b.eco11&&w[10]>.0001){
   let radial=hypot(u-425,(mod(d+320,1248)-624)*.92)
   y+=w[10]*cut*(35*ridge+9*fine+max(0,315-.82*radial)-max(0,96-radial*1.64))
  }
@@ -5577,6 +6734,7 @@ function stationGround7(x,d,b){
   y=mix(y,-2.3+5.5*noise(x/95,d/87,15),shore*(w[14]+w[21])*(1-smooth(245,612,u)))
   y-=w[8]*smooth(45,93,u)*(1-smooth(125,210,u))*20*flat
  }
+ if(b.eco11&&u>19)y=regionalBed11(x,d,y,h,b,fine,n,wide,ridge,crest)
  // 站前公路与站台分别整平，两边坡脚逐渐衔接原地形。
  if(x>49&&x<81)y=mix(y,h-.23,smooth(49,56,x)*smooth(81,74,x)*smooth(502,356,b.near))
  // 城区铺装在河床、车站切口、道路与铁路净空之前生成，最后仍由它们控制高程。
@@ -5588,13 +6746,14 @@ function landCol(x,d,y,b,r,slope){
  const u=abs(x),w=b.weights,n=noise(x/64,d/83,785),v=noise(x/24,d/21,913)
  let col=color(b.lo,b.hi,.14+.59*n+.22*v,2)
  let a=hash(seed+floor(x/23)+floor(d/62)*417)
- if(u>26&&u<213)col=color(col,a>.67?'#e8bc58':a>.32?'#9ba93d':'#719139',clamp(w[1]*.96+w[19]*.38+w[13]*.18+w[16]*.1))
+ if(u>26&&u<213)col=color(col,a>.67?'#e8bc58':a>.32?'#9ba93d':'#719139',clamp(w[1]*.96+w[19]*.38+w[13]*.18+w[16]*.1)*(b.eco11?b.farm11*smooth(.53,.07,slope):1))
  let rock=smooth(.29,1.17,slope+.13*(v-.5))
  const cold=clamp(b.ice+w[18]*.38+w[13]*.55)
  let stone=color('#837869','#494b53',cold*.77+.18*n)
  stone=color(stone,'#784d40',w[10]*.72)
  col=color(col,stone,clamp(rock*.93+smooth(58,163,y)*.72)*(1-.98*b.rock))
  if(y<6)col=color(col,'#ecd397',smooth(6,.4,y)*(1-b.ice)*(.78-.61*b.rock))
+ if(b.eco11&&u>19)col=regionalStone11(col,x,d,y,b,rock,n,v)
  let line=clamp(b.snow+(y-ty(d))*(.0006+.00178*cold)+.127*v+.16*n-.37*rock)
  let snow=smooth(.67,1,line)
  col=color(col,color('#f3f9ff','#d8f5ff',w[11]),snow)
@@ -5624,6 +6783,7 @@ function flowering(m,start){
  if(gorgeRegion8(start))return
  if((cityAt8(start+48)?.density||0)>.14)return
  let r=rng(seed+Math.imul(start,73583)+3812),b=climate(start+48),w=b.weights
+ flora11.scrub(m,start,b)
  let flower=w[16],cane=w[14],dry=w[9]+w[15]*.92+w[7]*.59
  if(flower+cane+dry<.025)return
  let colors=['#ff9f30','#ffdee8','#eed2fe','#e6537a','#edbc39','#ab79da']
@@ -5665,9 +6825,9 @@ const ridgeVillages10=(()=>{
   const n=round((start-q.id*span)/96)
   if(q.id<0||q.urban8)return null
   const route=anchors[journey9.mode],intro=route&&q.id===0&&n>16
-  const falls=q.valley===17&&n===6
+  const falls=q.valley===17&&n===6&&(!earth11()||q.job11==='arch')
   if(!falls&&(intro&&!route[n]||!intro&&![5,9,12,20,24,27,31].includes(n)))return null
-  const fixed=falls?'falls':intro?route[n]:route&&q.id===1&&n===31&&q.valley===17?'lift':''
+  const fixed=falls?'falls':intro?route[n]:route&&q.id===1&&n===31&&q.valley===17?earth11()?'tower':'lift':''
   if(q.gardens10?.version!==routeVersion)q.gardens10={version:routeVersion}
   if(q.gardens10[n]===undefined)q.gardens10[n]=site(q,start,n,fixed)
   return q.gardens10[n]
@@ -5684,6 +6844,8 @@ const ridgeVillages10=(()=>{
     wind>.49?(roll<.57?'rotor':roll<.82?'chalet':'garden'):
     b.walls>.32?(roll<.46?'pagoda':'tower'):b.sea>.42?(roll<.61?'tower':'rotor'):
     b.alpine>.59&&roll<.18?'lift':roll<.46?'tower':roll<.68?'garden':'chalet')
+  if(earth11()&&!fixed&&!habitatSite11(q,b,kind,d))return null
+  if(earth11()&&q.wild11&&kind!=='falls')return null
   const side0=b.sea>.27||b.walls>.29?1:r()<.5?1:-1
   let fallback=null
   for(let side of (kind==='falls'?[1]:[side0,-side0])){
@@ -6402,9 +7564,9 @@ function terrainTone6(x,d,h,slope,col){
  }
  if(u.kind==='city'){
   const city=abs(x)<18?'#8f9390':abs(x)<85?'#aaa89d':'#a0a993'
-  return color(col,city,.92*smooth(310,182,z)*smooth(305,253,abs(x)),2)
+  return color(col,city,.92*(earth11()?smooth(.06,.75,passageUse11(u).city):1)*smooth(310,182,z)*smooth(305,253,abs(x)),2)
  }
- if(u.kind==='plain')return color(col,'#92aa4d',.49*smooth(337,202,z)*smooth(280,170,abs(x)),2)
+ if(u.kind==='plain')return color(col,'#92aa4d',.49*(earth11()?passageUse11(u).farm:1)*smooth(337,202,z)*smooth(280,170,abs(x)),2)
  if(u.kind==='sea')return color(col,'#a8b492',.5*smooth(244,198,z),2)
  return col
 }
@@ -6465,11 +7627,14 @@ function metroCity6(m,start,u){
 }
 function port6(m,start,u){
  const sea=u.kind==='sea'
+ if(earth11()&&abs(start+48-u.c)>248)return
+ const sites=earth11()?passageUse11(u):null
+ if(sites&&!sites.pier)return
  // 灯塔坐落在高于潮线的石岬，另一侧设可辨认的扇形灯室与栏杆。
  if(sea){
   for(let k of [-1,1]){
    const d=u.c+176*k
-   if(d<start||d>=start+96)continue
+   if(d<start||d>=start+96||k<0&&sites&&!sites.cargo)continue
    const x=81*k,y=ground(x,d)
    place(m,[tx(d)+x,y,tz(d)],()=>{
     m.cyl(0,-2,0,6,6,'y','#847e70')
@@ -6487,6 +7652,7 @@ function port6(m,start,u){
   let d=u.c+134
   if(d<start||d>=start+96)return
   const side=hash(u.salt+u.id*101)>.5?1:-1
+  if(sites&&!sites.cargo){ruralJetty11(m,d,side);return}
   place(m,[tx(d)+side*162,0,tz(d)],()=>{
    m.box(0,.31,0,136,5.1,36,'#9b988c');m.box(0,2.86,0,136,.31,36,'#d8c6a1')
    for(let x of [-42,5,42]){
@@ -6851,6 +8017,106 @@ function buildBridge6(m,start){
 
 // 田园走廊。地块随地形采样线弯曲；谷仓、磨坊和牲畜各用刚体矩阵，避免模型随弯道扭曲。
 // 农田的静态部分随地形块回收，动物、风车叶片等只保留少量与线路无关的共享网格。
+// 人类活动的强度来自沿线聚落与农业条件。道路、耕地、航运与光源共用这一依据。
+// 本函数只读取地区属性，可从地形网格生成和道路净空检测调用，不访问 ground()。
+function humanUse11(d){
+ const q=knot(floor(d/span)),a=rural11(d),city=cityAt8(d)?.density||0
+ const wild=q.wild11?1:clamp(a.wild)
+ const pop=clamp(max(city,a.pop*.87)*(1-wild*.96))
+ return {city,wild,pop,farm:clamp(a.farm),flow:q.wild11?0:clamp(max(pop,city,a.farm*.21)*(1-wild*.65))}
+}
+function passageUse11(u){
+ if(u.landUse11)return u.landUse11
+ const d=u.c+72,q=knot(u.id),h=humanUse11(d),hub=humanUse11(q.station)
+ const b=climate(d),e=b.eco11,wet=e.rain,hot=e.heat,ice=e.frost
+ const barren=q.wild11||h.wild>.82
+ const bad=barren||['desert','salt','glacier','tundra','alpine','mangrove','badlands'].includes(e.id)
+ const water=smooth(.11,.39,wet),thaw=smooth(.65,.28,ice),season=smooth(.14,.4,hot)
+ const till=bad?0:clamp(h.farm*thaw*season*water*smooth(.422,.13,h.city))
+ const pasture=hot<.48||wet<.39||['steppe','prairie','plateau','savanna','moor'].includes(e.id)
+ const paddy=!pasture&&wet>.53&&hot>.56&&ice<.16
+ const roll=hash(u.salt+Math.imul(u.id,9979)+911)
+ const demand=barren?0:max(h.flow,hub.flow*.67,till*.55)
+ const farm=till>.135?till:0
+ // 一部分田野只有机耕道，并非每片旷野都横穿公路。高速正线单独做立交。
+ const crossing=!!(u.kind==='plain'&&demand>.087&&(roll<.13+demand*1.69||journey9.mode==='rural'&&u.id===1))
+ const over=crossing&&(lineClass9(d)==='hsr'||h.city>.46)
+ const city=u.kind==='city'?max(demand,h.city):demand
+ // 只有连接聚落腹地、冰期不长的河口与海岬才有常态化的货运、客渡和港口设施。
+ const cargo=!barren&&ice<.62&&(city>.43||hub.pop>.56)
+ const pier=!barren&&ice<.65&&city>.156
+ const sail=!barren&&ice<.65&&city>.17
+ return u.landUse11={...h,fringe:h.city,demand,city,farm,hot,wet,ice,id:e.id,pasture,paddy,barren,
+  cargo,pier,sail,crossing,over,hasPrevious:u.id>0&&knot(u.id-1).wild11}
+}
+// 用相邻带的中心适宜度和各田块的固有随机数交织出田野边缘。低密乡野可见几处零散地块。
+function farmCrop11(use,field,main,tractor,flower,j){
+ const {lane,k,sign}=field, r=hash(k+173),t=hash(k+8189)
+ const crop=use.farm,first=sign===main
+ if(!crop||use.hasPrevious&&j<2)return ''
+ // 低层街坊和工坊背后仍有少量地块。先让出沿轨街道与检修带，再向远侧耕地过渡。
+ if(use.fringe>.065&&lane===0)return ''
+ const space=clamp((.12+crop*1.05)*[.63,.94,1,.95,.69][j]*(1-lane*.115))
+ if(hash(k+3401)>space)return ''
+ if(use.fringe>.17&&lane===1&&t>.36&&use.ice<.16&&use.hot>.42&&use.wet>.35)return 'orchard'
+ if(!lane&&j===2&&sign===tractor&&crop>.45)return 'furrows'
+ if(!lane&&first&&j===0&&crop>.64&&r<.57&&!use.paddy)return 'mill'
+ if(!lane&&(j===1&&first||j===3&&!first)&&crop>.21&&r<(use.pasture?.95:use.paddy?.14:.62)){
+  return (use.hot<.42||use.wet<.39||t<.55)?'sheep':'cows'
+ }
+ if(lane===1&&(j===1&&first||j===3&&!first)&&crop>.43&&t<.53)return r<.7?'barn':'house'
+ if(flower&&r<.48&&!use.pasture)return r>.24?'flowers':'lavender'
+ if(use.paddy&&r<.68)return 'rice'
+ if(lane<2&&use.hot>.43&&use.ice<.27&&use.wet>.34&&r>.73)return 'orchard'
+ if(use.pasture)return t<.24?'barley':t<.54?'clover':'hay'
+ if(use.id==='mediterranean')return t<.3?'lavender':t<.65?'barley':'hay'
+ return t<.22?'clover':t<.48?'barley':t<.73?'mustard':'hay'
+}
+// 公路跨越高速线。桥面、护墙、桥墩、车辆均按同一条纵断面定位。
+function roadViaduct11(m,r){
+ const P=r.point
+ for(let t=-248;t<248;t+=8){
+  const v=t+8,u=r.w+2.36,f=t=>smooth(251,192,abs(t))
+  for(const k of [-1,1]){
+   const x=u*k
+   m.quad(P(t,x,-1.36),P(v,x,-1.36),P(v,x),P(t,x),'#899697')
+   m.quad(P(t,x,.1),P(v,x,.1),P(v,x,.1+f(v)),P(t,x,.1+f(t)),'#cbd2cd')
+   if(f(t)>.27)m.beam(P(t,x,.14+f(t)),P(v,x,.14+f(v)),.1,'#f0d9a4')
+  }
+  m.quad(P(t,-u,-1.35),P(t,u,-1.35),P(v,u,-1.35),P(v,-u,-1.35),'#707c82')
+ }
+ const base=ty(r.d)-.8
+ for(let k of [-1,1])for(let i=20;i<=180;i+=32){
+  const x=k*i,h=r.y(x)-base-1.22
+  if(h<.45)continue
+  for(let lane of [-1,1]){
+   const a=lane*r.w*.72
+   m.beam(P(x,a,-h-2.8),P(x,a,-1.55),1.76,'#a1a9a6')
+  }
+  m.beam(P(x,r.w+1.71,-1.63),P(x,-r.w-1.71,-1.63),1.17,'#adb4b2')
+ }
+}
+// 支线客渡在水边采用小木栈桥，并以岸坡上的短便道接入，保留主航道。
+function ruralJetty11(m,d,side){
+ const x=side*139
+ const to=d+56
+ const pier=(u,v,h)=>[tx(d)+x+u,h,tz(d+v)]
+ const ptHeight=max(2.45,ground(x+tx(d)-tx(to),to)+.12)
+ if(ptHeight>9)return
+ for(let j=-20;j<29;j+=2){
+  const w=j<0?4.3:1.65,h=1.62
+  m.quad(pier(-w,j,h),pier(w,j,h),pier(w,j+1.94,h),pier(-w,j+1.94,h),j%6?'#c49b62':'#ad8450')
+  if(j%6===0)for(let t of [-1,1])m.beam(pier(t*w,j,-6),pier(t*w,j,2.46),.33,'#6a5945')
+ }
+ m.quad(pier(-1.66,30,1.61),pier(1.66,30,1.61),pier(1.66,56,ptHeight),pier(-1.66,56,ptHeight),'#b79f79')
+ for(let t of [-1,1]){
+  m.beam(pier(t*1.58,30,2.5),pier(t*1.58,56,ptHeight+.87),.11,'#536268')
+  m.beam(pier(t*1.58,30,1.6),pier(t*1.58,30,2.5),.11,'#536268')
+  m.beam(pier(t*1.58,56,ptHeight-1),pier(t*1.58,56,ptHeight+.87),.11,'#536268')
+ }
+}
+
+
 const farms6=(()=>{
  const meshes=new Map(),plans=new Map(),sides=[-1,1],white='#ffefd3',timber='#754225',slate='#263c4a'
  const P=(x,d,h=0)=>[tx(d)+x,ty(d)-.81+h,tz(d)]
@@ -6861,7 +8127,8 @@ const farms6=(()=>{
   return m
  }
  function plan(q){
-  const key=[seed,q.salt,q.id,q.c,q.biome].join('/')
+  const use=earth11()?passageUse11(q):null
+  const key=use?q:[seed,q.salt,q.id,q.c,q.biome].join('/')
   if(plans.has(key))return plans.get(key)
   const salt=((q.salt??seed)^Math.imul(q.id,663401)^Math.imul(q.biome,813555))>>>0,r=rng(salt+18313)
   const main=q.id===0||r()>.36?-1:1,unitList=[],herd=[]
@@ -6886,9 +8153,14 @@ const farms6=(()=>{
     if(first&&lane===1&&j===2&&q.biome===1)kind='rice'
     if(!lane&&j===4&&first)kind='barley'
     const field={a:a+q.c,b:b+q.c,sign,inn,out,k,kind,lane}
+    if(use){
+     kind=farmCrop11(use,field,main,tractorSide,flower,j)
+     if(!kind)continue
+     field.kind=kind
+    }
     unitList.push(field)
     if(kind==='sheep'||kind==='cows'){
-     const sheep=kind==='sheep',Rand=rng(k),count=sheep?12:9
+     const sheep=kind==='sheep',Rand=rng(k),count=use?max(4,round((sheep?12:9)*(.47+.53*use.farm))):sheep?12:9
      for(let i=0;i<count;i++){
       const d=field.a+13+floor(i/3)*((b-a)-25)/(ceil(count/3)-1)+Rand(10)-5
       const x=sign*(inn+5+(i%3)*9+Rand(4)),small=i%4===1
@@ -6898,6 +8170,10 @@ const farms6=(()=>{
    }
   }
   const state={unitList,herd,xMill:xMill*main,dMill:q.c+dMill,angle,tractorSide,phase:r(TAU),flower,main}
+  state.hasMill=!use||unitList.some(t=>t.kind==='mill')
+  state.hasTractor=!use||unitList.some(t=>t.kind==='furrows')
+  state.flower=flower&&(!use||unitList.some(t=>t.kind==='flowers'))
+  state.extent11=sides.map(side=>unitList.reduce((v,t)=>t.sign===side?max(v,t.out+7):v,0))
   if(plans.size>=6)plans.delete(plans.keys().next().value)
   plans.set(key,state)
   return state
@@ -6906,7 +8182,11 @@ const farms6=(()=>{
   const u=abs(x)
   if(u<20-pad||u>203+pad)return false
   const q=passageAt(d)
-  return q.kind==='plain'&&d>q.c-255-pad&&d<q.c+299+pad
+  if(q.kind!=='plain'||d<=q.c-255-pad||d>=q.c+299+pad)return false
+  if(!earth11())return true
+  if(!passageUse11(q).farm)return false
+  for(let t of plan(q).unitList)if(d>t.a-3-pad&&d<t.b+3+pad&&u>t.inn-4-pad&&u<t.out+4+pad&&t.sign*x>0)return true
+  return false
  }
  // 谷仓的双折屋顶、白色交叉门板和双筒仓。从驾驶室也能看清马头墙轮廓。
  function barn(m,r){
@@ -7151,6 +8431,27 @@ const farms6=(()=>{
    }
    return
   }
+  if(kind==='orchard'){
+   // 果树沿田垄排布。随机数与世界坐标绑定，跨块生成也在同一行列上。
+   swath(L,R,a,b,.115,'@#819847')
+   const orchard=rng(k+901)
+   for(let x=L+5;x<R-4;x+=8.1)for(let d=a+5;d<b-4;d+=9.4){
+    const h=2.97+orchard(.62),c=pick(['#45702c','#587d22','#37703c','#658434'],orchard)
+    if(!inChunk(d))continue
+    m.beam(p(x,d,.04),p(x,d,h),.27,timber)
+    const ring=[p(x-2.6,d,h),p(x,d+2.57,h),p(x+2.6,d,h),p(x,d-2.57,h)]
+    for(let i=0;i<4;i++){
+     const A=ring[i],B=ring[(i+1)%4]
+     m.tri(A,B,p(x,d,h+2.36),c)
+     m.tri(A,B,p(x,d,h-1.78),tint(c,.76))
+    }
+    if(!lane)for(let k of [-1,1]){
+     const a=p(x-1.3,d+k*1.37,h)
+     m.tri(a,add(a,[.19*t,-.33,.18*k]),add(a,[.43*t,-.09,.33*k]),'#ffb532')
+    }
+   }
+   return
+  }
   const blossom=kind==='lavender'||kind==='flowers'||kind==='mustard',rice=kind==='rice',stubble=kind==='hay'||kind==='furrows'
   const tone=pick({lavender:['#9f84c9','#826ac7','#ba89d2'],flowers:['#e975a3','#eb594d','#fec74b'],clover:['#8cac36','#739936','#92b84e'],rice:['#b4ca3e','#87b244'],barley:['#e6bd56','#f8d163'],mustard:['#f7c938','#ffdc50'],hay:['#deae5a','#cc9545'],furrows:['#ae7446','#b17c56']}[kind],r)
   swath(L,R,a,b,.11,rice?[.14,.51,.6,3]:tint(tone,stubble?.87:.64,2))
@@ -7221,7 +8522,7 @@ const farms6=(()=>{
   if(q.kind!=='plain'||start>q.c+302||start+96<=q.c-266)return
   const A=plan(q)
   for(const f of A.unitList)if(f.a-2<start+96&&f.b>=start)terrainPatch(m,f,start)
-  if(A.dMill>=start&&A.dMill<start+96){
+  if(A.hasMill&&A.dMill>=start&&A.dMill<start+96){
    let old=m.map,O=P(A.xMill,A.dMill,.11),M=yaw(A.angle)
    m.map=p=>rel(O,M,p);mill(m);m.map=old
   }
@@ -7247,12 +8548,12 @@ const farms6=(()=>{
    return d> -r&&d<range&&abs(dot(v,right))<(d+r)*width/(2*focal)+r&&abs(dot(v,lift))<(d+r)*height/(2*focal)+r
   }
   const Y=yaw(f.angle),O=rel(P(f.xMill,f.dMill,.11),Y,[0,16.22,7.16])
-  if(seen(O,14,600)){
+  if(f.hasMill&&seen(O,14,600)){
    const a=f.phase+time*.74+.18*sin(time*.53),u=cos(a),v=sin(a)
    model('sails',sails).draw(p,O,[Y[0]*u,v,Y[2]*u,-Y[0]*v,u,-Y[2]*v,...Y.slice(6)])
   }
   const t=time*2.52+f.phase*27,T=drive(f,q.c,t)
-  if(seen(T,5,420)){
+  if(f.hasTractor&&seen(T,5,420)){
    const dir=unit(sub(drive(f,q.c,t+.12),drive(f,q.c,t-.12))),side=unit(cross(up,dir))
    model('tractor',tractor).draw(p,T,[...side,...cross(dir,side),...dir])
   }
@@ -7271,7 +8572,7 @@ const farms6=(()=>{
    if(seen(pos,27,690))model('balloon',balloon).draw(p,pos,yaw(time*.046))
   }
  }
- return {draw,build,space,forgetMeshes:()=>meshes.clear()}
+ return {draw,build,space,extent11:(q,x)=>plan(q).extent11[x<0?0:1],forgetMeshes:()=>meshes.clear()}
 })()
 function farmMesh6(m,start){farms6.build(m,start)}
 function farmDraw6(p,shadow){farms6.draw(p,shadow)}
@@ -7285,11 +8586,13 @@ function roadReset6(){roadCrossing6=null} // 车辆模型不含种子和世界�
 function roadAlert6(){return roadCrossing6}
 function roadCross6(d,pad=12){
  const p=passageAt(d)
- return p.kind==='plain'&&abs(d-p.c-72)<pad
+ return p.kind==='plain'&&abs(d-p.c-72)<pad&&(!earth11()||passageUse11(p).crossing&&!passageUse11(p).over)
 }
 function boulevard6(q){
- if(q.street6)return q.street6
- const wide=q.level>=4,w=wide?7.7:4.3
+ if(q.street6!==undefined)return q.street6
+ const h=earth11()?humanUse11(q.station):null
+ if(h&&(q.wild11||h.wild>.67||h.flow<.34||q.level<=1&&h.flow<.53))return q.street6=null
+ const wide=h?h.flow>.7:q.level>=4,w=wide?7.7:h?3.57+h.flow*1.06:4.3
  const a=8*ceil(max(q.station-604,q.independent?q.portal+252:-Infinity)/8),b=8*floor((q.station+541)/8)
  function x(d){
   const side=q.independent?0:sampleLine(d).off
@@ -7298,18 +8601,21 @@ function boulevard6(q){
  // 进出城处逐渐沉入下穿通道，汽车的生成点藏在洞口之后。
  const y=d=>ty(d)-.66-5.7*smooth(104,24,min(d-a,b-d))
  const point=(d,u=0,h=0)=>[tx(d)+x(d)+u,y(d)+h,tz(d)]
- return q.street6={a,b,x,y,point,w,wide,urban:true,side:true,id:q.id,salt:q.salt+2617*q.id}
+ return q.street6={a,b,x,y,point,w,wide,flow11:h?.flow??1,urban:true,side:true,id:q.id,salt:q.salt+2617*q.id}
 }
 function avenues6(p){
  if(p.kind!=='plain'&&p.kind!=='city')return []
  if(p.streets6)return p.streets6
- const urban=p.kind==='city'
- return p.streets6=(urban?[24,-72]:[72]).map((e,i)=>{
-  const d=p.c+e,wide=urban&&!i,w=wide?7.7:4.3
+ const a=earth11()?passageUse11(p):null
+ const city=p.kind==='city',urban=city||!!a?.over
+ const flow=a?.city??1
+ if(a&&(city?flow<.105:!a.crossing))return p.streets6=[]
+ return p.streets6=(city?(flow>.52?[24,-72]:[24]):[72]).map((e,i)=>{
+  const d=p.c+e,wide=urban&&!i&&flow>.61,w=wide?7.7:a&&urban?3.61+flow*.93:4.3
   const x0=tx(d)+2.6,z0=tz(d),level=ty(d)
-  const y=t=>level-(urban?9.88:.03+.57*smooth(8,22,abs(t)))
+  const y=a?.over?t=>level-.62+10.42*smooth(244,29,abs(t)):t=>level-(urban?9.88:.03+.57*smooth(8,22,abs(t)))
   const point=(t,u=0,h=0)=>[x0+t,y(t)+h,z0-u]
-  return {d,x0,z0,a:-560,b:560,w,wide,urban,side:false,point,y,id:p.id,salt:seed+Math.imul(p.id,9033)+e}
+  return {d,x0,z0,a:-560,b:560,w,wide,urban,side:false,flow11:flow,over11:!!a?.over,point,y,id:p.id,salt:seed+Math.imul(p.id,9033)+e}
  })
 }
 function roadSpace6(x,d,pad=0){
@@ -7319,7 +8625,7 @@ function roadSpace6(x,d,pad=0){
  const q=knot(floor(d/span))
  if(q.hub7||abs(d-q.station)>628+pad)return false
  const r=boulevard6(q)
- return d>r.a-9-pad&&d<r.b+9+pad&&abs(x-r.x(d))<r.w+6+pad
+ return !!r&&d>r.a-9-pad&&d<r.b+9+pad&&abs(x-r.x(d))<r.w+6+pad
 }
 function roadGround6(x,d,g){
  const p=passageAt(d)
@@ -7328,14 +8634,14 @@ function roadGround6(x,d,g){
    const k=abs(d-r.d)
    if(k>=32||abs(x)>765)continue
    // 桥下路和乡间道口横贯多个地形格，按道路本身的绝对高度削坡，防止车辆陷入路面。
-   const y=ty(r.d)-(r.urban?10.07:.83)
+   const y=ty(r.d)-(r.urban&&!r.over11?10.07:.83)
    return mix(g,y,smooth(32,16,k)*smooth(765,576,abs(x)))
   }
  }
  const q=knot(floor(d/span))
  if(q.hub7||abs(d-q.station)>652||x<45||x>285)return g
  const r=boulevard6(q)
- if(d<r.a-36||d>r.b+36)return g
+ if(!r||d<r.a-36||d>r.b+36)return g
  const v=abs(x-r.x(d)),k=smooth(r.w+33,r.w+17,v)*smooth(-36,0,min(d-r.a,r.b-d))
  return k>0?mix(g,r.y(d)-.16,k):g
 }
@@ -7439,6 +8745,8 @@ function roadLamp6(m,r,t,k){
 }
 function roadDeck6(m,r,a,b){
  const P=r.point,w=r.w,white='#ecede1',maize='#f0c853'
+ const lamps=r.flow11>.65||!earth11()?32:r.flow11>.37?56:r.flow11>.21?96:0
+ if(r.over11)roadViaduct11(m,r)
  const mark=(t,v,x,z,col,h=.024)=>m.quad(P(t,x,h),P(t,z,h),P(v,z,h),P(v,x,h),col)
  for(let t=a;t<b;t+=8){
   const v=t+8,edge=min(t-r.a,r.b-v),railway=!r.urban&&abs(t+4)<8
@@ -7461,7 +8769,7 @@ function roadDeck6(m,r,a,b){
      const A=t=>6.1*smooth(107,26,min(t-r.a,r.b-t))
      m.quad(P(t,k*out),P(t,k*out,A(t)),P(v,k*out,A(v)),P(v,k*out),'#858e88')
      m.beam(P(t,k*out,A(t)),P(v,k*out,A(v)),.27,'#d7d4c7')
-    }else if(t%32===0&&(!r.side?abs(t)>14:edge>120))roadLamp6(m,r,t,k)
+    }else if(lamps&&t%lamps===0&&(!r.side?abs(t)>14:edge>120))roadLamp6(m,r,t,k)
    }else if(abs(t)>20&&t%24===0){
     const p=P(t,k*out)
     place(m,p,()=>{
@@ -7498,7 +8806,7 @@ function roadDeck6(m,r,a,b){
    }
    roadLamp6(m,r,17*k,k)
   }
-  roadSignalCabin6(m,r)
+  if(r.flow11>.285)roadSignalCabin6(m,r)
  }
 }
 function roadMesh6(m,start){
@@ -7506,12 +8814,14 @@ function roadMesh6(m,start){
  if(abs(start+48-p.c)<132)for(const r of avenues6(p))if(r.d>=start&&r.d<start+96)roadDeck6(m,r,r.a,r.b)
  const q=knot(floor(start/span))
  if(q.hub7||abs(start+48-q.station)>690)return
- const r=boulevard6(q),a=max(start,r.a),b=min(start+96,r.b)
+ const r=boulevard6(q)
+ if(!r)return
+ const a=max(start,r.a),b=min(start+96,r.b)
  if(a>=b)return
  roadDeck6(m,r,a,b)
  for(const k of [-1,1]){
   const d=q.station+52*k
-  if(d>=a&&d<b&&d-r.a>102)roadShade6(m,r,d,k)
+  if(d>=a&&d<b&&d-r.a>102&&r.flow11>.52)roadShade6(m,r,d,k)
  }
 }
 
@@ -7633,13 +8943,13 @@ function roadLane6(r,k,closed){
    }
   }
   cars.push(car)
-  t=car.t-40-random(34)
+  t=earth11()?car.t-(40+random(34))*mix(4.7,1.24,smooth(.07,.59,r.flow11)):car.t-40-random(34)
  }
- return {k,cars,make}
+ return {k,cars,make,spacing11:earth11()?mix(246,72,smooth(.09,.58,r.flow11)):61}
 }
 function roadMove6(dt){
  const p=passageAt(s.d)
- if(p.kind!=='plain'||abs(s.d-p.c-72)>645){roadCrossing6=null;return}
+ if(p.kind!=='plain'||abs(s.d-p.c-72)>645||earth11()&&(!passageUse11(p).crossing||passageUse11(p).over)){roadCrossing6=null;return}
  const r=avenues6(p)[0],closed=roadTrainClose6(r.d)
  let z=roadCrossing6
  // 对向车有可能在远处刚生成就到了道口。仅在视距外按它实际的到达时间
@@ -7679,7 +8989,7 @@ function roadMove6(dt){
     prior=c
    }
    if(queue[0].t>445)queue.shift()
-   if(queue[queue.length-1].t> -384)queue.push(lane.make(-445,11.1))
+   if(!queue.length||queue[queue.length-1].t> -445+lane.spacing11)queue.push(lane.make(-445,11.1))
   }
  }
 }
@@ -7696,7 +9006,8 @@ function roadDraw6(p,shadow){
   autoModel6(n).draw(p,a,[...rightward,...cross(forward,rightward),...forward])
  }
  function autos(r){
-  const length=r.b-r.a-14,count=round(length/(r.side?61:54))
+  if(!r)return
+  const length=r.b-r.a-14,flow=r.flow11??1,count=max(1,round(length/(r.side?61:54)*(earth11()?(.14+.86*flow):1)))
   for(let k of [-1,1])for(let j=0;j<(r.wide?2:1);j++){
    const key=r.salt+k*113+j*371,v=(r.side?12.5:14.1)+2.21*hash(key)-j*2.9
    const phase=time*v+hash(key+353)*length,u=k*(1.96+j*3.61)
@@ -7704,7 +9015,7 @@ function roadDraw6(p,shadow){
     const a=mod(phase+(i+hash(key+201*i)*.475)*length/count,length)
     const t=k>0?r.a+7+a:r.b-7-a
     const n=floor(12*hash(key+863*i+84))
-    car(r,t,u,k,!j&&n>=7&&n<11?i%5:n)
+    car(r,t,u,k,earth11()&&flow<.48&&(n===3||n>=9)?[0,4,6,7][i%4]:!j&&n>=7&&n<11?i%5:n)
    }
   }
  }
@@ -7722,7 +9033,7 @@ function roadDraw6(p,shadow){
   }
  }
  const pass=passageAt(s.d)
- if(pass.kind==='city'&&abs(s.d-pass.c)<545)for(const r of avenues6(pass))autos(r)
+ if((pass.kind==='city'||earth11()&&pass.kind==='plain'&&passageUse11(pass).over)&&abs(s.d-pass.c)<545)for(const r of avenues6(pass))autos(r)
  const q=knot(floor(s.d/span))
  if(!q.hub7&&abs(s.d-q.station)<1062)autos(boulevard6(q))
  if(q.hub7&&q.form7!=='ground'&&abs(q.station-s.d)<770){
@@ -7748,7 +9059,7 @@ const {waterMesh6,waterDraw6,waterReset6}=(()=>{
  // 放在主航道左右两侧的航标，岸边不放无根的漂浮物。
  function waterMesh6(m,start){
   const q=passageAt(start+48)
-  if(q.kind!=='cable')return
+  if(q.kind!=='cable'||earth11()&&!passageUse11(q).cargo)return
   for(let n of [-1,1]){
    let d=q.c+65*n
    if(d<start||d>=start+96)continue
@@ -7918,8 +9229,10 @@ const {waterMesh6,waterDraw6,waterReset6}=(()=>{
   let q=passageAt(s.d),sea=q.kind==='sea'
   const gorge=q.kind==='arch'&&q.gorge8
   if((!gorge&&!sea&&q.kind!=='cable')||abs(q.c-s.d)>(shadow?280:793))return
+  const sites=earth11()?passageUse11(q):null
   let phase=q.id===0?0:hash(seed+Math.imul(q.id,523)+57)*107
   function show(type,k,x,d,v,complex){
+   if(sites&&(sites.barren||!gorge&&!(type==='cargo'?sites.cargo:sites.sail)))return
    const P=[tx(d)+x,q.water,tz(d)],large=type==='cargo',sail=type==='yacht',id=sail?type+k:type
    const L=sail?13:large?61:29,B=sail?3.62:large?10.7:6.72,F=sail?10:large?35:23
    const body=onScreen(P,L*.5+12,shadow)
@@ -7956,7 +9269,7 @@ const {waterMesh6,waterDraw6,waterReset6}=(()=>{
    // 两条航线相隔约 62 m，各船纵向间距 400 m。首座桥的初始相位让旅客有机会俯瞰船首越过桥底。
    for(let k of [1,-1]){
     let barge=k===1,U=(time+phase)*(barge?3.65:7.71)-(barge?105:163)
-    for(let j=0;j<3;j++){
+    for(let j=0;j<(!sites||sites.cargo?3:1);j++){
      const x=k*(mod(U+j*400+600,1200)-600)
      show(barge?'cargo':'ferry',k,x,q.c-31*k,[k,0,0],barge?cargo:ferry)
     }
@@ -8381,6 +9694,7 @@ function diverge(q){
  routeVersion++
 }
 function stationLevel(i){
+ if(earth11())return stationBand11(i).level
  if(newWorld10()&&i>=0&&i<6){
   if(!i)return firstLevel10()
   if(mountain10())return [0,2,3,5,1,6][i]
@@ -8424,8 +9738,35 @@ function initSector(q,i){
  q.altName=location+pick(['西站','站','站','北站'],r)
  return q
 }
+// 几何区间是轨道流式加载的单位，并非每个区间都有车站。
+// 跳过无人地带时仍保留每一个区间的弯道、桥隧、坡度与里程。
+function nextStop11(i){
+ for(let j=i;j<i+16;j++){
+  if(knot(j).wild11)continue
+  return station(j)
+ }
+ throw Error('未能找到下一个车站')
+}
+function upcoming11(){
+ const stops=[target]
+ while(stops.length<3)stops.push(nextStop11(stops[stops.length-1].id+1))
+ return stops
+}
+function lastStop11(save){
+ // 调度单独记住上一站选了哪个站台。车尾驶离支线后可回收岔道，
+ // 但直到下一次停靠前，行程进度仍从实际停车标计算。
+ for(let j=save.target-1;j>=0&&j>=save.target-16;j--){
+  if(knot(j).wild11)continue
+  const list=allStops(j)
+  const side=save.prevBranch11??activeRoutes.get(j)
+  return side&&list[1]||list[0]
+ }
+ return null
+}
+
 function allStops(i){
  let q=knot(i)
+ if(q.wild11)return q.stops??(q.stops=[])
  if(q.stops)return q.stops
  let a=rawStation(i),b=rawStation(i),r=rng(corridor(i).salt+i*881+1631)
  const fill=(u,level,branch)=>{
@@ -8458,7 +9799,7 @@ function updatePath(){
   if(activeRoutes.get(q.id)){chosenCount++;diverge(q)}
   notice((target.branch?'支线':'正线')+'进路已锁定 · '+target.name,3.4)
  }
- for(let id of activeRoutes.keys())if(id<target.id-2)activeRoutes.delete(id)
+ for(let id of activeRoutes.keys())if(id<floor(s.d/span)-2)activeRoutes.delete(id)
 }
 function routeBasis(d,alt){
  let a=linePoint(d-.65,0,0,alt),b=linePoint(d+.65,0,0,alt),f=unit(sub(b,a)),r=unit(cross(up,f))
@@ -8475,7 +9816,7 @@ function playerCar(m){
 }
 function regularLimit9(d,branch=false){
  let q=knot(floor(d/span))
- let u=abs(d-(branch&&q.fork?q.altD:q.station)+55)
+ let u=q.wild11?Infinity:abs(d-(branch&&q.fork?q.altD:q.station)+55)
  if(q.hub7){
   const z=d-q.station
   if(z>=-270&&z<445)return 52
@@ -8491,7 +9832,7 @@ function roadSpeed10(d,branch=false){
  if(!spec.hsr)return local
  const mode=railType9(d),q=knot(floor(d/span)),z=d-q.station
  if(mode==='hsr'&&(!branch||d<q.begin-120)){
-  if(thru9(q))return 250
+  if(q.wild11||thru9(q))return 250
   // 同一枢纽的正线出站，在越过最后一组道岔后才转为高速。
   if(q.hub7&&z>=-960&&z<1080){
    if(z<440||travelDir7(q)!==0)return local
@@ -8526,7 +9867,7 @@ function clearWay(x,d,pad=0){
  for(let alt of [false,true]){
   if(!routeExists(q,d,alt))continue
   const off=(alt?-1:1)*p.off-p.bias,u=x-off,l=alt?q.altLevel:q.level
-  const at=abs(d-(alt?q.altD:q.station)+76)
+  const at=q.wild11?Infinity:abs(d-(alt?q.altD:q.station)+76)
   if(u>-(alt?10:6)-pad&&u<12+pad)return true
   if(!q.hub7&&at<475+pad&&u>-(at<233+pad?54:19)-pad&&u<(l===3?38:26)+pad)return true
   if(at<225+pad&&u>-(l>=4?56:43)-pad&&u<21+max(0,l-2)*10+pad)return true
@@ -8544,7 +9885,7 @@ function engineeredLand(x,d,g,h){
   if(!routeExists(q,d,alt,8))continue
   let u=x-sign*p.off+p.bias,level=alt?q.altLevel:q.level
   nearest=min(nearest,abs(u))
-  let w=smooth(502,300,abs(d-(alt?q.altD:q.station)+76))
+  let w=q.wild11?0:smooth(502,300,abs(d-(alt?q.altD:q.station)+76))
   let lo=u<0?(level>=4?57:level>=2?55:46):24+max(0,level-2)*11
   if(q.independent&&sign===(q.keep?1:-1)&&d<q.exit)w=0
   a=max(a,smooth(32,16,abs(u-(alt?0:2.6))),w*smooth(lo+22,lo+4,abs(u)))
@@ -9194,7 +10535,8 @@ function formRoads7(q){
   const y=x=>level+max(0,8-level)*smooth(60,128,abs(x))-6.1*smooth(127,173,abs(x))
   const point=(x,u=0,h=0)=>{let p=linePoint(d-u,x,0,false);p[1]=y(x)+h;return p}
   // 路面与小汽车使用相同的弧长参数。生成点留在两端的短下穿通道内。
-  return {d,point,y,wide:i===0,w:i===0?7.7:4.3,urban:true,a:-176,b:176,side:false,
+  const flow11=earth11()?max(.21,humanUse11(q.station).flow):1,wide=i===0&&flow11>.49
+  return {d,point,y,wide,w:wide?7.7:4.3,urban:true,a:-176,b:176,side:false,flow11,
    centre7:q.station-78,cover7:cover,salt:q.salt+Math.imul(q.id,18251)+i*2027}
  })
 }
@@ -9946,7 +11288,10 @@ function buildStop(m,o){
 function forecourt(m,o,extra9=0){
  let L=o.level,urban=L>=4,d=o.d,r=rng(seed+o.id*17523+(o.branch?829:1)),
      b=climate(d),roadX=urban?-34:L===1?-18:-23-extra9,side=urban?3.7:2.78,base=-.42
+ const life11=earth11()?humanUse11(d):null
+ const frontage11=life11?life11.flow:1
  let sidewalk=urban?'#c9c4b1':'#b7aa86',curb=urban?'#e5dec9':'#cbbda1'
+ if(life11&&!urban)side=2.22+.7*frontage11
  function lane(z,z1,x1,x2,h,c){m.map=null;stationStrip(m,o,d+z,d+z1,x1,base+h,x2,base+h,c)}
  for(let z=-174;z<18;z+=6){
   const delta=abs(z+81),w=side*smooth(96,80,delta)
@@ -9958,14 +11303,14 @@ function forecourt(m,o,extra9=0){
    lane(z,z+6,limit+1.13,wall,.08,sidewalk)
    if(urban)for(let x=limit+3;x<wall;x+=3)lane(z,z+6,x,x+.1,.104,curb)
   }
-  if(z===-72)for(let u=-side+.41;u<side;u+=.82)lane(z,z+3.9,roadX+u,roadX+u+.44,.061,'#f9ebca')
+  if(z===-72&&frontage11>.27)for(let u=-side+.41;u<side;u+=.82)lane(z,z+3.9,roadX+u,roadX+u+.44,.061,'#f9ebca')
  }
  for(let i=0;i<14;i++){
   let z=-158+i*12
-  if(abs(z+70)<7)continue
+  if(abs(z+70)<7||life11&&frontage11<.23&&i!==4&&i!==9)continue
   stationMount(m,o,d+z,roadX-side-1.9,base)
   tree(m,[0,-.38,0],4.7+r(4.3),b,r,false)
-  if(i%2===0){
+  if(i%(frontage11<.46?4:2)===0){
    stationMount(m,o,d+z+3,roadX+side+.55,base)
    m.box(0,1.85,0,.115,4.85,.115,iron)
    m.box(-.45,4.28,0,1.04,.16,.18,iron)
@@ -9981,7 +11326,7 @@ function forecourt(m,o,extra9=0){
  }
  for(let j=0;j<8;j++){
   let z=-148+j*20
-  if(!urban&&r()>.49||urban&&j===4)continue
+  if(!urban&&r()>.49*frontage11||urban&&j===4||life11&&life11.wild>.61)continue
   stationMount(m,o,d+z,urban?-48:roadX-11,-.79)
   cottage(m,r,urban?2:0,b.snow)
  }
@@ -10007,8 +11352,8 @@ function forecourt(m,o,extra9=0){
   }
  }
  if(urban)shuttle(-91,true)
- if(L>1)shuttle(-55,false)
- if(L>3)for(let z of [-47,-41,-35,-29])if(r()>.22)shuttle(z,false)
+ if(L>1&&frontage11>.2)shuttle(-55,false)
+ if(L>3)for(let z of [-47,-41,-35,-29])if(r()>1-.78*frontage11)shuttle(z,false)
  m.map=null
 }
 
@@ -11083,7 +12428,7 @@ function trackBed(m,start){
  terminalTracks9(m,start,false)
  let r=rng(seed+start*819)
  for(let d=start;d<start+96;d+=3){
-  let e=d+3,q=knot(floor(d/span)),gap=abs(d-q.station+73),b=bridgeInfo(d+1.5)<0||tunnelDepth6(d+1.5)>-25||roadCross6(d+1.5,15)
+  let e=d+3,q=knot(floor(d/span)),gap=q.wild11?Infinity:abs(d-q.station+73),b=bridgeInfo(d+1.5)<0||tunnelDepth6(d+1.5)>-25||roadCross6(d+1.5,15)
   if(q.hub7&&d>=q.station+264&&d<q.station+1320)continue
   if(q.hub7&&d>=q.station-921&&d<q.station+264)b=true
   if(routeExists(q,d,false)){
@@ -11124,7 +12469,7 @@ function trackBed(m,start){
   }
  }
  for(let d=start;d<start+96;d+=48){
-  let q=knot(floor(d/span)),off=branchX(d,q)-mainX(d,q),gap=d-q.station
+  let q=knot(floor(d/span)),off=branchX(d,q)-mainX(d,q),gap=q.wild11?Infinity:d-q.station
   if(q.hub7&&gap+48> -900&&gap<1320)continue
   if(q.keep&&d+48>=q.portal&&d<q.exit){
    if(spec.kind===2||q.urban8){
@@ -11201,7 +12546,7 @@ function signalHead(m,d,x,branch){
 // 小站有各自的进站分岔、装卸线和渡线。已选过远处分岔后，才开始展示本站的股道。
 // 站前站后始终在本方向正线的左侧展开；对向列车仍沿原轨道通过，不会穿过新渡线。
 function localLayout9(q,alt=false){
- if(!q||q.hub7||q.id<0||alt&&!q.fork)return null
+ if(!q||q.wild11||q.hub7||q.id<0||alt&&!q.fork)return null
  const key=alt?'sideStop9':'mainStop9'
  if(q[key])return q[key]
  const level=alt?q.altLevel:q.level,d=alt?q.altD:q.station
@@ -11222,7 +12567,7 @@ function smallType9(q,alt=!!activeRoutes.get(q.id)){
  return localLayout9(q,alt)?.title||''
 }
 function smallBounds9(q,d,branch){
- if(!q||q.hub7||q.id<0||d<q.station-475||d>q.station+424)return null
+ if(!q||q.wild11||q.hub7||q.id<0||d<q.station-475||d>q.station+424)return null
  let left=Infinity,right=-Infinity
  for(let alt of [false,true]){
   if(branch!==undefined&&!!branch!==alt||alt&&!q.fork||q.independent&&alt!==q.keep)continue
@@ -11413,7 +12758,7 @@ function smallYard9(m,o){
  m.map=null
 }
 function reserveLight9(q,d){
- if(q.hub7||q.id<0)return false
+ if(q.wild11||q.hub7||q.id<0)return false
  for(let alt of [false,true]){
   if(alt&&!q.fork||q.independent&&q.keep!==alt)continue
   const u=localLayout9(q,alt)
@@ -11629,6 +12974,7 @@ function railType9(d){
  return typeof lineClass9==='function'?lineClass9(d):'mixed'
 }
 function thru9(q){
+ if(earth11()&&(twins10()&&q.id===3||journey9.mode==='frontier'&&q.id===9))return false
  return !!(spec?.hsr&&q.id>0&&q.level<=3&&!q.fork&&railType9(q.station)==='hsr')
 }
 function nonstop9(o){return !!(spec?.hsr&&o&&!o.branch&&thru9(knot(o.id)))}
@@ -11684,7 +13030,7 @@ function incoming(){
  Object.assign(o,{d:s.d+meters,km:0,distance:meters,met:false,meshes:[],length:(1+o.cars)*20,speed:load==='passenger'?21+r(7.5):15+r(6)})
  if(o.hsr){
   const near=knot(floor(o.d/span))
-  o.speed=abs(o.d-near.station)<650&&!thru9(near)?19:route9==='hsr'?53:30
+  o.speed=!near.wild11&&abs(o.d-near.station)<650&&!thru9(near)?19:route9==='hsr'?53:30
  }
  traffic=o
 }
@@ -11698,12 +13044,12 @@ function moveTraffic(dt,all){
  let count=all?t.cars+1:1
  while(count-->0&&t.meshes.length<=t.cars)t.meshes.push(wagon(t,t.meshes.length))
  let q=knot(floor(t.d/span)),v=t.freight?20.8:27.5
- if(abs(t.d-q.station+80)<358)v=t.freight?14.5:17
+ if(!q.wild11&&abs(t.d-q.station+80)<358)v=t.freight?14.5:17
  if(bridgeInfo(t.d)<22)v=min(22,v)
  if(t.hsr){
   const speed9=railType9(t.d)
   v=speed9==='hsr'?62:speed9==='mixed'?33:28
-  if(!thru9(q)){
+  if(!q.wild11&&!thru9(q)){
    const approach=abs(t.d-q.station+69)
    v=min(v,sqrt(17*17+1.61*max(0,approach-300)))
   }
@@ -12708,7 +14054,7 @@ const names=['蒸汽','内燃','电力']
 function notice(text,n=2.3){tip=text;until=time+n}
 function pass(result){
  let t=target
- previous=t;target=station(t.id+1)
+ previous=t;target=nextStop11(t.id+1)
  if(result.through){
   notice('通过 '+t.name+' · 前往 '+target.name,3.5)
   return
@@ -12743,7 +14089,7 @@ for(const form of ['ground','bridge','sub'])$('at'+form).onclick=()=>{
 $('resume').addEventListener('click',unsetQuick7)
 
 function newLine(k,loadChoice="random",scenery=-1,saved=null){
- journey9=saved?.journey9||{mode:launch9?.mode||'',style:launch9?.style??-1,old:saved?saved.pin+1:-1,rev10:!saved,level:launch9?.level||0}
+ journey9=saved?.journey9||{mode:launch9?.mode||'',style:launch9?.style??-1,old:saved?saved.pin+1:-1,rev10:!saved,rev11:!saved,eco11:launch9?.eco11||'',level:launch9?.level||0}
  launch9=null
  hubs7.clear()
  legacyUntil8=saved?(saved.legacyUntil8??saved.pin):-1
@@ -12751,7 +14097,7 @@ function newLine(k,loadChoice="random",scenery=-1,saved=null){
  if(saved?.hubs7)for(let [i,v] of saved.hubs7){
   if(Number.isInteger(i)&&[0,17.8,35.6].includes(v.lane)&&[-1,0,1].includes(v.dir))hubs7.set(i,{splitLock:!!v.outLock,alt:false,...v})
  }
- resetLands(scenery)
+ clearEarth11();resetLands(scenery)
  resetPending();activeRoutes.clear();chosenCount=0;routeState="";routeVersion++
  for(let m of [...tiles.values(),...train,...riders]){m.rebuilt?.dispose();m.dispose()}
  tiles.clear();atlas.clear();railCache.clear();train=[];crumbs=[];time=0;elapsed=0;previous=null
@@ -12776,7 +14122,7 @@ function newLine(k,loadChoice="random",scenery=-1,saved=null){
  riders=spec.freight?[]:Array.from({length:spec.cars},(_,i)=>makeRider(i))
  target=station(0)
  s=makeDrive(spec,{grade:gradeTrain,wet:weatherAt,limit,next:()=>target,pass,dispatch10(){
-  previous=target;target=station(1)
+  previous=target;target=nextStop11(1)
   if(s.auto)notice('发车 · '+previous.name,2.7)
   scanDist=-1;routeVersion++
  }})
@@ -13099,6 +14445,7 @@ $('rightPath').onclick=()=>setPath(false)
 const freightNames=['旅客列车','煤炭漏斗车','矿石漏斗车','油品罐车','钢管平车','牲畜运输车','集装箱列车','厢式棚车','原木平车','粮食漏斗车','汽车运输车','混编货列','高铁 · 长风号']
 for(const id of ['passenger','hsr',...cargoList,'mixed'])$('consist').add(new Option(freightNames[Object.keys(cargoBook).indexOf(id)],id))
 ranges4.forEach((row,i)=>$('startLand').add(new Option(row[0],i)))
+belts11.forEach(id=>$('startLand').add(new Option('生态 · '+env11[id][0],id)))
 // 在暂停面板中直接选终点，车站和线路共用同一份锁闭状态。
 let planFor8=null
 const planDirs8=['西行线','直通线','东行线']
@@ -13189,8 +14536,8 @@ function routeProfile10(){
   if(r.type)svg+='<path d="'+a+'" stroke="'+(r.type===1?'#ffca7344':'#bba6ff44')+'" stroke-width="10"/>'
   svg+='<path d="'+a+'" stroke="'+['#78dace','#ffcf7b','#ccbaff'][r.type]+'" stroke-width="3"'+(r.type===2?' stroke-dasharray="3 4"':'')+'/>'
  }
- for(let i=target.id;i<target.id+3;i++){
-  const d=station(i).d-now
+ for(const stop of upcoming11()){
+  const d=stop.d-now
   if(d>50&&d<=n*20)markers.push(round(d/20))
  }
  for(let i of [0,...markers]){
@@ -13203,13 +14550,84 @@ function routeProfile10(){
 
 
 
+// 行程册里的长程纵览与线路小图使用不同尺度。只在暂停时取样，实际站名仍取玩家选择的进路。
+let regionalView11=true
+function drawAtlas11(){
+ const enabled=earth11(),show=enabled&&regionalView11
+ $('tabs11').hidden=!enabled
+ $('local11').setAttribute('aria-pressed',String(!show));$('wide11').setAttribute('aria-pressed',String(show))
+ $('relief11').hidden=!show
+ $('profile10').hidden=show
+ if(!show)return
+ const width=408,N=136,cols=[],chain=[],start=s.d,range=36000
+ let hi=-Infinity,lo=Infinity,last=start,maxGap=0
+ for(let i=0;i<=N;i++){
+  const d=start+range*i/N,e=ecoAt11(d/span),u=cityEarth11(d)?.density||0,p=rural11(d)
+  const y=datum9(d)+13.5
+  hi=max(hi,y);lo=min(lo,y)
+  const id=e.id
+  if(!i||chain.at(-1).id!==id)chain.push({id,d})
+  cols.push({e,y,u,p,d})
+ }
+ const gap=max(105,hi-lo),path=[],peaks=[],hill=[],banks=[],trees=[],dots=[]
+ const line=(p)=>p.map(z=>z.join(',')).join(' ')
+ const r=rng(seed+32913)
+ const hexColor=v=>'rgb('+v.slice(0,3).map(k=>round(255*k)).join(',')+')'
+ let svg='<svg viewBox="0 0 424 100" role="img" aria-label="未来三十六公里地貌与聚落示意"><defs><linearGradient id="earthTint11">'
+ for(let i=0;i<=N;i++){
+  const {e,y,u,p,d}=cols[i],x=8+i*3,j=round(72-(y-lo)/gap*23)
+  const h=e.relief*(1-u*.84)
+  const P=env11[e.from],Q=env11[e.to],col=color(P[12],Q[12],e.t)
+  if(i%4===0)svg+='<stop offset="'+(i/N).toFixed(3)+'" stop-color="'+hexColor(col)+'"/>'
+  path.push([x,j])
+  const v=j-round(5+(11+31*noise(0,d/2123,8432)+7*r())*h)
+  peaks.push([x,v]);hill.push([x,j-round(3+(6+15*noise(0,d/1085,9054))*h)])
+  if(e.frost>.47&&i>0&&r()<e.frost)banks.push('<path d="M'+x+' '+v+'l-4 7 4-2 4 3Z" fill="#d0e6eb" opacity=".73"/>')
+  const a=max(u,p.pop)
+  if(r()<a*1.4){
+   const z=round(4+24*a*a*(.35+.65*r()))
+   trees.push('<rect x="'+(x-1)+'" y="'+(j-z)+'" width="3.5" height="'+z+'" fill="'+(a>.4?'#dde5d8':'#ffcc8b')+'"/>')
+   if(z>9)trees.push('<path d="M'+x+' '+(j-z+3)+'v'+(z-4)+'" stroke="#547585" stroke-width="1.5" stroke-dasharray="1.5 2"/>')
+  }else if(r()<e.cover*.93){
+   const z=round(3+r()*9)
+   trees.push('<path d="M'+(x-3)+' '+j+'l3 -'+z+' 3 '+z+'Z" fill="#235855"/>')
+  }
+ }
+ svg+='</linearGradient></defs>'
+ for(let i=0;i<=3;i++){
+  const x=8+i*136
+  svg+='<path d="M'+x+' 7v74" stroke="#9ec8d830" stroke-dasharray="2 4"/><text x="'+x+'" y="96" fill="#b9cfda" font-size="12" text-anchor="'+(i===0?'start':i===3?'end':'middle')+'">'+(i?i*12+' km':'当前')+'</text>'
+ }
+ const poly=(data,color,opacity)=>'<polygon points="8,78 '+line(data)+' 416,78" fill="'+color+'" opacity="'+opacity+'"/>'
+ svg+=poly(peaks,'url(#earthTint11)',.58)+banks.join('')+poly(hill,'url(#earthTint11)',.82)+trees.join('')+poly(path,'#153947',1)
+ svg+='<polyline points="'+line(path)+'" stroke="#8ee4d4" fill="none" stroke-width="2"/>'
+ for(let i=target.id;i<=floor((start+range)/span);i++){
+  if(stationBand11(i).wild)continue
+  const d=station(i)?.d??i*span+stationPitch
+  if(d<start+185||d>start+range)continue
+  maxGap=max(maxGap,d-last);last=d
+  const k=round(N*(d-start)/range),[x,y]=path[k]
+  dots.push('<circle cx="'+x+'" cy="'+y+'" r="3.3" stroke="#dbf4eb" stroke-width="1.75" fill="#152d38"/>')
+ }
+ svg+=dots.join('')+'<circle cx="8" cy="'+path[0][1]+'" r="5.2" fill="#ffcd74"/></svg>'
+ const names=chain.map(o=>env11[o.id][0])
+ if(names.length>4)names.splice(2,names.length-3,'…')
+ const reach=round(max(maxGap,start+range-last)/1000)
+ const briefing=reach>=9?'最长无站段约 '+reach+' km':'沿线车站 '+dots.length+' 座'
+ $('relief11').innerHTML='<div class="ecoNames11">'+names.join(' <em>›</em> ')+'</div>'+svg+'<div class="ecoLegend11"><span>○ 车站　<i></i> 聚落</span><span>'+briefing+'</span></div>'
+}
+$('local11').onclick=()=>{regionalView11=false;drawAtlas11()}
+$('wide11').onclick=()=>{regionalView11=true;drawAtlas11()}
+
+
+
 function journeyDetails(){
- routeProfile10()
+ routeProfile10();drawAtlas11()
  journal9()
  setText('trainInfo',(spec.hsr?'高速动车组':names[spec.kind]+'机车')+'  ·  '+spec.loadName+'  ·  '+(spec.cars+1)+' 辆  ·  '+spec.mass+' t')
  setText('result',(s.odometer/1000).toFixed(2)+' km　'+s.served+' 站　'+(spec.freight?'作业 '+s.handled+' 辆次':'旅客 '+s.pax+' 人')+'　'+s.points+' 分')
  setText('journeylog','会车 '+meetings+' 次　支线 '+chosenCount+' 次'+(spec.hsr?'　通过 '+s.through9+' 站　最高 '+round(s.top9)+' km/h':''))
- $('stops').innerHTML=[0,1,2].map(i=>station(target.id+i)).map(x=>'<span>'+x.name+'<small>'+marks[x.level]+' '+(nonstop9(x)?'通过':stationScale8(x).replace(' · ',' '))+'</small><small>'+distance(x.d-s.d)+'</small></span>').join('')
+ $('stops').innerHTML=upcoming11().map(x=>'<span>'+x.name+'<small>'+marks[x.level]+' '+(nonstop9(x)?'通过':stationScale8(x).replace(' · ',' '))+'</small><small>'+distance(x.d-s.d)+'</small></span>').join('')
 }
 
 
@@ -13279,6 +14697,11 @@ function syncAlbum6(){
 
 $('depart10').onclick=()=>{if(!paused&&s.dispatch10){s.depart();audio.tap();hud()}}
 const tips9={
+ basin:'从平原小站出发。先遇到农舍和工坊，沿江逐渐驶入都会腹地。',
+ frontier:'驶离最后一个小站，跨过八段无站旷野。下一站在约 31 公里外。',
+ monsoon:'穿过红树林海湾与热带季风林，沿河驶向湿润的石灰岩山地。',
+ fjord:'从峡湾小站穿越海底隧道。沿冷杉林爬升，在林线上方寻找冰川。',
+ rift:'金合欢和猴面包树点缀草原，向季风林与内陆旱地延伸。',
  mountain:'竹海小站始发。沿山腰穿过反向弯道，再跨越峡江入隧。',
  ridge:'同一座山，另一条线。长风号沿大半径曲线跨谷，正线通过沿途小站。',
  hsr:'从 50 站台面枢纽发车，选直通线正线，高速通过下一站。',
@@ -13301,7 +14724,7 @@ function resetRun9(){
 function begin9(mode,style=-1,yard=false,open=false){
  const [load,land]=modes9[mode]||modes9.hsr
  const twin=mode==='mountain'||mode==='ridge'
- const key=open&&seedURL10!==undefined?Number(seedURL10)>>>0:twin?(twins10()&&journey9.rev10?seed:872631):undefined
+ const key=open&&seedURL10!==undefined?Number(seedURL10)>>>0:twin?(twins10()&&journey9.rev10?seed:872631):({basin:872631,frontier:872631,monsoon:76110,fjord:784810,rift:257715})[mode]
  launch9={mode,style:land===4?style:-1,open:true,key}
  launch7=mode==='night'?'bridge':'auto'
  newLine(launch9.open?launch9.key:undefined,load,land)
@@ -13327,9 +14750,9 @@ function localReport9(d){
 }
 function journal9(){
  const a=settlement9(s.d),q=knot(indexAt(s.d)),t=terminalInfo9(q)
- const brief=[a.level>=4?a.name+' · '+styles9[a.style]:zoneText(climate(s.d)),a.level?stops9[a.level]:'旷野']
+ const brief=[a.level>=4?a.name+' · '+styles9[a.style]:zoneText(climate(s.d)),a.level?stops9[a.level]:q.wild11?'无人区':'郊野']
  if(t.faces&&abs(s.d-q.station)<1100)brief.push(modeText9[t.mode]+' · '+t.faces+' 站台面')
- else if(q.level<=3&&abs(s.d-q.station)<565&&typeof smallType9==='function')brief.push(smallType9(q))
+ else if(!q.wild11&&q.level<=3&&abs(s.d-q.station)<565&&typeof smallType9==='function')brief.push(smallType9(q))
  if(spec.hsr)brief.push(serviceText9[lineClass9(s.d)]+'线')
  setText('landDetails',brief.filter(Boolean).join('　/　'))
  setText('routeHeight9',localReport9(s.d))
@@ -13345,8 +14768,13 @@ function where6(){
   sub=s.d<u.b?distance(u.b-s.d)+' 后进洞':s.d<u.bore8.b?'距出口 '+distance(u.bore8.b-s.d):'已出洞'
  }else if(t< -u.len/2-192||t>u.len/2+70){title='沿线图册';sub='选择起点'}
  else if(k==='plain'){
-  const z=roadAlert6()
-  sub=z?.gate>.94?'栏杆已落下':z?.warning?'道口预警':t<72?distance(72-t):'田野牧场'
+  const z=roadAlert6(),a=earth11()?passageUse11(u):null
+  if(a&&!a.crossing){
+   title=a.farm?(a.pasture?'牧草地':'耕作平原'):zoneText(climate(s.d))
+   sub=localReport9(s.d)
+  }else if(a?.over){
+   title='公路跨线桥';sub=t<72?'前方 '+distance(72-t):'已过跨线桥'
+  }else sub=z?.gate>.94?'栏杆已落下':z?.warning?'道口预警':t<72?distance(72-t):a?'已通过道口':'田野牧场' 
  }else if(s.d<u.a)sub=distance(u.a-s.d)+' 后进入'
  else if(s.d>u.b)sub=k==='sea'?(lake9?'驶出湖底':'驶出海峡'):'已过桥'
  else if(k==='sea')sub=(lake9?'湖面下 ':'海面下 ')+round(u.water-ty(s.d))+' m'
@@ -13361,7 +14789,7 @@ function where6(){
   title='下行入地';sub='距洞口 '+distance(-317-z)
  }
  const c=cityAt8(s.d)
- if(c&&c.density>.13&&!(hub.dive8&&z>=-1090&&z< -316)){
+ if(c&&c.density>(earth11()?.04:.13)&&!(hub.dive8&&z>=-1090&&z< -316)){
   title=c.name+' · '+(hub.hub7&&hub.form7==='sub'&&z>=-316&&z<153?'地下站':c.district)
   if(z< -925||z>805||!hub.hub7)sub='都会线  '+(1+c.i-c.c.from)+' / '+c.c.size+' 站'
  }
@@ -13370,12 +14798,17 @@ function where6(){
   const track=laneList7(hub).find(v=>v.x===lane7(hub))
   title=z>=24?chosenRoute8(hub).title:track.title+' · '+(z< -211?track.detail:'站台')
   sub=hub.urban8.name+' · '+styles9[place.style]+' · '+(z<24?'进站':'出站')
- }else if(!hub.hub7&&abs(z+64)<415&&typeof smallType9==='function'&&hub.id>=0){
+ }else if(!hub.hub7&&!hub.wild11&&abs(z+64)<415&&typeof smallType9==='function'&&hub.id>=0){
   title=smallType9(hub)||title;sub=place.name+' · '+(stops9[place.level]||'郊野')
- }else if(place.level&&title==='沿线图册'){
+ }else if(place.level&&title==='沿线图册'&&!(earth11()&&c)){
   title=place.name+' · '+stops9[place.level];sub=localReport9(s.d)
  }else if(!place.level&&title==='沿线图册'){
   title=zoneText(climate(s.d));sub=localReport9(s.d)
+ }
+ if(earth11()&&hub.wild11&&tunnelLight6(s.d)<.01&&(s.d<u.a-192||s.d>(u.bore8?u.bore8.b:u.b)+70||k==='plain')){
+  const e=climate(s.d).eco11
+  title=sceneName11(e)
+  sub='无人区 · 下一站 '+distance(target.d-s.d)
  }
  if(s.dispatch10)sub=spec.freight?'货运始发 · 装载检查':'始发站 · 站台候发'
  // 只提示当前线路确实布置的景点，不遮挡桥隧、站台或驾驶警告。
@@ -13501,6 +14934,10 @@ function setSound(on,announce=true){
  $('sound').setAttribute('aria-pressed',on)
 }
 function showPause(on){
+ if(on&&on!==paused&&modes9[journey9.mode]){
+  $('tripMode9').value=journey9.mode
+  $('cityStyle9').value=String(journey9.style??-1)
+ }
  if(on!==paused){unsetQuick7();resetRun9();resetFormer10()}
  if(on===paused||!on&&(contextUnavailable||document.hidden))return
  paused=on;pauseRendering();stopHold();stopOrbit()
@@ -13567,7 +15004,8 @@ $('pause').onclick=()=>showPause(true);$('resume').onclick=()=>showPause(false)
 $('clean').onclick=()=>{cleanUI(true);showPause(false)}
 $('reroll').onclick=()=>{
  if(!rerollArmed){rerollArmed=true;setText('rerollLabel','确认重新出发');return}
- launch9={level:+$('startLevel10').value||0};newLine(undefined,$('consist').value,+$('startLand').value);scanDist=-1;cleanUI(false);showPause(false);hud();saveTrip()
+ const v=$('startLand').value,eco=belts11.includes(v)?v:''
+ launch9={level:+$('startLevel10').value||0,eco11:eco};newLine(undefined,$('consist').value,eco?env11[eco][10][0]:+v);scanDist=-1;cleanUI(false);showPause(false);hud();saveTrip()
 }
 $('quality').onchange=e=>{
  quality=+e.target.value;scale=1.18
@@ -13669,16 +15107,17 @@ function restoreRenderer(){
 // 移动端行车记录。只保存状态数值，沿线几何与车辆由种子重建。
 // 隐私模式或本机存储已满时，允许游戏继续运行，不依赖云端账号。
 const oldKey10='cloudrail.7:'+location.pathname.replace(/index\.html$/,'')+(entry9?'@'+entry9:'')+(initialStyle9>=0?'#'+initialStyle9:'')+(yardEntry9?'@yard':'')
-const tripKey='cloudrail.10:'+oldKey10.slice(12)+(levelURL10?'@'+levelURL10:'')+(seedURL10?'@seed'+seedURL10:'')
+const key10='cloudrail.10:'+oldKey10.slice(12)+(levelURL10?'@'+levelURL10:'')+(seedURL10?'@seed'+seedURL10:'')
+const tripKey='cloudrail.11:'+oldKey10.slice(12)+(levelURL10?'@'+levelURL10:'')+(seedURL10?'@seed'+seedURL10:'')
 let nextSave=8
 function saveTrip(){
  nextSave=touchRender?time+10:Infinity
  if(!touchRender||!s||!target||!ready||!spec)return
  try{
-  const keep=[...atlas.values()].filter(q=>q.keep&&Math.abs(q.id-target.id)<4).map(q=>q.id)
   const pin=floor(s.d/span)
-  const save={journey9,legacyUntil8,hubs7:[...hubs7].filter(([id])=>id>=target.id-3&&id<=target.id+4),starting7,seed,firstLand,load:spec.load,cars:spec.cars,kind:spec.kind,waves,time,s,
-   target:target.id,routes:[...activeRoutes],keep,corridors,independentCount,chosenCount,routeState,
+  const keep=[...atlas.values()].filter(q=>q.keep&&Math.abs(q.id-pin)<4).map(q=>q.id)
+  const save={journey9,legacyUntil8,hubs7:[...hubs7].filter(([id])=>id>=pin-3&&id<=pin+4),starting7,seed,firstLand,load:spec.load,cars:spec.cars,kind:spec.kind,waves,time,s,
+   target:target.id,prevBranch11:!!previous?.branch,routes:[...activeRoutes],keep,corridors,independentCount,chosenCount,routeState,
    pin,origin:originAt(pin),meetings,clockMinute,dayLength,quality,horizonLevel8,cabView,Wipe,
    tilt,az,zoom,pan:orbitState.pan,intro6}
   localStorage.setItem(tripKey,JSON.stringify(save))
@@ -13690,7 +15129,7 @@ function readTrip(key10=tripKey){
   const b=JSON.parse(localStorage.getItem(key10))
   const nums=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite)
   if(!b||!Array.isArray(b.hubs7)||b.hubs7.length>8||!Number.isInteger(b.seed)||!Number.isInteger(b.target)||b.target<0||b.target>1e8||
-     !Number.isFinite(b.s.d)||Math.abs(b.target*span-b.s.d)>span||b.pin!==floor(b.s.d/span)||
+     !Number.isFinite(b.s.d)||b.target<b.pin||b.target>b.pin+16||b.pin!==floor(b.s.d/span)||
      !nums(b.origin,2)||!nums(b.pan,3)||!nums([b.az,b.tilt,b.zoom,b.time,b.clockMinute],5)||
      ![0,1,2].includes(b.kind)||!Object.keys(cargoBook).includes(b.load)||
      !Number.isInteger(b.cars)||b.cars<3||b.cars>7||!Array.isArray(b.waves)||b.waves.length!==3||
@@ -13710,8 +15149,8 @@ function recoverTrip(b){
  // 以当前区间端点为锚，避免长途存档从零里程逐段积分。
  atlas.clear();landPacks.clear();climateCache.clear();railCache.clear();curveCache.clear()
  pins.clear();pins.set(b.pin,b.origin)
- for(const key of b.keep)if(Number.isInteger(key)&&abs(b.target-key)<4)knot(key).keep=true
- routeVersion++;target=station(b.target);previous=b.target?station(b.target-1):null
+ for(const key of b.keep)if(Number.isInteger(key)&&abs(b.pin-key)<4)knot(key).keep=true
+ routeVersion++;target=station(b.target);previous=lastStop11(b)
  if(!target||s.dwell>0&&!previous&&!s.dispatch10)throw Error('invalid stop')
  meetings=b.meetings||0
  if([3,6,12,24,48].includes(b.dayLength))dayLength=b.dayLength
@@ -13735,19 +15174,19 @@ function startRail(){
  setSound(false);hud();queueRender()
 }
 $('startLevel10').onchange=$('consist').onchange=syncAlbum6
-$('tripMode9').value=entry9||'mountain'
+$('tripMode9').value=entry9||'basin'
 $('cityStyle9').value=String(initialStyle9)
 resetRun9()
 let oldConfirm10=false
 function resetFormer10(){
- oldConfirm10=false;setText('former10','接续第九版行程')
+ oldConfirm10=false;setText('former10','接续旧版行程')
 }
-const prior10=!levelURL10&&!seedURL10&&entry9!=='mountain'&&entry9!=='ridge'&&readTrip(oldKey10)
+const prior10=readTrip(key10)||(!levelURL10&&!seedURL10&&readTrip(oldKey10))
 $('former10').hidden=!prior10
 $('former10').onclick=()=>{
  if(!prior10||!paused)return
  if(!oldConfirm10){
-  oldConfirm10=true;setText('former10','替换当前行程，确认接续第九版')
+  oldConfirm10=true;setText('former10','替换当前行程，确认接续旧版')
   return
  }
  const fallback=readTrip()

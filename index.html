@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>云野列车 CloudRail V25.1｜在随机世界中驾驶列车，享受自由探索的乐趣！</title>
+<title>云野列车 CloudRail V26｜在随机世界中驾驶列车，享受自由探索的乐趣！</title>
 <meta name="theme-color" content="#102734">
 <meta name="description" content="在随机世界中驾驶列车，享受自由探索的乐趣！云野列车 CloudRail 是一款 3D 像素风火车驾驶游戏。选择高铁、普速客车或货运列车，在地图上规划路线，穿过城市、峡谷和雪山。">
-<meta property="og:title" content="云野列车 CloudRail V25.1｜在随机世界中驾驶列车，享受自由探索的乐趣！">
+<meta property="og:title" content="云野列车 CloudRail V26｜在随机世界中驾驶列车，享受自由探索的乐趣！">
 <meta property="og:description" content="在随机世界中驾驶列车，享受自由探索的乐趣！云野列车 CloudRail 是一款 3D 像素风火车驾驶游戏。选择高铁、普速客车或货运列车，在地图上规划路线，穿过城市、峡谷和雪山。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -837,6 +837,26 @@ article summary{cursor:pointer;color:var(--ice);font-size:13px;margin:8px 0}
 #atStage13{order:1;position:relative;flex:1;min-width:0;background:#b9cbab;overflow:hidden;color:#183b43;touch-action:none}
 #atlasCanvas13{position:absolute;cursor:grab;inset:0;width:100%;height:100%;touch-action:none}
 #atlasCanvas13:active{cursor:grabbing}
+.viaList26{margin-top:14px}.viaList26>small{display:block;color:#a4c9ce;font-size:13px}
+#switch26{position:absolute;bottom:45px;left:50%;transform:translateX(-50%);background:#102e3df7;border:1px solid #b9e8e859;color:#f1fbfb;box-shadow:0 5px 20px #071f3455;z-index:8;border-radius:15px;width:min(376px,calc(100% - 20px));padding:8px 11px 11px}
+#switch26 header{display:flex;align-items:center;gap:8px;min-height:30px}
+#switch26 header strong{font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#switch26 header button{margin-left:auto;height:30px;min-height:30px;min-width:34px;background:none;font-size:21px;padding:0 6px;color:#ccdfdf}
+#switch26 .pair26{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#switch26 .pair26 button{display:grid;justify-content:stretch;text-align:left;padding:7px 11px;gap:2px;border-radius:9px;background:#2d4656;border:1px solid #b8c8df48;color:#f6fcfc}
+#switch26 .pair26 button[aria-pressed=true]{background:#105751;border-color:#91e8d2}
+#switch26 .pair26 b{font-size:16px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#switch26 .pair26 small{font-size:13px;color:#ceebe9}
+#switch26 .pair26 button:enabled:hover,#switch26 .pair26 button:focus-visible{border-color:#ffd68a;color:#ffd68a}
+#atlas13 .splitLink26{background:#244756;border:1px solid #94cac23d;border-radius:9px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;width:100%;margin:7px 0;color:#d5f0ec;font-size:14px;line-height:1.35;min-height:41px}
+#atlas13 .splitLink26 b{color:#98edd7;min-width:4em}
+#atlas13 .splitLink26 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlas13 .splitLink26:hover{background:#295d60}
+#atlas13 .switchRow26{border:1px solid #75d5c663;background:#1e424d;min-width:52px;font-size:14px;padding:7px 10px;border-radius:8px;color:#aaf5e4;margin:0 5px}
+#atlas13 .stop15:has(.switchRow26)>.dest14{min-width:0;flex:1}
+#atlas13 .stop15:has(.switchRow26){display:flex;align-items:center}
+@media(max-height:500px),(max-width:610px){#atlas13 #switch26{bottom:5px;padding:4px 8px 7px}#switch26 .pair26 button{padding:5px 8px}#switch26 .pair26 b{font-size:14px}#switch26 .pair26 small{font-size:12px}}
+
 #atTools13{position:absolute;right:max(16px,env(safe-area-inset-right));top:16px;display:grid;gap:9px}
 #atTools13>*,.atScale,.atKey,#atCompass13{background:#fafcf2ed;border:1px solid #143a452d;box-shadow:0 2px 8px #22342f1a;border-radius:10px}
 #atTools13 button{color:#20454b;font-weight:650;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;min-height:44px;min-width:45px;gap:1px}
@@ -1716,7 +1736,7 @@ article summary{cursor:pointer;color:var(--ice);font-size:13px;margin:8px 0}
 </div>
 </div>
 <div id="dialog" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading">
-<header class="row apart"><div><h1 id="heading">云野列车 V25.1</h1><p id="trainInfo" class="minor"></p></div><span data-ic="train"></span></header>
+<header class="row apart"><div><h1 id="heading">云野列车 V26</h1><p id="trainInfo" class="minor"></p></div><span data-ic="train"></span></header>
 <div id="journal"><div id="landDetails"></div><div class="row apart"><div id="result"></div><small id="journeylog"></small></div><div id="badges24"><span id="score24"></span><small>绿灯按限速行驶　黄灯准备停车　双黄侧向限速　红灯禁止越过</small></div><div id="stops"></div>
  <button type="button" id="planPicker12" hidden aria-haspopup="dialog" aria-controls="yardPanel12" aria-keyshortcuts="V"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5M21 19V5M7 19V5M17 19V5M1 7h4m-4 5h4m-4 5h4M19 7h4m-4 5h4m-4 5h4"/><rect x="10.5" y="3" width="3" height="18" rx="1" fill="currentColor" stroke="none"/></svg><b id="planTitle12">站台预选</b><span id="planSummary12"></span><svg class="pickMore12" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 5 5 5-5 5"/></svg></button>
  <button type="button" id="overview18" aria-keyshortcuts="O"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 21V3M12 15C12 9 4 9 4 4M12 13c0-5 8-4 8-9"/><circle cx="4" cy="4" r="1.5"/><circle cx="20" cy="4" r="1.5"/><circle cx="12" cy="20" r="1.5"/></svg><span id="view18">站场俯瞰</span><small>查看各方向铁路</small><kbd>O</kbd></button>
@@ -1864,6 +1884,7 @@ article summary{cursor:pointer;color:var(--ice);font-size:13px;margin:8px 0}
    <div class="atScale"><span id="atScale13"></span><span>地形示意</span><b id="land17" hidden></b></div>
    <div id="key14" class="atKey"><span>干线</span><span>联络</span><span>支线</span><span>行程</span><span>预选</span></div><div id="key13" class="atKey"><span>列车</span><span>车站</span><span>计划</span></div>
    <div id="checkSite19" hidden><button id="jump19">在实景中查看</button><button id="del19" aria-label="取消地形标记">×</button></div>
+   <div id="switch26" role="group" aria-label="选择途经站" hidden></div>
    <div id="atToast13" role="status" hidden></div>
   </div>
   <div id="netSide14">
@@ -7065,7 +7086,15 @@ function knot(i){
  let o={salt,originX:source.offset,valley,upland,kind,weather,station:i*span+stationPitch+floor(r(188))-140,bridge:i*span+round(i===0?0:r(62)-31),length:i===0?148+floor(64*hash(salt+884)):64+floor(r(90)),city:r()}
  o.urban8=metroFor8(i,source,valley)
  if(o.urban8){o.valley=4;o.upland=4;o.kind=4}
- o.id=i;terrainPair10(o);initSector(o,i);setup9(o);chooseSection10(o);if(earth11())limitSpread11(o);setHub7(o);atlas.set(i,o);return o
+ o.id=i;terrainPair10(o);initSector(o,i);setup9(o);chooseSection10(o);if(earth11())limitSpread11(o);setHub7(o)
+ // 区域站间的双径路有两座实际车站，长线在第二处道岔接回。不同区域的出口仍独立延伸。
+ if(o.fork&&o.independent&&i>(journey9.legacyFork26??-1)){
+  o.long26=true;o.independent=false
+  o.exit=i*span+3*floor(954+hash(o.salt+1973*i)*39)
+  const l=3*floor(min(o.station-273-o.begin,o.exit-o.station-133)/3)
+  o.inEnd=o.begin+l;o.outBegin=o.exit-l
+ }
+ atlas.set(i,o);return o
 }
 function region(d){
  let x=(d-stationPitch)/span,i=floor(x),a=knot(i),b=knot(i+1),t=smooth(.19,.926,x-i)
@@ -10195,21 +10224,7 @@ const pins=new Map(),curveCache=new Map()
 function resetAlignment(){
  pins.clear();pins.set(0,[0,0]);curveCache.clear()
 }
-function shape(q){
- if(q.points)return
- const step=3,N=span/step,t=new Float64Array((N+1)*5)
- let x=0,z=0,u=0
- const heading=newWorld10()?alignment10(q):d=>{
-  let a=0
-  for(const [amp,f,p] of waves)a+=amp*cos(d*f+p)
-  a=crossingHeading6(d,a)
-  if(q.hub7)return a*(1-smooth(-1120,-955,d-q.station)+smooth(1332,1662,d-q.station))
-  if(!q.fork)return a
-  if(d<q.begin)return a*smooth(q.begin-9,q.begin-332,d)
-  if(d>=q.exit)return a*smooth(q.exit,(q.id+1)*span,d)
-  return 0
- }
- function spread(d){
+function forkAngle26(q,d){
   if(!q.fork||d<=q.begin||d>=q.exit)return 0
   if(journey9.switch23){
    // 尖轨以短缓和段打开至道岔角，后续长弧再展开。合流支线的反对称弧段抵消横向位移。
@@ -10231,6 +10246,21 @@ function shape(q){
   if(d>q.outBegin)return -q.turn*sin(PI*(q.exit-d)/l)**2
   return 0
  }
+function shape(q){
+ if(q.points)return
+ const step=3,N=span/step,t=new Float64Array((N+1)*5)
+ let x=0,z=0,u=0
+ const heading=newWorld10()?alignment10(q):d=>{
+  let a=0
+  for(const [amp,f,p] of waves)a+=amp*cos(d*f+p)
+  a=crossingHeading6(d,a)
+  if(q.hub7)return a*(1-smooth(-1120,-955,d-q.station)+smooth(1332,1662,d-q.station))
+  if(!q.fork)return a
+  if(d<q.begin)return a*smooth(q.begin-9,q.begin-332,d)
+  if(d>=q.exit)return a*smooth(q.exit,(q.id+1)*span,d)
+  return 0
+ }
+ const spread=d=>forkAngle26(q,d)
  for(let i=0;i<=N;i++){
   const d=q.id*span+i*step,k=i*5,a=heading(d),b=spread(d)
   t[k]=x;t[k+1]=z;t[k+2]=u;t[k+3]=sin(a);t[k+4]=sin(b)
@@ -14371,7 +14401,7 @@ function throughWindow13(d){
 let landD25=NaN,landP25,landRev25,landSeed25
 function cutSection25(d){
  if(landD25===d&&landRev25===routeVersion&&landSeed25===seed)return landP25
- const p=parallel25(d)
+ const p=parallel25(d,true)
  landRev25=routeVersion;landSeed25=seed;landD25=d
  if(!p)return landP25=null
  const x=p.x+p.gap*.5*(p.ux??1)
@@ -14388,7 +14418,7 @@ function cutting25(x,d,h){
 }
 function swept25(X,d,w=1,l=w){
  // 这里 w、l 均为半尺寸。纵向长度按世界 Z 换算到沿线里程，包含斜交、路肩与杆件。
- const g=cutSection25(d),pad=w+13.0
+ const g=cutSection25(d),pad=w+15.4
  if(!g)return false
  const x=g.axis,L=1.4*l+2
  if(abs(X-x)<=pad)return true
@@ -19233,6 +19263,8 @@ function runTraffic25(t,dt,all){
   if(bridgeInfo(t.d)<22)v=min(v,t.hsr?35:22)
   v=min(v,sqrt(max(0,1.95*(t.d-t.a-1))))
  }
+ // 两端是独立终到站，邻车按本线剩余里程预制动；车挡前保留安全距离。
+ if(t.parallel25)v=min(v,sqrt(1.62*max(0,same?t.b-t.d:t.d-t.a)))
  if(!t.km)t.speed=min(v,t.speed)
  const prev=t.distance
  t.speed+=clamp(v-t.speed,-1.1*dt,.84*dt)
@@ -19327,7 +19359,7 @@ function admitSide25(lane){
   if(gap<456||s.d-a<500)return null
  }
  // 授权窗口只决定新发车；已上路的列车沿曲线外伸段离开视野后才回收。
- return Object.assign(o,{a:a-2208,b:b+2208,same24:same,parallel25:true,behind24:behind,d:s.d+gap,distance:gap,speed,cruise24:speed})
+ return Object.assign(o,{a:a-brake26,b:b+brake26,same24:same,parallel25:true,behind24:behind,d:s.d+gap,distance:gap,speed,cruise24:speed})
 }
 function adjacentFlow25(dt,all){
  if(!s.dispatch10&&s.v>1)adjacentTime25+=dt
@@ -19340,7 +19372,7 @@ function adjacentFlow25(dt,all){
   const t=beside25[i]
   if(!t)continue
   const w=parallel25(t.d)
-  const ok=w&&w.fast===t.hsr&&t.d>=t.a+1&&t.d<=t.b-1&&runTraffic25(t,dt,all)
+  const ok=w&&w.fast===t.hsr&&t.d>=t.a-.01&&t.d<=t.b+.01&&runTraffic25(t,dt,all)
   if(!ok||!parallelPointAI25(t,t.d)||!parallelPointAI25(t,t.d+(t.same24?-1:1)*1.29*t.length)){
    removeFlow25(t);beside25[i]=null
    again25[i]=adjacentTime25+(i?47+rndSide25(39):33+rndSide25(33))
@@ -20527,8 +20559,8 @@ for(const form of ['ground','bridge','sub'])$('at'+form).onclick=()=>{
 $('resume').addEventListener('click',unsetQuick7)
 
 // 地图确认之前只读路网。起点、全程区间和终点须在同一张图中连通。
-function startTrip22(origin,plan,load='random'){
- const {g}=net14.board(),ids=plan?.ids
+function startTrip22(origin,plan,load='random',g=net14.board().g,preview26=false){
+ const ids=plan?.ids
  if(!origin||!Array.isArray(ids)||ids.length<2||ids.length>976||ids[0]!==origin.id||
     new Set(ids).size!==ids.length||g.seed!==seed||load!=='random'&&!Object.hasOwn(cargoBook,load))return false
  const route=ids.map(id=>g.get(id)),a=route[0],b=route[1]
@@ -20542,9 +20574,9 @@ function startTrip22(origin,plan,load='random'){
  launch7=usePreset?starting7:'auto'
  launch9={mode:usePreset?journey9.mode:'',style:usePreset?journey9.style:-1,level,eco11:eco,begin22:{g,route,home:home.home,level:home.level,
   origin:{id,name,x,y,level,eco,elev,heading}}}
- newLine(seed,load,usePreset?firstLand:-1)
+ newLine(seed,load,usePreset?firstLand:-1,null,preview26)
  scanDist=-1
- saveTrip()
+ if(!preview26)saveTrip()
  return true
 }
 // 供电与接头跟随线路里程，不能随当前选中的进路、摄像机或者 AI 车型改变。
@@ -20573,6 +20605,8 @@ function drawParallel25(m,start,far=false){
  m.map=null
  const light='#d9dcd6',edge='#a2aca9',shadow='#757f83',under='#657075'
  const mast='#6a7e85',top='#e0e5e3'
+ const section=parallelSection25(start+48)
+ const stop26=section&&terminals26(section).find(o=>abs(start+48-(o.d-o.sign*deck26/2))<deck26/2)
  let a=row(start)
  for(let d=start;d<stop;d+=inc){
   const e=d+inc,b=row(e)
@@ -20583,6 +20617,63 @@ function drawParallel25(m,start,far=false){
   // 箱梁悬臂板、收分腹板、底板。腹板两侧的色带区分线路资产。
   strip(-rim,-.54,rim,-.54,edge)
   strip(-3.33,-2.47,3.33,-2.47,under)
+  if(stop26){
+   // 直接在原桥面外缘悬挑站台，两侧警示线和站棚均按股道法线放样。
+   const nose=mid+1.88,back=mid+7.55,cap=mid+8.02
+   for(const hand of ends){
+    const ledge=nose*hand,outer=back*hand,post=(back-.83)*hand
+    strip(ledge,1.02,outer,1.02,'#ddd3bd')
+    strip(ledge,1.02,ledge,-.44,'#756f66')
+    strip(outer,1.02,outer,-.96,body)
+    strip(outer,-.96,4.7*hand,-1.08,under)
+    strip(ledge+.49*hand,1.032,ledge+.77*hand,1.032,'#ffd560')
+    strip(outer,1.02,outer,2.3,edge)
+    strip(outer,2.3,outer,2.55,band)
+    strip((nose+.1)*hand,5.47,cap*hand,5.9,'#d6dfdd')
+    strip((nose+.1)*hand,5.47,(nose+.1)*hand,5.08,light)
+    strip(cap*hand,5.9,cap*hand,5.11,band)
+    strip((nose+.1)*hand,5.08,cap*hand,5.11,'#879597')
+    if(d%24===0){
+     m.beam(P(post,1.02),P(post,5.17),.31,'#466175')
+     m.beam(P(post,3.79),P(ledge+hand*.52,5.11),.19,body)
+     if(!far)m.beam(P(post-hand,4.98),P(ledge+hand*.7,4.98),.14,'&#fff1ce')
+    }
+   }
+   const sign=stop26.sign
+   if(abs(d+inc/2-stop26.d)<inc){
+    // 实体尽端。站前通廊跨过车挡，车挡内侧保持轨顶净空。
+    const T=sign>0?Q:P
+    m.map=p=>T(p[0],p[1],p[2]*sign)
+    m.box(0,.23,-2,back*2,1.58,4,body)
+    m.box(0,2.52,-.42,back*2,3,.81,'#637a82')
+    m.box(0,3.02,-.88,back*2-.52,1.16,.26,'#344d58')
+    m.box(0,5.57,-5.2,cap*2+.62,.98,11.5,'#d8e0de')
+    m.box(0,5.27,-10.99,cap*2+.62,.45,.23,band)
+    for(const side of ends)m.box(side*(mid+2.58),3.06,-2,.53,4.31,.54,'#405461')
+    for(const side of ends){
+     m.map=p=>T(side*mid+p[0],p[1],(p[2]-13)*sign)
+     if(!far)buffer24(m)
+     else m.box(0,.79,0,3.01,1.44,.45,'#b6342a')
+    }
+    m.map=null
+   }
+   if(d===stop26.d-sign*144){
+    // 站名与地图直接共用，向主线一侧设置大字站牌。
+    const x=-cap-.06
+    m.map=p=>P(x+p[0],p[1],p[2])
+    m.box(0,4.13,0,.23,2.98,19,'#244459')
+    m.box(0,2.74,0,.29,.26,19,band)
+    for(const u of [-8,8])m.box(.53,3.82,u,1.38,2.64,.32,body)
+    if(!far){
+     const word=stationType7(stop26.name)
+     if(word)for(const [left,right,h] of word.glyphs){
+      const v=4.23+h*.098
+      m.quad([-.15,v,-left*.098],[-.15,v,-right*.098],[-.15,v-.098,-right*.098],[-.15,v-.098,-left*.098],'&#fff7dd')
+     }
+    }
+    m.map=null
+   }
+  }
   for(const k of ends){
    const lane=mid*k,X=rim*k
    strip(X,-.54,X,-1.08,light)
@@ -20710,11 +20801,11 @@ function drawParallel25(m,start,far=false){
    else continue
   }
   const lower=min(-3.38,cols[0]),upper=max(3.38,cols.at(-1))
-  const cap=upper-lower+1.81,centre=(upper+lower)*.5
+  const cap=stop26?max(20.2,upper-lower+1.81):upper-lower+1.81,centre=(upper+lower)*.5
   const stone=fast?'#c8cfcc':'#bebbb3'
   const floors=cols.map(w=>ground(cx+w-base,d)-y)
   if(floors.some(h=>h>-3.38))continue
-  if(far&&(cols.length>1||cols[0]))m.box(...P(centre,-2.734),cap,.61,2.55,edge)
+  if(far&&(cols.length>1||cols[0]||stop26))m.box(...P(centre,-2.734),cap,.61,2.55,edge)
   if(!far){
    for(const k of ends)m.box(...P(2.46*k,-2.597),1.08,.319,1.44,'#454d4e')
    m.box(...P(centre,-3.108),cap,.918,2.55,stone)
@@ -20725,6 +20816,11 @@ function drawParallel25(m,start,far=false){
    const W=cols.length>1?.88:1.89,H=W+(cols.length>1?0:.54)
    const ring=(y,w,z)=>[P(x-w,y,-z),P(x+w,y,-z),P(x+w,y,z),P(x-w,y,z)]
    m.connect(ring(t,W,1.02),ring(h,H,1.38),stone,false)
+   if(stop26&&abs(d-stop26.d)===32){
+    // 站端电梯井同桥墩共址，延用既有道路/下穿线路/地表净空判定。
+    for(const k of ends)m.beam(P(x+k*.92,h),P(x+k*.92,t),.68,'#536878')
+    m.beam(P(x,h),P(x,t),1.8,'#7899a4')
+   }
    if(!far){
     m.box(...P(x,h+2.66),H*2+.6,.86,3.27,edge)
     if(cols.length>1&&cap>22){
@@ -20816,7 +20912,7 @@ function control25(c,i,step){
  const k=(l.x+r.x-2*a.x)
  return {x:a.x+k*(k>0?.35:.17),y:a.y}
 }
-function parallel25(d){
+function openPair26(d){
  const c=parallelSection25(d)
  if(!c)return null
  const step=c.fast?384:192,i=floor(d/step),u=d/step-i,v=1-u
@@ -20828,6 +20924,60 @@ function parallel25(d){
  const slope=((b.x-a.x)*v*v+(e.x-b.x)*(1+2*u*v)+(f.x-e.x)*u*u)/(step*2)+(d<c.a?-1:1)*.000256*out
  const p=sampleLine(d),dz=sqrt(max(.3,1-(p.dx0+p.delta)**2)),inv=1/hypot(slope,dz)
  return {x:x-p.base-p.bias,worldX:x,z:p.z,y,gap:c.fast?4.6:4,fast:c.fast,ux:dz*inv,uz:-slope*inv}
+}
+// 每条独立邻线以固定的两座终到站为边界。前后 2.4 km 为离开并行走廊的引线，
+// 最后 288 m 采用平直站台。车挡、雨棚、邻线列车及地图共用这套里程。
+const apron26=2400,deck26=288,brake26=apron26-48
+function terminals26(c){
+ if(!c.stops26){
+  const k=round(c.a/(9*span)),a='凌锦永岚明清柳望澄南松云华安榆嘉',b='阳源川州山原城平安溪林陵宁溪渡集'
+  const u=(seed+13*k)&15,v=((seed>>>9)+3*k)&15
+  c.stops26=[-1,1].map((sign,i)=>{
+   const d=(i?c.b:c.a)+sign*apron26
+   const name=a[(u+i*5)&15]+b[(v+i*7)&15]+(c.fast?'东站':'西站')
+   return {sign,d,from:d-sign*deck26,name}
+  })
+ }
+ return c.stops26
+}
+function neighborLabel26(d,short=false){
+ const c=parallelSection25(d)
+ if(!c||d<c.a-apron26||d>c.b+apron26)return ''
+ const [a,b]=terminals26(c),line=c.fast?'高铁':'普速'
+ return short?line+' · 往'+b.name:line+'双线 · '+a.name+'—'+b.name
+}
+function eachPair26(lo,hi,fn){
+ const step=9*span
+ for(let j=max(0,floor((lo+3*span)/step));j<=floor((hi+3*span)/step);j++){
+  const c=parallelSection25(j*step+span)
+  if(c&&c.a-apron26<=hi&&c.b+apron26>=lo)fn(c,terminals26(c))
+ }
+}
+function parallel25(d,terrain=false){
+ const c=parallelSection25(d)
+ if(!c)return null
+ const out=max(c.a-d,d-c.b)
+ if(out<apron26-2*deck26)return openPair26(d)
+ const stop=terminals26(c)[d<c.a?0:1],D=stop.d
+ // 车挡后只延续平整地面，避免在站端留下断崖。此段不铺轨，也不授予行车许可。
+ if(out>apron26){
+  if(!terrain||out>apron26+192)return null
+  const p=parallel25(D),u=out-apron26
+  return {...p,x:p.worldX-tx(d),y:p.y+u*u*.014}
+ }
+ // 以竖直于里程轴的横断面拟合一段缓和曲线，在到发线前完成转向。
+ if(!stop.alignment){
+  const sign=stop.sign,entry=openPair26(D-sign*2*deck26),finish=openPair26(D)
+  const L=sign*(finish.z-entry.z),ease=sign*(openPair26(stop.from).z-entry.z)
+  const slope=-entry.uz/entry.ux,delta=(sign*(finish.worldX-entry.worldX)-slope*L)/(L-.5*ease)
+  stop.alignment={entry,ease,slope,delta}
+ }
+ const {entry,ease,slope,delta}=stop.alignment,p=openPair26(d)
+ const dz=stop.sign*(p.z-entry.z),f=clamp(dz/ease),u=f*f*(3-2*f)
+ const integral=dz>=ease?dz-ease*.5:dz*f*f*(1-f*.5)
+ const x=entry.worldX+stop.sign*(slope*dz+delta*integral),v=slope+delta*u
+ const rate=1/hypot(1,v)
+ return {...p,worldX:x,x:x-tx(d),ux:rate,uz:-v*rate,y:mix(p.y,entry.y,u)}
 }
 function parallelPoint25(d,reverse=false,h=0){
  const a=parallel25(d)
@@ -20872,10 +21022,11 @@ function joint24(d,branch=false){
  if(wired24(d,false))return 0
  return hash(seed+Math.imul(i,211)+779)>.26?25:12.5
 }
-function newLine(k,loadChoice="random",scenery=-1,saved=null){
+function newLine(k,loadChoice="random",scenery=-1,saved=null,preview26=false){
  const chosen24=!saved&&(launch9?.v24||(launch9?.begin22?journey9.v24:null))
  const begin22=!saved&&launch9?.begin22
  journey9=saved?.journey9||{mode:launch9?.mode||'',style:launch9?.style??-1,old:saved?saved.pin+1:-1,rev10:!saved,rev11:!saved,rev12:!saved,rev13:!saved,eco11:launch9?.eco11||'',level:launch9?.level||0}
+ if(!Number.isInteger(journey9.legacyFork26))journey9.legacyFork26=saved?saved.pin-(saved.s.d<saved.pin*span+342?1:0):-1
  if(begin22)journey9.start22=begin22.origin
  if(!saved){
   journey9.pair25=true;journey9.switch23=true
@@ -20921,7 +21072,7 @@ function newLine(k,loadChoice="random",scenery=-1,saved=null){
   spec.kind=saved.kind;spec.cars=saved.cars;spec.trim=spec.kind===0?'#e8b94d':'#ffb347'
   configureLoad(spec,saved.load);waves=saved.waves
  }
- const planning24=!saved&&!begin22&&!!chosen24&&!!launchFromGarage24
+ const planning24=preview26||!saved&&!begin22&&!!chosen24&&!!launchFromGarage24
  if(!planning24)for(let i=0;i<=spec.cars;i++)train.push(wagon(spec,i))
  riders=planning24||spec.freight?[]:Array.from({length:spec.cars},(_,i)=>makeRider(i))
  target=station(0)
@@ -21550,6 +21701,65 @@ function trafficFast25(t){
  return t.side24?false:t.parallel25?(parallel25(t.d)?.fast??t.hsr):isFast25(t.d)
 }
 function trafficTint25(fast){return fast?'#1b5e99':'#ac4a1c'}
+// 区域地图保存完整的相邻铁路，不把分块视距当作轨道终点。
+function districtPair26(lo,hi){
+ const runs=[]
+ eachPair26(lo,hi,(c,stops)=>{
+  const key=[seed,routeVersion,net14.revision,s.origin].join('/')
+  if(c.sheet26!==key){
+   const [r]=mapPair25(stops[0].d,stops[1].d,true)
+   if(!r)return
+   r.stops=stops.map(({name,d},i)=>{
+    const k=i?-1:0,p=r.lines[0].at(k),q=r.lines[1].at(k)
+    const a=parallelPoint25(d),b=parallelPoint25(d,true)
+    return {name,d,x:(p.x+q.x)/2,y:(p.y+q.y)/2,X:(a[0]+b[0])/2,Z:(a[2]+b[2])/2}
+   })
+   c.sheet26=key;c.run26=r
+  }
+  runs.push(c.run26)
+ })
+ return runs
+}
+// 独立高架的终点用方形站标，不与本线可进入的圆形车站混用。
+function drawNeighbor26(ctx,chart,X,Y,S,marks,view,fits,reserve){
+ if(!chart||S<12)return
+ ctx.save()
+ ctx.font='650 12px "PingFang SC","Microsoft YaHei",system-ui,sans-serif'
+ ctx.textAlign='left';ctx.textBaseline='middle'
+ for(const run of chart.parallel25){
+  const color=trafficTint25(run.fast),kind=run.fast?'高铁':'普速'
+  for(const stop of run.stops){
+   let x=X(stop.x),y=Y(stop.y)
+   if(view&&abs(s.d-stop.d)<=view.reach+220){
+    const [u,v]=view.t.point(stop.X,stop.Z)
+    const w=view.weight*(1-smooth(.64,1,hypot(u-view.t.mx,v-view.t.my)/view.radius))
+    x=mix(x,u,w);y=mix(y,v,w)
+   }
+   if(x<1||x>ctx.canvas.width||y<1||y>ctx.canvas.height)continue
+   const adjacent26=kind+'邻线 · '+run.stops[0].name+'—'+run.stops[1].name+' · 与本线不设联络道岔'
+   ctx.fillStyle='#fffdf2';ctx.fillRect(x-5.2,y-5.2,10.4,10.4)
+   ctx.fillStyle=color;ctx.fillRect(x-4,y-4,8,8)
+   ctx.fillStyle='#fffdf2';ctx.fillRect(x-1.5,y-1.5,3,3)
+   marks.push({point:true,x,y,r:12,adjacent26})
+   reserve(x-5,y-5,10,10)
+   for(const title of [stop.name+' · '+kind+'邻线',stop.name]){
+    const w=ceil(ctx.measureText(title).width)+13,h=22
+    let placed=false
+    for(const [dx,dy] of [[10,-11],[-w-10,-11],[-w/2,-32],[-w/2,10],[10,-30],[-w-10,8]]){
+     const l=round(x+dx),t=round(y+dy)
+     if(!fits(l-2,t-2,w+4,h+4))continue
+     ctx.beginPath();ctx.roundRect(l,t,w,h,5)
+     ctx.fillStyle='#fffcf4f7';ctx.fill();ctx.lineWidth=1.25;ctx.strokeStyle=color;ctx.stroke()
+     ctx.fillStyle=color;ctx.fillText(title,l+6,t+h*.5)
+     marks.push({point:false,x:l,y:t,w,h,adjacent26})
+     reserve(l-2,t-2,w+4,h+4);placed=true;break
+    }
+    if(placed)break
+   }
+  }
+ }
+ ctx.restore()
+}
 function mapPair25(lo,hi,regional=false){
  const out=[],step=regional?24:6
  let run
@@ -21559,14 +21769,11 @@ function mapPair25(lo,hi,regional=false){
   else{
    const a=parallelPoint25(d,false),b=parallelPoint25(d,true)
    if(!run||run.fast!==meta.fast){
-    run={fast:meta.fast,lines:[[],[]],first:abs(meta.x)};out.push(run)
+    run={fast:meta.fast,lines:[[],[]]};out.push(run)
    }
    if(regional){
-    run.last=abs(meta.x)
-    // 中景比例尺下按车头所在股道校正横向偏移，与站场、地图光标统一。
-    const p=linePoint(d),m=linePoint(d,0,0,false)
-    const uv=r=>locate18(d,[m[0]+r[0]-p[0],0,m[2]+r[2]-p[2]])
-    run.lines[0].push(uv(a));run.lines[1].push(uv(b))
+    // 实体邻线采用固定的投影基准，不随玩家在另一股道改道而平移。
+    run.lines[0].push(locate18(d,a));run.lines[1].push(locate18(d,b))
    }else{
     run.lines[0].push(a[0],a[2]);run.lines[1].push(b[0],b[2])
    }
@@ -21582,7 +21789,7 @@ function routingPanel(){
  if(q){
   if(displayedFork!==q.id){
    displayedFork=q.id
-   setText('forkType',q.independent?'独立延伸 · '+round(q.turn*360/PI)+'°':'过站汇合')
+   setText('forkType',q.independent?'独立进路':q.long26?'远端汇合':'过站汇合')
    $('fork').classList.toggle('separate',q.independent)
    let [main,alt]=allStops(q.id)
    for(let [key,o] of [['left',alt],['right',main]]){
@@ -23077,8 +23284,8 @@ const railGraph14=(()=>{
 const net14=(()=>{
  let R=765;const models=[],byStep=new Map(),profiles=new Map(),turns=new Map(),milestones=new Map()
  let nodes=[],goals=[],main=null,anchor0=0,last=-1,startName='',startLevel=0,stamp=0
- function graph(x,y,range=176){
-  for(const m of models)if(Math.abs(m.x-x)<=m.r-84&&Math.abs(m.y-y)<=m.r-84&&m.r>=range&&(range<R||Math.max(abs(m.x-x),abs(m.y-y))<98))return m.g
+ function graph(x,y,range=176,covers=null){
+  for(const m of models)if(Math.abs(m.x-x)<=m.r-84&&Math.abs(m.y-y)<=m.r-84&&m.r>=range&&(range<R||Math.max(abs(m.x-x),abs(m.y-y))<98)&&(!covers||covers(m.g)))return m.g
   const g=railGraph14.build(seed,x,y,range)
   if(range>=R)for(let j=models.length-1;j>=0;j--)if(models[j].r>=R)models.splice(j,1)
   labelHome(g.get('0,0'))
@@ -23331,18 +23538,28 @@ const net14=(()=>{
  function board(){
   const a=active()
   const end=node(goals.at(-1))
-  const wide=journey9.start22&&end&&max(abs(a.x-end.x),abs(a.y-end.y))>R-96&&
-    max(abs(a.x),abs(a.y),abs(end.x),abs(end.y))<=R
-  const x=wide?0:a.x,y=wide?0:a.y
-  if(!main||abs(main.x-x)>98||abs(main.y-y)>98||wide&&!main.g.get(end.id)){
-   const g=graph(x,y,R)
-   main={x,y,g}
+  const changed=!main||main.anchor26!==a.step||main.rev26!==stamp
+  if(changed){
+   const chain=end&&a.step<=end.step?nodes.slice(milestones.get(a.step),milestones.get(end.step)+1):[a]
+   const covers=g=>chain.every((n,j)=>g.get(n.id)&&(!j||g.edge(chain[j-1].id,n.id)))
+   if(!main||!covers(main.g)||abs(main.x-a.x)>98||abs(main.y-a.y)>98){
+    let l=a.x,r=a.x,t=a.y,b=a.y
+    for(const n of chain){l=min(l,n.x);r=max(r,n.x);t=min(t,n.y);b=max(b,n.y)}
+    const home=journey9.start22&&end&&max(abs(l),abs(r),abs(t),abs(b))<=R+12&&
+     max(abs(a.x-end.x),abs(a.y-end.y))>R-96
+    // 优先沿用开局地图。跨越地图边缘时，只按剩余行程所需的范围扩展。
+    const range=home?R:min(2*R,max(R,ceil(max(r-l,b-t)*.5+18)))
+    const x=home?0:clamp(a.x,r-range+16,l+range-16),y=home?0:clamp(a.y,b-range+16,t+range-16)
+    const g=graph(x,y,range,covers)
+    main={x:g.cx,y:g.cy,g}
+   }
+   main.rev26=stamp;main.anchor26=a.step
   }
   if(startName){
    const o=main.g.get('0,0')
    if(o){o.name=startName;o.level=startLevel}
   }
-  return {...main,center:position(),anchor:a,radius:R}
+  return {...main,center:position(),anchor:a,radius:main.g.radius}
  }
  // 只有打开逐站图才向更远处推演。与实车共用方向序列，缩回地图后仍能接上。
  function extendTo(step){
@@ -23516,13 +23733,13 @@ const atlasData13=(()=>{
       !Object.hasOwn(env11,a.eco)||!Object.hasOwn(works6,a.job)||typeof a.name!=='string'||typeof a.city!=='string'||
       !/^[\u3400-\u9fff0-9A-Za-z· ]{0,28}$/.test(a.name+a.city))continue
    const e=ecoNode11(a.id)
-   past.set(a.id,{...a,...climateFields(e,a.eco),options:[],planned:null,selected:null,passed:true,locked:true,y:-km(a.d)})
+   past.set(a.id,{...a,...climateFields(e,a.eco),fork26:null,options:[],planned:null,selected:a.fork&&(a.selected===0||a.selected===1)?a.selected:null,passed:true,locked:true,y:-km(a.d)})
   }
  }
  function dump(){
   move()
-  const p=[...past.values()].map(({id,d,x,eco,elev,job,dWater,city,name,level,hub,fork,wild,form,independent})=>
-   ({id,d,x,eco,elev,job,dWater,city,name,level,hub,fork,wild,form,independent}))
+  const p=[...past.values()].map(({id,d,x,eco,elev,job,dWater,city,name,level,hub,fork,wild,form,independent,selected})=>
+   ({id,d,x,eco,elev,job,dWater,city,name,level,hub,fork,wild,form,independent,selected:fork?selected:null}))
   return {seed,pin,drift,past:p,plan:[...plan.values()].map(({id,index,title,base,before})=>({id,index,title,base,before}))}
  }
  function climateFields(e,eco){
@@ -23548,7 +23765,7 @@ const atlasData13=(()=>{
   const rows=q.hub7?departureCodes7(q):allStops(q.id)
   return rows.map((o,index)=>{
    const side=q.hub7?index%3-1:q.fork?(index?-1:1):0
-   const detail=q.hub7?o.detail:q.fork?(index?(q.independent?'支线 · 另行':'支线 · 汇合'):'正线'):'沿线途经'
+   const detail=q.hub7?o.detail:q.fork?(index?(q.long26?'支线 · 远端汇合':'支线 · 过站汇合'):'正线'):'沿线途经'
    return {index,side,title:q.hub7?o.title:o.name,detail,disabled:old||!allowed(q,index),level:o.level,
     d:o.d,job:o.job11||(q.hub7?o.kind:q.job11||kind6(q.valley)),service:o.service9||''}
   })
@@ -23577,7 +23794,9 @@ const atlasData13=(()=>{
   const systemX=58*sin(id*.028+TAU*hash(seed+4531))+25*sin(id*.049+TAU*hash(seed+8726))
   const x=systemX+(noise(0,id*.086,341702)-.5)*23+(noise(0,id*.24,14119)-.5)*7+
     1.72*sin(id*.54+hash(seed+22448)*TAU)+bias+(q.fork?(selected?-1:1)*(q.independent?.88:.47):0)
-  return {id,d,x,y:-km(d),name:o?.name||'',base,level:o?.level||0,city:q.urban8?.name||'',hub:q.hub7,
+  const fork26=q.fork&&!q.independent?forkRecord26(q):null
+  if(fork26)for(const item of options)item.through=nonstop9(stops[item.index])
+  return {id,d,x,y:-km(d),name:o?.name||'',base,level:o?.level||0,city:q.urban8?.name||'',hub:q.hub7,fork26,
    wild:!!q.wild11,fork:q.fork,independent:q.independent,job,dWater:['arch','sea','cable'].includes(job)?id*span+72:0,
    through15:!!o&&nonstop9(o),
    form:q.form7,elev:round(datum9(d)+(q.wild11?ty(d):natural12(d))),...climateFields(e,eco),
@@ -23762,7 +23981,20 @@ const atlasData13=(()=>{
   const q=knot(target.id)
   if(q.fork)preselect(q,false)
  }
- return {snapshot,set,remove,clear,reset,tick,manual,dump,resumeFork15,clearTail15,release15,count:()=>plan.size}
+ function batch26(bookings){
+  if(!bookings?.length)return
+  const snap=snapshot()
+  let dirty=false
+  for(const a of bookings){
+   const r=snap.rows[a.id-snap.first],item=r?.options[a.index]
+   if(!r?.fork||r.locked||r.hub||!item||item.disabled||r.base!==a.base||item.title!==a.title)continue
+   plan.set(r.id,{id:r.id,index:a.index,title:item.title,base:r.base,before:plan.get(r.id)?.before??null})
+   dirty=true
+   if(r.id===target.id)preselect(knot(r.id),false)
+  }
+  if(dirty)finish()
+ }
+ return {batch26,booking26:i=>plan.get(i),get epoch26(){return revision},snapshot,set,remove,clear,reset,tick,manual,dump,resumeFork15,clearTail15,release15,count:()=>plan.size}
 })()
 
 
@@ -24220,7 +24452,7 @@ const trip15=(()=>{
   const route=net14.route,regional=onward(),goal=net14.node(net14.goals.at(-1))
   const at=i=>i===target.id?target.d:i===previous?.id?previous.d:get(i)?.d??(i*span+stationPitch)
   const legs=route.map(n=>({...n,d:at(n.step)}))
-  const loc=d=>project16(d,at)
+  const loc=(d,alt)=>project16(d,at,alt,get(floor(d/span))?.fork26??null)
   const center=gpsFix16(),stops=[]
   for(const row of snap.rows){
    if(row.id<target.id||row.wild&&row.id!==target.id)continue
@@ -24228,7 +24460,7 @@ const trip15=(()=>{
    const node=net14.node(row.id)
    stops.push({id:row.id,name:o.name,d,level:o.level,live,node,terrain:row.terrain,eco:row.eco,
     through:live?!s.dispatch10&&nonstop9(target):!!row.through15,branch:live?!!target.branch:row.fork&&!!row.selected,
-    ...loc(d)})
+    ...loc(d,live?!!target.branch:!!row.selected)})
   }
   const next=stops[0],focus=s.dispatch10?(stops[1]||next):next
   const choices=[]
@@ -24247,7 +24479,8 @@ const trip15=(()=>{
      area:item.region15||regional})
    }
   }
-  return {stops,next,focus,center,loc,legs,regional,goal,choices,at}
+  const chart26=branchAtlas26(snap,route,at,goal,stops)
+  return {stops,next,focus,center,loc,legs,regional,goal,choices,at,...chart26}
  }
  function choose(option){
   if(!option||option.active||option.disabled)return false
@@ -24543,6 +24776,12 @@ const survey19=(()=>{
     pin(p,o.name,on?'#075e59':'#5a5173',o)
    }
   }
+  if(mini)eachPair26(s.d-1750,s.d+1750,(c,stops)=>{
+   for(const o of stops){
+    if(abs(o.d-s.d)>1750)continue
+    pin(parallelPoint25(o.d),o.name,trafficTint25(c.fast),null)
+   }
+  })
   if(!mini){
    for(const r of runs){
     if(r.b-r.a<36)continue
@@ -24957,6 +25196,8 @@ function probeAt19(x,y){
     const index=prefer,offers0=offers
     selected=B.g.get(keep)
     offers=choices22(keep)
+    const via=offers0[index]
+    if(via?.viaLine26&&via.stamp===net14.revision&&via.base.id===from14()?.id&&!offers.some(p=>p.ids.join()===via.ids.join()))offers.push(via)
     if(offers.length){
      prefer=max(0,offers.findIndex(e=>e.ids.join('/')===offers0[index]?.ids.join('/')))
      drawChoices14();netRows();return
@@ -24968,6 +25209,7 @@ function probeAt19(x,y){
    if(oldArm)armCandidate15=run15.choices.find(o=>o.from===oldArm.from&&o.title===oldArm.title&&o.index===oldArm.index&&!o.active)||null
    if(anchor.step===B.anchor.step&&run15.choices.length)armsOpen15=open||!!armCandidate15
    netRows();board14.scrollTop=order
+   if(chosenPanel26!=null)refreshPanel26()
   }else{
    const scroll=list.scrollTop
    refresh()
@@ -25306,6 +25548,7 @@ function probeAt19(x,y){
  }
  function redraw(){if(!frame&&inside())frame=requestAnimationFrame(paint)}
  function overview(){
+  if(typeof dismiss26==='function')dismiss26()
   travel17(false);const [l,r,t,b]=bounds();all=true;S=fit();cx=(l+r)*.5;cy=(t+b)*.5;redraw()
  }
  function follow(){
@@ -25460,7 +25703,7 @@ function probeAt19(x,y){
  }
  function close(stay=false){
   if(!inside()||setup22)return
-  query.blur();el.hidden=true;pts.clear();gesture=null;clearTimeout(toastID);$('atToast13').hidden=true
+  dismiss26();query.blur();el.hidden=true;pts.clear();gesture=null;clearTimeout(toastID);$('atToast13').hidden=true
   if(frame){cancelAnimationFrame(frame);frame=0}
   physical19=probe19=null;seal19="";blur19=null;survey19.clear()
   canvas.width=canvas.height=1;atlasTerrain13.clear();districts17.clear();guide17=null
@@ -25479,6 +25722,7 @@ function probeAt19(x,y){
  }
  function key(e){
   if(inside()){
+   if(e.code==='Escape'&&!$('switch26').hidden){dismiss26();return true}
    if(e.target===trips22||e.target===direction22)return true
    if(setup22&&e.code==='Escape'){if(selected)beginPick22('to');return true}
    if(e.code==='Escape'||(e.code==='KeyL'&&e.target!==query&&e.target!==filter14)){
@@ -25541,7 +25785,7 @@ function probeAt19(x,y){
  let netMode=true,B=null,selected=null,offers=[],prefer=0,append=false,planMode=false
  const fmt14=x=>x>=100?Math.round(x)+' km':x.toFixed(1).replace(/\.0$/,'')+' km'
  function followNet(){
-  travel17(true);all=false
+  dismiss26();travel17(true);all=false
   cx=B.center.x;cy=B.center.y
   S=run15?.choices.length===2?clamp(min(W/68,H/54),5.6,9.5):clamp(min(W/216,H/155),1.68,4.45);redraw()
  }
@@ -25617,12 +25861,19 @@ function probeAt19(x,y){
   const plan=new Set(),prio=new Set(preview?.ids||[]),allLines=[[],[],[]],vis=[]
   const marked=setup22?-1:net14.goals.at(-1)??A.step
   const chart=!setup22&&S>=12?cartography18():null
+  const liveForks26=setup22?!!selected&&previewKey26===preview:!selected
+  const atlas26=liveForks26?run15?.tracks26:null
+  const forks=liveForks26?(run15?.forks26||[]):[]
+  routed26=[];hits26=[]
+
   const linked22=new Map()
   if(typeof setup22==='undefined'||!setup22)for(const n of net14.route){
    if(n.edge?.link22)linked22.set(n.edge.key,n.edge)
   }
-  const edgeScreen=e=>e&&intersects25((e.link22?e:linked22.get(e.key))?.samples15||chart?.traces.get(e.key)||e.points)
+  const edgeScreen=e=>e&&intersects25(atlas26?.get(e.key)||(e.link22?e:linked22.get(e.key))?.samples15||chart?.traces.get(e.key)||e.points)
   const poly=e=>{
+   const travel=atlas26?.get(e.key)
+   if(travel){plot18(ctx,X,Y,travel);return}
    if(!e.link22&&linked22.has(e.key))e=linked22.get(e.key)
    if(e.link22){
     for(let k=0;k<e.samples15.length;k++){
@@ -25708,6 +25959,16 @@ function probeAt19(x,y){
   if(S>2.1){
    ctx.beginPath();for(const e of allLines[2])poly(e)
    ctx.lineCap='butt';stroke('#cfe1dccc',max(.62,1.04*sq),[4*sq,4.2*sq]);ctx.lineCap='round'
+  }
+  for(const f of forks)if(S>2.6&&intersects25(f.paths[1-f.selected])){
+   ctx.save();ctx.beginPath();plot18(ctx,X,Y,f.paths[1-f.selected])
+   stroke('#fffdf1',5.4);stroke('#605482',2.6);ctx.restore()
+  }
+  // 按实际绘制的曲线判定点选；短距离局部岔道优先于跨区边。
+  if(S>=1.22)for(const e of allLines.flat()){
+   if(!e.samples15)trip15.path(g.get(e.a),{...g.get(e.b),edge:e},0)
+   const pts=atlas26?.get(e.key)||linked22.get(e.key)?.samples15||chart?.traces.get(e.key)||e.samples15
+   routed26.push({e,pts})
   }
   // 同一份边数据供介绍、线路选择和行车插值使用，避免图上的分支与行程错位。
   const used=[],progress=[],forecast=[],planned=[]
@@ -25804,7 +26065,7 @@ function probeAt19(x,y){
   }
   // 用同一站序投影中间站。低倍缩放保留实车目标，放大后逐个展开。
   function tripMarks15(){
-   if(setup22||!run15||selected)return
+   if(!run15||selected||setup22)return
    const {stops,focus,choices,legs,goal,regional}=run15
    if(!focus)return
    const {x:sx,y:sy}=stopXY22(focus)
@@ -25851,7 +26112,7 @@ function probeAt19(x,y){
     return false
    }
    for(const v of stops){
-    if(v===focus||v.id>limit||v.id<focus.id||v.node||S<2.7)continue
+    if(v===focus||v.id>limit||v.id<focus.id||v.node||S<2.7||forks.some(f=>f.id===v.id))continue
     const {x,y}=stopXY22(v)
     if(!visible(x,y)||Math.hypot(x-tx,y-ty)<21)continue
     const a={...v,mx:x,my:y}
@@ -25860,26 +26121,7 @@ function probeAt19(x,y){
     marks.push({point:true,x,y,r:min(12,S*1.38),stop15:v})
     if(S>4.8||v.id<=focus.id+3||spot15?.id===v.id)toLabel.push(a)
    }
-   // 紫色虚线与区域干线分开表达。它只代表当前可选的另一条进路。
-   const alt=armCandidate15||(choices.length===2&&choices.find(o=>!o.active))
-   if(alt&&S>1.8&&!chart&&visible(tx,ty)&&visible(sx,sy)){
-    let a=run15.loc(alt.d??focus.d)
-    const prev=legs.find(t=>t.step===alt.from),branch=prev&&alt.area&&alt.area.id!==regional?.id?g.edge(prev.id,alt.area.id):null
-    if(branch)a=trip15.path(prev,{...alt.area,edge:branch},(alt.d-prev.d)/(1000*branch.km))
-    let x=X(a.x),y=Y(a.y)
-    const angle=c.angle+(alt.index===0||alt.index===3?-1:1)*PI*.5
-    // 低倍图上用引线把重合的两条进路分开。
-    const space=max(0,clamp(S*2.4,22,42)-Math.hypot(x-sx,y-sy))
-    x+=cos(angle)*space;y+=sin(angle)*space
-    if(visible(x,y)&&Math.hypot(x-tx,y-ty)>18){
-     ctx.beginPath();ctx.moveTo(tx,ty);ctx.quadraticCurveTo(mix(tx,x,.77),mix(ty,y,.45),x,y)
-     stroke('#fff9eb',4);stroke('#775992',2.4,[4,3])
-     circle(x,y,4.6,'#fffcf5','#614982',2)
-     other15={x,y};reserve(x-6,y-6,12,12)
-     marks.push({point:true,x,y,r:11,exit15:alt})
-    }
-   }
-   if(visible(sx,sy)&&(!focus.node||!isPin22(focus.node))){
+   if(!forks.some(u=>u.id===focus.id)&&visible(sx,sy)&&(!focus.node||!isPin22(focus.node))){
     if(Math.hypot(sx-tx,sy-ty)>18){
      circle(sx,sy,10,'#0a80624c')
      circle(sx,sy,6.4,'#ffd17d','#17493e',2)
@@ -25889,8 +26131,7 @@ function probeAt19(x,y){
     const prefix=s.arrived22?'终到':focus.through?'通过':s.dispatch10?'首站':'下站'
     flag(focus,sx,sy,prefix+'  '+focus.name,1)
    }
-   if(other15)flag(null,other15.x,other15.y,'备选  '+alt.title,2,alt)
-   if(spot15&&spot15.id!==focus.id&&visible(X(spot15.x),Y(spot15.y))){
+   if(spot15&&!forks.some(f=>f.id===spot15.id)&&spot15.id!==focus.id&&visible(X(spot15.x),Y(spot15.y))){
     const {x,y}=stopXY22(spot15)
     circle(x,y,9,'#ffc46755','#a35620',2)
     flag(spot15,x,y,spot15.name,1)
@@ -25946,7 +26187,7 @@ function probeAt19(x,y){
    if(S>=205)for(const n of [94,-94,178,-178,300,-300,520,-520]){
     const d=s.d+n/t.scale,m=parallel25(d)
     if(!m)continue
-    if(annotate22(parallelPoint25(d),m.fast?'高铁双线':'普速双线',trafficTint25(m.fast)))break
+    if(annotate22(parallelPoint25(d),neighborLabel26(d,true)|| (m.fast?'高铁双线':'普速双线'),trafficTint25(m.fast)))break
    }
    for(const r of scene22.runs||[]){
     if(r.b-r.a<35)continue
@@ -25966,24 +26207,66 @@ function probeAt19(x,y){
     }
    }
   }
-  if(chart&&S>27)for(const l of chart.annotations){
-   const at=allStops(l.step).find(v=>v.branch===l.alt)
-   const {x,y}=stopXY22(l,at?.d,l.alt)
-   if(x<0||y<0||x>W||y>H)continue
-   circle(x,y,4.6,'#fffcf2','#4b6374',2)
-   ctx.font='600 12px '+face
-   const name=l.name,w=ceil(ctx.measureText(name).width)+12
-   for(const [dx,dy] of [[9,-11],[-9-w,-11],[-w*.5,-32],[-w*.5,10]]){
-    if(!fits(x+dx,y+dy,w,22))continue
-    chip(x+dx,y+dy,w,22,5,'#425b6ced')
-    ctx.fillStyle='#fffdf5';ctx.fillText(name,x+dx+6,y+dy+11)
-    reserve(x+dx-2,y+dy-2,w+4,26)
-    const option=run15.choices.find(a=>a.title===l.name&&!a.active)
-    if(option)marks.push({point:false,x:x+dx,y:y+dy,w,h:22,exit15:option})
-    break
+  // 线、点、站名都指向同一个区间和方向。实景覆盖区用站台及实轨变换做命中检测。
+  for(const f of forks){
+   if(S<2.6&&!(!setup22&&run15.focus?.id===f.id))continue
+   const isNext=!setup22&&run15.focus?.id===f.id
+   if(!intersects25(f.paths[0])&&!intersects25(f.paths[1])&&!isNext)continue
+   const pos=(p,index)=>{
+    const a={x:X(p.x),y:Y(p.y)}
+    if(!scene22||abs(s.d-p.d)>scene22.reach+220)return a
+    const v=knot(f.id)
+    if(!v.fork||v.begin!==f.q.begin)return a
+    const t=linePoint(p.d,0,0,!!index)
+    const [x,y]=scene22.t.point(t[0],t[2]),z=weight22({x,y})
+    return {x:mix(a.x,x,z),y:mix(a.y,y,z)}
+   }
+   const both=f.stations.map(pos)
+   if(S>5)for(const side of [0,1]){
+    hits26.push({f,side,pts:f.paths[side].map(p=>pos(p,side))})
+   }
+   const single=S<9&&!isNext,major=f.selected
+   const narrow=hypot(both[0].x-both[1].x,both[0].y-both[1].y)<16
+   for(const side of [major,1-major]){
+    const active=side===major,o=f.options[side],{x,y}=both[side]
+    if(x<0||x>W||y<0||y>H||single&&!active)continue
+    const color=active?(setup22?'#a9441e':'#006c60'):'#58427b'
+    if(!narrow||active)circle(x,y,active?5:4.1,active?color:'#fffdf6',active?'#fffdf6':color,1.85)
+    marks.push({point:true,x,y,r:13,fork26:f,side})
+    if(single||S<17&&!isNext&&narrow&&!active)continue
+    const prime=active&&isNext,sz=prime?14:13,h=prime?26:23
+    const name=(prime?(o.through?'通过  ':'下站  '):'')+o.title
+    ctx.font='650 '+sz+'px '+face
+    const w=ceil(ctx.measureText(name).width)+14
+    const dx=x-both[1-side].x,dy=y-both[1-side].y
+    const gap=hypot(x-tx,y-ty)<37?40:narrow?21:12
+    for(const r of [gap,gap+27]){
+     const opts=[[r,-h/2],[-w-r,-h/2],[-w/2,r],[-w/2,-r-h],[r,r/2],[-r-w,-r/2-h],[r,-r/2-h],[-r-w,r/2]]
+     const outward=abs(dx)>abs(dy)?(dx>=0?0:1):(dy>=0?2:3)
+     opts.unshift(opts.splice(outward,1)[0])
+     let done=false
+     for(const [u,v] of opts){
+      const l=round(x+u),t=round(y+v)
+      if(!fits(l-2,t-2,w+4,h+4))continue
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(clamp(x,l+2,l+w-2),clamp(y,t+2,t+h-2))
+      stroke('#fffdf2',3);stroke(color,1.35)
+      chip(l-1,t-1,w+2,h+2,6,'#fffdf2')
+      chip(l,t,w,h,5,color)
+      ctx.fillStyle='#fff';ctx.fillText(name,l+7,t+h*.49)
+      reserve(l-2,t-2,w+4,h+4)
+      marks.push({point:false,x:l,y:t,w,h,fork26:f,side})
+      done=true;break
+     }
+     if(done)break
+    }
    }
   }
-
+  if(chart){
+   drawNeighbor26(ctx,chart,X,Y,S,marks,scene22,fits,reserve)
+   for(const run of chart.parallel25)for(const pts of run.lines){
+    routed26.push({pts,adjacent26:(run.fast?'高铁':'普速')+'邻线 · '+run.stops[0].name+'—'+run.stops[1].name+' · 与本线不设联络道岔'})
+   }
+  }
   const names=new Set()
   for(const p of vis){
    const {v,x,y,rank}=p,main=rank>40,important=rank>=95
@@ -26041,6 +26324,17 @@ function probeAt19(x,y){
    const d=m.point?Math.hypot(x-m.x,y-m.y):x>=m.x&&y>=m.y&&x<=m.x+m.w&&y<=m.y+m.h?0:1e6
    if(d<dist&&d<=(m.r||1)){match=m;dist=d}
   }
+  if(match?.adjacent26){dismiss26();toast(match.adjacent26);return}
+  if(match?.fork26){openFork26(match.fork26,match.side);return}
+  if(!match){
+   const near=nearest26(hits26,x,y,11,true)
+   if(near){openFork26(near.f,near.side);return}
+   if(!$('switch26').hidden){dismiss26();return}
+   const track=nearest26(routed26,x,y,7,false)
+   if(track?.adjacent26){dismiss26();toast(track.adjacent26);return}
+   if(track){pickRail26(track.e,x,y);return}
+  }
+  dismiss26()
   if(match?.exit15){previewExit15(match.exit15);return}
   if(match?.stop15){
    const v=match.stop15
@@ -26064,6 +26358,172 @@ function probeAt19(x,y){
  let run15=null,armsOpen15=false,armCandidate15=null,spot15=null
  const live15=$('live15')
  const dist15=o=>distance(max(0,o.d-s.d))
+ // 同一扇地图在发车前预演区间、行驶时办理进路。切换大路线时按沿途站名核对预选。
+ let previewKey26=null,routed26=[],hits26=[],chosenPanel26=null
+ const pane26=$('switch26')
+ function dismiss26(){chosenPanel26=null;pane26.hidden=true;pane26.textContent=''}
+ function nearest26(lines,x,y,cap,pixels){
+  let hit=null,min2=cap*cap
+  for(const o of lines){
+   const pts=o.pts
+   if(!pixels&&!intersects25(pts))continue
+   let a,b
+   for(const p of pts){
+    const u=pixels?p.x:((p.x??p[0])-cx)*S+W/2
+    const v=pixels?p.y:((p.y??p[1])-cy)*S+H/2
+    if(a!=null&&max(a,u)>=x-cap&&min(a,u)<=x+cap&&max(b,v)>=y-cap&&min(b,v)<=y+cap){
+     const dx=u-a,dy=v-b,t=clamp(((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy||1))
+     const d=(a+t*dx-x)**2+(b+t*dy-y)**2
+     if(d<min2){min2=d;hit=o}
+    }
+    a=u;b=v
+   }
+  }
+  return hit
+ }
+ function paneTitle26(message){
+  pane26.textContent='';pane26.hidden=false
+  const head=make(pane26,'header')
+  make(head,'strong',message)
+  const close=make(head,'button','×')
+  close.setAttribute('aria-label','关闭选线');close.onclick=dismiss26
+  return make(pane26,'div',null,'pair26')
+ }
+ function focusFork26(f){
+  travel17(false);all=false
+  const a=f.paths[0][0],b=f.paths[0].at(-1)
+  const mid=f.stations
+  const pad=H<450?90:118
+  S=clamp(min((W-100)/(abs(b.x-a.x)+.48),(H-pad-50)/(abs(b.y-a.y)+.52)),max(fit(),24),169)
+  cx=(mid[0].x+mid[1].x)*.5+min(18,W*.04)/S
+  cy=(mid[0].y+mid[1].y)*.5+(pad*.5-15)/S
+  bound();redraw()
+ }
+ function refreshPanel26(){
+  const f=run15?.forks26?.find(f=>f.id===chosenPanel26)
+  if(!f||f.locked||s.d>=f.lock){dismiss26();toast('道岔已锁定，继续按原进路行驶');return}
+  openFork26(f,null,false)
+ }
+ function openFork26(f,side=null,focus=true){
+  dismiss26()
+  if(f.locked||s.d>=f.lock){toast('进路已锁定 · 经'+f.options[f.selected].title);return}
+  if(!setup22&&selected){toast('请先确认或取消终点调整');return}
+  chosenPanel26=f.id
+  if(focus)focusFork26(f)
+  const after=f.after?.name,goal=f.goal?.name
+  const sub=[after?'汇合后到 '+after:'选择途经站',goal&&goal!==after?'终点 '+goal:''].filter(Boolean).join(' · ')
+  const row=paneTitle26(sub)
+  for(const [k,o] of f.options.entries()){
+   const here=f.selected===k
+   const btn=make(row,'button')
+   btn.setAttribute('aria-pressed',String(here))
+   const name=o.title
+   make(btn,'small',(here?'已选 · ':'选择 · ')+(k?'支线':'正线')+(o.through?' · 通过':''))
+   make(btn,'b',name)
+   if(side===k&&!here)btn.style.borderColor='#ffcf83'
+   btn.disabled=!!o.disabled
+   btn.onclick=()=>{
+    if(here){dismiss26();return}
+    const cur=run15.forks26.find(q=>q.id===f.id)
+    if(!cur||cur.options[k]?.title!==name||s.d>=cur.lock||!atlasData13.set(f.id,k)){
+     dismiss26();toast('进路已变化或已锁定');return
+    }
+    dismiss26()
+    if(setup22){
+     previewKey26.via26=atlasData13.dump().plan
+     run15=trip15.read()
+     const top=card14.scrollTop
+     drawChoices14();card14.scrollTop=top
+    }else{
+     const top=board14.scrollTop
+     B=board15();prior17='';filter14.value='';selecting22=false;planMode=true;append=false;netRows();board14.scrollTop=top
+     scanDist=-1;hud()
+    }
+    toast('已选'+(k?'支线':'正线')+' · 经'+name+(goal?' · 终点 '+goal:''))
+    redraw()
+   }
+  }
+ }
+ function putBookings26(p){atlasData13.batch26(p?.via26)}
+ function simulate26(p){
+  if(previewKey26===p)return
+  dismiss26()
+  previewKey26=null
+  if(!startTrip22(origin22,p,trips22.value||'random',B.g,true))return
+  putBookings26(p)
+  previewKey26=p
+  run15=trip15.read()
+ }
+ function list26(parent,options){
+  if(!options?.length)return
+  for(const f of options){
+   const b=make(parent,'button',null,'splitLink26')
+   const current=f.options[f.selected],other=f.options[1-f.selected]
+   make(b,'span','经 '+current.title+' · 可改走 '+other.title)
+   make(b,'b','选线')
+   b.onclick=()=>openFork26(f)
+  }
+ }
+ // 强制经由实际点中的边，再走可达终点的最短路径。只预览，确认后才改变行程。
+ function through26(g,start,end,edge,prev){
+  const options=[]
+  const piece=(u,v,back)=>u===v?[{ids:[u],edges:[]}]:g.paths(u,v,back)
+  for(const [a,b] of [[edge.a,edge.b],[edge.b,edge.a]]){
+   const left=piece(start,a,prev),right=piece(b,end,a)
+   for(const l of left)for(const r of right){
+    const ids=l.ids.concat(r.ids),edges=[...l.edges,edge,...r.edges]
+    if(ids[1]===prev||new Set(ids).size!==ids.length||ids.includes(prev))continue
+    const sum=k=>edges.reduce((t,e)=>t+e[k],0)
+    options.push({ids,edges,km:sum('km'),steps:sum('steps'),minutes:sum('minutes'),kind:'via',viaLine26:edge.key})
+   }
+  }
+  return options.sort((a,b)=>a.km-b.km)[0]
+ }
+ function pickRail26(e,x,y){
+  dismiss26();travel17(false)
+  const g=B.g,a=g.get(e.a),b=g.get(e.b)
+  if(!a||!b)return
+  const target=selected||(!setup22&&!selecting22?savedGoal22():null),from=from14()
+  const row=paneTitle26(a.name+' — '+b.name+' · '+fmt14(e.km))
+  function action(t,label,sub,fn){
+   const b=make(t,'button');make(b,'small',sub);make(b,'b',label);b.onclick=fn;return b
+  }
+  function pick(n){
+   dismiss26()
+   if(!setup22&&n.id===from?.id){toast('当前转线站 · '+n.name);return}
+   routeTo14(n.id,true)
+  }
+  if(!target||!from||from.id===target.id){
+   for(const n of [a,b])action(row,n.name,!from?'设为起点':'预览至本站',()=>pick(n))
+   return
+  }
+  const next=choices22(target.id)
+  const basis=next[0]
+  const p=basis&&through26(g,from.id,target.id,e,basis.prev)
+  if(!p){
+   for(const n of [a,b])action(row,n.name,'另选目的地',()=>pick(n))
+   return
+  }
+  const tag=target.name
+  const delta=p.km-basis.km
+  const acting=action(row,'经此线前往',delta>.1?'比推荐多 '+fmt14(delta):'沿用终点 '+tag,()=>{
+   if(!setup22&&(from14()?.id!==from.id||basis.stamp!==net14.revision)){
+    dismiss26();toast('列车已前进，请重新点选线路');return
+   }
+   dismiss26()
+   const lead=offers[prefer]
+   const choice=lead?.ids.join('|')===p.ids.join('|')?Object.assign(lead,{viaLine26:p.viaLine26}):{...basis,...p}
+   offers=[...next.filter(r=>r.ids.join('|')!==p.ids.join('|')),choice].sort((a,b)=>a.km-b.km)
+   prefer=offers.indexOf(choice)
+   selected=goal22=target
+   pick22='to';planMode=false
+   if(!setup22)selecting22=true
+   drawChoices14();netRows();showDest14();redraw()
+  })
+  acting.setAttribute('aria-pressed','true')
+  action(row,'查看区间','连接两座区域站',()=>{dismiss26();fitRoute14([a,b],true)})
+ }
+
  function board15(){
   run15=trip15.read()
   const b=net14.board()
@@ -26108,6 +26568,12 @@ function probeAt19(x,y){
    const view=make(live15,'button','查看全程','overview22')
    view.onclick=showPlan14
   }
+  const nextFork=run15.forks26?.find(f=>!f.locked)
+  if(nextFork&&planMode&&nextFork.id!==choices[0]?.from){
+   const chip=make(live15,'button',null,'splitLink26')
+   make(chip,'span','前方分岔 · '+nextFork.options[nextFork.selected].title)
+   make(chip,'b','选线');chip.onclick=()=>openFork26(nextFork)
+  }
   if(!choices.length||!planMode)return
   const toggle=make(live15,'button',null,'openArms15')
   make(toggle,'span',s.dispatch10?'始发进路':'当前分路')
@@ -26141,6 +26607,8 @@ function probeAt19(x,y){
  }
  function previewExit15(o){
   if(o.disabled){toast(o.reason||'无法接回原终点');return}
+  const fork=run15.forks26?.find(f=>f.id===o.from)
+  if(fork){openFork26(fork,o.index);return}
   if(o.active){armCandidate15=null;showLive15();locate15(run15.focus,true);return}
   armsOpen15=true;armCandidate15=o
   if(!planMode){selecting22=false;goal22=null;planMode=true;selReset14();netRows();board14.scrollTop=0}
@@ -26170,7 +26638,13 @@ function probeAt19(x,y){
    const title=first&&s.arrived22?'终到':first&&s.dispatch10?'始发':v.through?'通过':highlight?'下站':goalIndex>=0?(v.id===goal?.step?'终点':'途经点'):v.node?'区域站':v.branch?'支线站':'沿途站'
    make(t,'small',[title,far?'远程概览':v.terrain].filter(Boolean).join(' · '))
    const meter=make(b,'em',first&&s.dispatch10?'候发':(far?'约 ':'')+dist15(v));if(!far)meter.dataset.meter17=v.d
-   b.onclick=()=>{locate15(v);toast(v.name+' · '+dist15(v))}
+   const f=run15.forks26?.find(r=>r.id===v.id&&!r.locked)
+   if(f){
+    const alter=make(row,'button','选线','switchRow26')
+    alter.title='可改走 '+f.options[1-f.selected].title
+    alter.onclick=()=>openFork26(f)
+   }
+   b.onclick=()=>{if(f)openFork26(f);else{locate15(v);toast(v.name+' · '+dist15(v))}}
    n++
   }
   for(const v of included)stopRow(v)
@@ -26199,6 +26673,7 @@ function probeAt19(x,y){
   if(focus){resizeMap();if(net14.goals.length&&!s.arrived22)showPlan14();else followNet()}
  }
  function selReset14(){
+  dismiss26();previewKey26=null
   selected=null;offers=[];prefer=0;card14.hidden=true;card14.textContent='';side14.classList.remove('view14')
  }
  // 地形与铁路共用一张以北为上的地图。改动候选站不会改变已下达的进路。
@@ -26253,7 +26728,8 @@ function probeAt19(x,y){
   $('pickTrain22').hidden=true
   buttons22.hidden=!setup22&&!selected
   go22.disabled=!offers[prefer]||selectBusy22
-  go22.textContent=setup22?'确认并发车':s.arrived22?'确认并继续驾驶':append?'确认延长行程':'确认更改终点'
+  go22.textContent=setup22?'确认并发车':s.arrived22?'确认并继续驾驶':append?'确认延长行程':
+   selected&&selected.id===savedGoal22()?.id?'确认改走此线':'确认更改终点'
   $('cancelPlan22').hidden=!selected
   $('instructions22').hidden=!!selected||!choosing
   $('instructions22').textContent=editing?'点选地图上的车站设为起点':'点选车站预览路线，确认后生效'
@@ -26375,6 +26851,7 @@ function probeAt19(x,y){
  function drawChoices14(){
   card14.hidden=false;side14.classList.add('view14');card14.textContent=''
   const a=from14(),n=direction14(a,selected),active=offers[prefer]
+  if(setup22)simulate26(active)
   const title=make(card14,'div',null,'planTitle22')
   make(title,'b',!active.edges.length?'在前方转线站终到':arrow14[n]+'  '+glyph14[n]+'行 · '+active.edges.length+' 段')
   const fitBtn=make(title,'button','查看全程')
@@ -26384,7 +26861,7 @@ function probeAt19(x,y){
    const b=make(wrap,'button',null,'variant14')
    b.setAttribute('aria-pressed',String(i===prefer))
    const t=make(b,'span',null,'vHead14')
-   make(t,'strong',i===0?'推荐路线':r.kind==='fast'?'优先干线':r.kind==='scenic'?'山水沿线':'备选路线')
+   make(t,'strong',r.viaLine26?'指定区间':i===0?'推荐路线':r.kind==='fast'?'优先干线':r.kind==='scenic'?'山水沿线':'备选路线')
    const length=make(t,'b','约 '+fmt14(routeKm22(r)))
    if(!setup22)length.dataset.distance22=run15.at(r.base.step)+r.km*1000
    const via=r.ids.slice(1,-1).map(id=>B.g.get(id))
@@ -26392,8 +26869,16 @@ function probeAt19(x,y){
    make(b,'small',hint+(i&&r.km>offers[0].km+.1?' · 多 '+fmt14(r.km-offers[0].km):''))
    b.onclick=()=>{prefer=i;drawChoices14();redraw()}
   }
+  if(setup22&&previewKey26===active&&run15?.forks26?.length){
+   const list=run15.forks26.filter(f=>!f.locked)
+   if(list.length){
+    const block=make(card14,'div',null,'viaList26')
+    make(block,'small','沿途分岔 · '+list.length+' 处')
+    list26(block,list)
+   }
+  }
   const stations=make(card14,'div',null,'series22')
-  make(stations,'small','区域站序 · 小站随进路更新')
+  make(stations,'small','区域站序 · 点车站可定位')
   for(const [i,id] of active.ids.entries()){
    const v=B.g.get(id),b=make(stations,'button')
    make(b,'span',v.name)
@@ -26402,6 +26887,7 @@ function probeAt19(x,y){
   }
  }
  function leave22(){
+  dismiss26();previewKey26=null
   setup22=selecting22=false;restore22=null;origin22=goal22=null
   paused=back=false;scanDist=-1;cleanUI(false);lastT=0
   stopHold();close()
@@ -26418,12 +26904,13 @@ function probeAt19(x,y){
    selectBusy22=true;go22.disabled=true;go22.textContent='准备发车…'
    try{
     if(volume){audio.set(true);audio.unlock()}
-    if(!startTrip22(origin22,p,trips22.value||'random')){toast('线路发生变化，请重新选站');return}
+    if(!startTrip22(origin22,p,trips22.value||'random',B.g)){toast('线路发生变化，请重新选站');return}
+    putBookings26(p)
     leave22();notice('终点 '+name+' · 已设置进路',3)
    }finally{if(setup22)audio.set(false);selectBusy22=false;go22.disabled=false;go22.textContent='确认并发车'}
    return
   }
-  const arrived=s.arrived22
+  const arrived=s.arrived22,retain26=!arrived&&!append&&selected.id===savedGoal22()?.id
   if(!net14.confirm(p)){toast('分路点已过，正在刷新可用线路');structural17();redraw();return}
   if(arrived){
    s.arrived22=false;s.dwell=6;s.notch=-3;s.brake=.35
@@ -26431,7 +26918,7 @@ function probeAt19(x,y){
    s.setAuto(true);routeVersion++;scanDist=-1;saveTrip()
   }
   B=board15();prior17='';browseNet(true);showPlan14()
-  toast('终点已设为 '+name)
+  toast(retain26?'已更新路线 · 终点仍为 '+name:'终点已设为 '+name)
   if(arrived)leave22()
  }
  go22.onclick=confirm22
@@ -26566,7 +27053,7 @@ function stationAxis23(route,j){
  const out=trip15.path(n,route[j+1],0).angle
  return angle18(inc+.5*angle18(out-inc))
 }
-function project16(d,at=localStop16){
+function spine26(d,at=localStop16){
  // 每个区间的两端固定，把区域站的停车标精确对准地图节点。
  // 只在本站的区间内校正停车位置，保证开图、预演和回收远方区间不会挪动光标。
  const i=floor(d/span),start=i*span,route=net14.route
@@ -26601,6 +27088,118 @@ function project16(d,at=localStop16){
  }
  return p
 }
+// V26 线路里程、车站、缩略图和大地图共用同一组分岔参数。横向为米，区域坐标为公里。
+function forkRecord26(q){
+ const {id,begin,inEnd,outBegin,exit,station,turn,lock,altD,long26}=q
+ return {id,begin,inEnd,outBegin,exit,station,turn,lock,altD,long26,fork:true}
+}
+function lateral26(q,d){
+ if(d<=q.begin||d>=q.exit)return 0
+ if(!q.offsets26){
+  const a=q.offsets26=new Float64Array(1+(q.exit-q.begin)/3)
+  for(let k=1;k<a.length;k++)a[k]=a[k-1]+3*sin(forkAngle26(q,q.begin+3*k-1.5))
+ }
+ const u=(d-q.begin)/3,k=floor(u),f=u-k,a=q.offsets26
+ if(!f)return a[k]
+ const m=q.begin+3*k
+ return mix(a[k],a[k+1],f)+1.5*f*(f-1)*(sin(forkAngle26(q,m+3))-sin(forkAngle26(q,m)))
+}
+function project16(d,at=localStop16,alt,q=atlas.get(floor(d/span))){
+ const p=spine26(d,at)
+ if(!q?.fork||q.independent||d<=q.begin||d>=q.exit)return p
+ const side=(alt??activeRoutes.get(q.id))?-1:1
+ const h=lateral26(q,d)*side*.001,a=p.angle
+ p.x-=h*sin(a);p.y+=h*cos(a)
+ p.spineAngle26=a
+ p.angle=angle18(a+side*forkAngle26(q,d))
+ return p
+}
+// 把区域边中跨越岔区的部分替换为实际的两条轨迹，既不在中央保留第三条线，也不随选择移动站点。
+function branchAtlas26(snap,route,at,goal,stops){
+ const forks26=[],tracks26=new Map(),groups=new Map()
+ const cap=goal?.step??(net14.board().anchor.step+26)
+ let j=1
+ for(const row of snap.rows){
+  if(row.id>cap)break
+  if(!row.fork||row.wild)continue
+  let q=row.fork26,options=row.options
+  if(row.passed&&(!q||!options.length)&&abs(row.id-floor(s.d/span))<=12){
+   const real=knot(row.id)
+   if(real.fork&&!real.independent){
+    q=forkRecord26(real)
+    options=allStops(row.id).map((o,index)=>({title:o.name,level:o.level,index,d:o.d,through:nonstop9(o),disabled:true}))
+   }
+  }
+  if(!q||options.length!==2)continue
+  while(j<route.length&&route[j].step<=row.id)j++
+  if(j>=route.length||route[j-1].step>=row.id)continue
+  const b=route[j],e=b.edge
+  const project=(d,k)=>({...project16(d,at,!!k,q),d})
+  const stations=options.map(o=>project(o.d,o.index))
+  const ds=[q.begin,q.exit,...options.map(o=>o.d)]
+  for(let d=q.begin+12;d<q.exit;d+=12)ds.push(d)
+  ds.sort((a,b)=>a-b)
+  const paths=[0,1].map(k=>ds.map(d=>project(d,k)))
+  const selected=Number(row.selected??!!activeRoutes.get(q.id))
+  const f={id:row.id,q,options,stations,paths,selected,lock:q.lock,locked:row.locked||row.passed,
+    after:stops.find(t=>t.id>row.id),goal,edge:e.key}
+  forks26.push(f)
+  if(!groups.has(j))groups.set(j,[])
+  groups.get(j).push(f)
+ }
+ for(const [j,group] of groups){
+  const a=route[j-1],b=route[j],e=b.edge
+  trip15.path(a,b,0)
+  const src=e.samples15,rev=e.a!==a.id,L=src.at(-1)[2]
+  const points=[]
+  let k=0
+  const value=()=>src[rev?src.length-k-1:k]
+  const km=()=>a.step*span+stationPitch+(b.step-a.step)*span*(rev?1-value()[2]/L:value()[2]/L)
+  function append(){const [x,y]=value();points.push({x,y,d:km()});k++}
+  for(const f of group){
+   while(k<src.length&&km()<f.q.begin)append()
+   while(k<src.length&&km()<=f.q.exit)k++
+   points.push(...f.paths[f.selected])
+  }
+  while(k<src.length)append()
+  tracks26.set(e.key,points)
+ }
+ return {forks26,tracks26}
+}
+// 小地图以有限的实车缓存为准，前方已预选的臂也用同一套曲线。无需逐帧重算整趟行程。
+const cacheMini26=new WeakMap()
+function activeTrack26(a,b){
+ const e=b.edge
+ let group=cacheMini26.get(e)
+ const key=[routeVersion,a.id,net14.revision,atlasData13.epoch26,floor(s.d/800)].join('/')
+ if(group?.key===key)return group.points
+ const f=[]
+ for(let i=max(a.step+1,floor(s.d/span)-4);i<min(b.step,floor(s.d/span)+6);i++){
+  const q=atlas.get(i)
+  if(!q?.fork||q.independent)continue
+  const alt=!!(atlasData13.booking26(i)?.index??activeRoutes.get(i))
+  f.push({q,alt})
+ }
+ let result=null
+ if(f.length){
+  let i=0
+  const src=e.samples15,L=src.at(-1)[2],rev=e.a!==a.id
+  const v=()=>src[rev?src.length-1-i:i],at=()=>stationPitch+span*(a.step+(b.step-a.step)*(rev?1-v()[2]/L:v()[2]/L))
+  const list=[]
+  for(const {q,alt} of f){
+   while(i<src.length&&at()<q.begin){list.push(v());i++}
+   while(i<src.length&&at()<=q.exit)i++
+   for(let d=q.begin;d<q.exit+12;d+=12){
+    const p=project16(min(q.exit,d),localStop16,alt,q)
+    list.push([p.x,p.y])
+   }
+  }
+  while(i<src.length){list.push(v());i++}
+  result=list
+ }
+ cacheMini26.set(e,{key,points:result})
+ return result
+}
 function gpsFix16(){
  const p=project16(s.d)
  return {...p,...compass16(p.angle)}
@@ -26620,7 +27219,8 @@ function degrees16(p){return String(p.bearing).padStart(3,'0')+'°'}
 // 以列车所在的区域曲线为里程轴，横向用场景内实际米数。
 // 道岔、站场和联络线共用三维轨心。到区域图的外圈才渐变为简化曲线。
 function locate18(d,world=null){
- const D=max(s.origin,d),p=project16(D),m=linePoint(d,0,0,false)
+ const D=max(s.origin,d),p=project16(D,localStop16,false),m=linePoint(d,0,0,false)
+ if(p.spineAngle26!=null)p.angle=p.spineAngle26
  const x=world?world[0]-m[0]:0,z=(world?world[2]-m[2]:0)+(d-D)
  return {x:p.x+(z*cos(p.angle)-x*sin(p.angle))*.001,y:p.y+(z*sin(p.angle)+x*cos(p.angle))*.001}
 }
@@ -26632,13 +27232,7 @@ function mapYard18(q){
   pts.push(fn(hi))
   return pts
  }
- function along(d,p){
-  if(q.fork&&activeRoutes.get(id)){
-   const b=linePoint(d,0,0,true),m=linePoint(d,0,0,false)
-   p=[m[0]+p[0]-b[0],p[1],m[2]+p[2]-b[2]]
-  }
-  return locate18(d,p)
- }
+ function along(d,p){return locate18(d,p)}
  function link(lo,hi,fn){yard.push(road(lo,hi,d=>along(d,fn(d))))}
  const sidings=depotPlan24(q)
  if(sidings)for(const a of sidings)link(D+a.z,D+a.end,d=>linePoint(d,a.x(d-D),0,false))
@@ -26679,15 +27273,11 @@ function mapYard18(q){
  }
  if(q.fork){
   const chosen=!!activeRoutes.get(id),alt=!chosen
-  const place=d=>{
-   const p=localFork18(q,alt,d),b=localFork18(q,chosen,d)
-   const m=linePoint(d,0,0,false)
-   return locate18(d,[m[0]+p[0]-b[0],m[1],m[2]+p[2]-b[2]])
-  }
+  const place=d=>locate18(d,localFork18(q,alt,d))
   const o=allStops(id)[alt?1:0]
-  const pts=road(q.begin,q.independent?forkJoin18(q)+3288:q.exit,place,18)
+  const pts=road(q.begin,q.independent?o.d:q.exit,place,12)
   labels.push({...place(o.d),name:o.name,alt,step:id})
-  return {yard,labels,decks,lanes,spur:pts,independent:q.independent}
+  return {yard,labels,decks,lanes,spur:pts,step:id,independent:q.independent}
  }
  return {yard,labels,decks,lanes}
 }
@@ -26759,7 +27349,7 @@ function cartography18(){
  for(const n of net14.route)if(n.edge?.link22)
   traces.set(n.edge.key,n.edge.samples15.map(([x,y])=>({x,y})))
  const d=floor(s.d/800)*800
- return yardMemo18={key,centers,traces,annotations,junctions,parallel25:mapPair25(d-4800,d+5600,true)}
+ return yardMemo18={key,centers,traces,annotations,junctions,parallel25:districtPair26(d-4800,d+5600)}
 }
 function plot18(ctx,X,Y,pts){
  for(let k=0;k<pts.length;k++){
@@ -26769,27 +27359,15 @@ function plot18(ctx,X,Y,pts){
 }
 function sideLines18(ctx,chart,X,Y,S){
  if(!chart)return
- function continuation(a,b,color,width){
-  const r=4+width*.52
-  ctx.save();ctx.translate(X(b.x),Y(b.y));ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x))
-  ctx.beginPath()
-  for(const x of [0,r*1.22]){
-   ctx.moveTo(x-r*.76,-r*.78);ctx.lineTo(x,0);ctx.lineTo(x-r*.76,r*.78)
-  }
-  ctx.strokeStyle='#fffdf1';ctx.lineWidth=width*.72+2.8;ctx.stroke()
-  ctx.strokeStyle=color;ctx.lineWidth=width*.72+.6;ctx.stroke();ctx.restore()
- }
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round'
  for(const u of chart.centers){
-  if(u.spur){
+  if(u.independent&&u.spur){
    ctx.beginPath()
    const pts=u.spur
    plot18(ctx,X,Y,pts)
    const width=clamp(S*.009,2.5,8)
    ctx.strokeStyle='#fffdf1ed';ctx.lineWidth=width+2;ctx.stroke()
    ctx.strokeStyle='#455e71';ctx.lineWidth=width;ctx.stroke()
-   // 独立线在测绘终点标记续行方向，不伪造与邻近车站的联络线。
-   if(u.independent&&pts.length>1)continuation(pts.at(-2),pts.at(-1),'#455e71',width)
   }
  }
  if(S>=52){
@@ -26801,16 +27379,19 @@ function sideLines18(ctx,chart,X,Y,S){
  }
 
  // 比例尺能分辨并行走廊时才分色，跨越空白区时绝不把两端直连。
- if(S>=22&&chart.parallel25.length){
-  ctx.globalAlpha=smooth(22,54,S)
+ if(S>=12&&chart.parallel25.length){
+  ctx.globalAlpha=.79+.21*smooth(14,36,S)
   for(const run of chart.parallel25){
-   const pts=run.lines[0],color=trafficTint25(run.fast),width=clamp(S*.0018,1.15,4)
+   const color=trafficTint25(run.fast),width=clamp(S*.0018,1.35,4)
    ctx.beginPath()
    for(const line of run.lines)plot18(ctx,X,Y,line)
-   ctx.strokeStyle='#fff9ee';ctx.lineWidth=clamp(S*.004,2.3,6);ctx.stroke()
+   ctx.strokeStyle='#fff9ee';ctx.lineWidth=clamp(S*.004,2.5,6);ctx.stroke()
    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
-   if(run.first*S>6000)continuation(pts[1],pts[0],color,width)
-   if(run.last*S>6000)continuation(pts.at(-2),pts.at(-1),color,width)
+   for(const stop of run.stops){
+    const x=X(stop.x),y=Y(stop.y)
+    ctx.fillStyle='#fffef3';ctx.fillRect(x-4,y-4,8,8)
+    ctx.fillStyle=color;ctx.fillRect(x-3,y-3,6,6)
+   }
   }
  }
  ctx.restore()
@@ -26963,6 +27544,15 @@ const railwayInk19=(()=>{
    const a=stops[i-1],b=stops[i]
    trace(selected,a,b,d=>linePoint(d),3,classification((a+b)*.5))
   }
+  // 实景地形图也用同一站台宽度、长度及车站法线。
+  eachPair26(lo,hi,(c,stops)=>{
+   for(const {d,from} of stops)for(const hand of [-1,1]){
+    deck(min(d,from),max(d,from),5.67,q=>{
+     const p=parallel25(q),x=(hand>0?p.gap:0)+hand*4.715
+     return [p.worldX+p.ux*x,p.y,p.z+p.uz*x]
+    })
+   }
+  })
   return {key,rails,decks,runs,selected,parallel25:mapPair25(lo,hi)}
  }
  function geometry(lo,hi){
@@ -27271,7 +27861,8 @@ const gps16=(()=>{
    const a=route[j-1],b=route[j],e=b.edge
    if(!e||b.step<index-18||a.step>index+18)continue
    if(!e.samples15)trip15.path(a,b,0)
-   const pts=e.a===a.id?e.samples15:e.samples15.slice().reverse()
+   const forked=activeTrack26(a,b)
+   const pts=forked||(e.a===a.id?e.samples15:e.samples15.slice().reverse())
    if(j===next){
     let k=1,least=Infinity
     for(let l=1;l<pts.length;l++){
@@ -27333,7 +27924,8 @@ const gps16=(()=>{
     return
    }
   }
-  const focus=s.dispatch10?route[next]:{...project16(target.d),name:target.name}
+  const nextLocal=s.dispatch10?nextStop11(1):target
+  const focus={...project16(nextLocal.d,localStop16,!!(atlasData13.booking26(nextLocal.id)?.index??nextLocal.branch)),name:nextLocal.name}
   const past=s.dispatch10?target:previous
   mark(focus,2)
   if(past&&past.name!==focus?.name&&(s.dispatch10||past.id!==target.id))mark({...project16(past.d),name:past.name},1)

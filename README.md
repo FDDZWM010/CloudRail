@@ -2,7 +2,7 @@
 
 **在随机世界中驾驶列车，享受自由探索的乐趣！**
 
-[在线驾驶](https://fddzwm010.github.io/CloudRail/) · V25 高普分线 · 支持电脑与 iPhone 横屏
+[在线驾驶](https://fddzwm010.github.io/CloudRail/) · V25.1 高普分线 · 支持电脑与 iPhone 横屏
 
 云野列车是一款 3D 像素风火车驾驶游戏。你可以开着普速客车沿河谷穿行，看旁边高架桥上的动车超过你，也可以牵引满载煤炭的货车，在雨雪中提前减速进站。
 
@@ -20,6 +20,8 @@
 - **地貌与聚落**。从平原、河谷走向山地，沿途的农田、村镇和城市随地势变化。世界由程序随机生成，里程和地形经过游戏化压缩。
 
 ## 操作
+
+用双指或滚轮对准想看的位置缩放，点「全域」查看完整路网。支线或邻线末端的双箭头表示铁路继续向当前地图绘制范围外延伸。
 
 
 | 功能 | 手机 | 键盘 |
@@ -47,4 +49,3 @@
 - [福田站动车实拍](https://commons.wikimedia.org/wiki/File:20240625_CR400AF-2079@G5618.webm)和[东京通勤列车实拍](https://commons.wikimedia.org/wiki/File:Train_at_a_train_station_in_Tokyo,_Japan.webm)
 
 早期版本还参考了 [Amtrak 的站场和铁路术语图解](https://media.amtrak.com/wp-content/uploads/2017/07/NEC-Terms-primer-v1.pdf)、[Network Rail 的伦敦桥站外立交工程](https://www.networkrailmediacentre.co.uk/news/video-new-junction-to-unlock-london-bridge-railway-bottleneck-moves-closer-to-completion-as-first-tracks-are-laid)和[香港西九龙站的分层布局](https://www.highspeed.mtr.com.hk/en/about/wek.html)。这些链接仅供查阅。游戏不加载外部影像或录音。
-

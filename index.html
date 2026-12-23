@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>云野列车 CloudRail V25｜在随机世界中驾驶列车，享受自由探索的乐趣！</title>
+<title>云野列车 CloudRail V25.1｜在随机世界中驾驶列车，享受自由探索的乐趣！</title>
 <meta name="theme-color" content="#102734">
 <meta name="description" content="在随机世界中驾驶列车，享受自由探索的乐趣！云野列车 CloudRail 是一款 3D 像素风火车驾驶游戏。选择高铁、普速客车或货运列车，在地图上规划路线，穿过城市、峡谷和雪山。">
-<meta property="og:title" content="云野列车 CloudRail V25｜在随机世界中驾驶列车，享受自由探索的乐趣！">
+<meta property="og:title" content="云野列车 CloudRail V25.1｜在随机世界中驾驶列车，享受自由探索的乐趣！">
 <meta property="og:description" content="在随机世界中驾驶列车，享受自由探索的乐趣！云野列车 CloudRail 是一款 3D 像素风火车驾驶游戏。选择高铁、普速客车或货运列车，在地图上规划路线，穿过城市、峡谷和雪山。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -1716,7 +1716,7 @@ article summary{cursor:pointer;color:var(--ice);font-size:13px;margin:8px 0}
 </div>
 </div>
 <div id="dialog" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading">
-<header class="row apart"><div><h1 id="heading">云野列车 V25</h1><p id="trainInfo" class="minor"></p></div><span data-ic="train"></span></header>
+<header class="row apart"><div><h1 id="heading">云野列车 V25.1</h1><p id="trainInfo" class="minor"></p></div><span data-ic="train"></span></header>
 <div id="journal"><div id="landDetails"></div><div class="row apart"><div id="result"></div><small id="journeylog"></small></div><div id="badges24"><span id="score24"></span><small>绿灯按限速行驶　黄灯准备停车　双黄侧向限速　红灯禁止越过</small></div><div id="stops"></div>
  <button type="button" id="planPicker12" hidden aria-haspopup="dialog" aria-controls="yardPanel12" aria-keyshortcuts="V"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5M21 19V5M7 19V5M17 19V5M1 7h4m-4 5h4m-4 5h4M19 7h4m-4 5h4m-4 5h4"/><rect x="10.5" y="3" width="3" height="18" rx="1" fill="currentColor" stroke="none"/></svg><b id="planTitle12">站台预选</b><span id="planSummary12"></span><svg class="pickMore12" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 5 5 5-5 5"/></svg></button>
  <button type="button" id="overview18" aria-keyshortcuts="O"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 21V3M12 15C12 9 4 9 4 4M12 13c0-5 8-4 8-9"/><circle cx="4" cy="4" r="1.5"/><circle cx="20" cy="4" r="1.5"/><circle cx="12" cy="20" r="1.5"/></svg><span id="view18">站场俯瞰</span><small>查看各方向铁路</small><kbd>O</kbd></button>
@@ -21559,9 +21559,10 @@ function mapPair25(lo,hi,regional=false){
   else{
    const a=parallelPoint25(d,false),b=parallelPoint25(d,true)
    if(!run||run.fast!==meta.fast){
-    run={fast:meta.fast,lines:[[],[]]};out.push(run)
+    run={fast:meta.fast,lines:[[],[]],first:abs(meta.x)};out.push(run)
    }
    if(regional){
+    run.last=abs(meta.x)
     // 中景比例尺下按车头所在股道校正横向偏移，与站场、地图光标统一。
     const p=linePoint(d),m=linePoint(d,0,0,false)
     const uv=r=>locate18(d,[m[0]+r[0]-p[0],0,m[2]+r[2]-p[2]])
@@ -22524,13 +22525,14 @@ function recoverTrip(b){
 // 不预建数百公里的网格、轨迹点、列车和沿线建筑。旧区间随车回收。
 // 铁路和河谷共用世界的二维坐标系（公里）。地势、选址和底图调用同一套地理场。
 // 栅格分辨率随视图变化，不改变海湾、分水岭、河槽和适建用地的位置。
-const geo14=(()=>{
+const geo14=(function terrain25(workerMode=false){
  const {imul,abs,floor,min,max,round,sin,cos,sqrt,log2,ceil}=Math
  const size=110,edge=size+2,span=edge+2
  const tiles=new Map(),lut=new Float32Array(65536),Z=new Float32Array(span*span)
  const mix=(a,b,t)=>a+(b-a)*t,clip=t=>min(1,max(0,t)),smooth=t=>t*t*(3-2*t)
  let world=null,C,S,A,B,W
  function clear(){
+  if(!workerMode)stopDetail25()
   for(const c of tiles.values())c.width=c.height=1
   tiles.clear();world=null
  }
@@ -22635,9 +22637,10 @@ const geo14=(()=>{
   const key=p+':'+ix+':'+iy
   let pic=tiles.get(key)
   if(pic){tiles.delete(key);tiles.set(key,pic);return pic}
-  if(tiles.size>=108){const first=tiles.keys().next().value;pic=tiles.get(first);tiles.delete(first)}
+  if(workerMode)pic=null
+  else if(tiles.size>=108){const first=tiles.keys().next().value;pic=tiles.get(first);tiles.delete(first)}
   else{pic=document.createElement('canvas');pic.width=pic.height=edge}
-  const c=pic.getContext('2d'),im=c.createImageData(edge,edge),pixels=im.data
+  const c=pic?.getContext('2d'),im=c?c.createImageData(edge,edge):new ImageData(edge,edge),pixels=im.data
   const u=1/p,detail=clip((p-1)*.42),micro=clip((p-6)*.13)
   const riverInk=clip(p*1.9),small=clip((u-.3)*.064),unit=min(u,5)
   let j=0
@@ -22707,20 +22710,87 @@ const geo14=(()=>{
    const s=light-contour
    pixels[j]+=s*1.08;pixels[j+1]+=s;pixels[j+2]+=.89*s
   }
+  if(workerMode)return im
   c.putImageData(im,0,0);tiles.set(key,pic);return pic
  }
- function draw(ctx,w,h,cx,cy,scale,seed){
+ // 平移时沿用快速底图。闲置后由一个后台线程加密当前视窗，整屏就绪才切换，
+ // 避免分块清晰度的直线接缝。小地图不触发精绘，关闭行车图时释放全部资源。
+ if(workerMode)return {prep,tile}
+ const detail25=new Map()
+ let worker=null,disabled=false,job=null,timer=0,busy=false
+ function stopDetail25(){
+  clearTimeout(timer);timer=0;job=null;busy=false
+  worker?.terminate();worker=null
+  for(const p of detail25.values())p.width=p.height=1
+  detail25.clear()
+ }
+ function fail25(){disabled=true;stopDetail25()}
+ function next25(){
+  if(!job||job.ready||busy||timer)return
+  const pt=job.missing.pop()
+  if(!pt){job.ready=true;job.redraw();return}
+  try{
+   if(!worker){
+    const code='const geo=('+terrain25.toString()+')(true);onmessage=({data:d})=>{geo.prep(d.seed);const im=geo.tile(d.x,d.y,d.p);postMessage({key:d.key,im},[im.data.buffer])}'
+    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+    try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+    worker.onerror=worker.onmessageerror=fail25
+    worker.onmessage=({data:{key,im}})=>{
+     busy=false
+     if(job?.keys.has(key)&&!detail25.has(key)){
+      const pic=document.createElement('canvas')
+      pic.width=pic.height=edge;pic.getContext('2d').putImageData(im,0,0)
+      detail25.set(key,pic)
+      if(detail25.size>128){
+       for(const [k,p] of detail25)if(!job.keys.has(k)){
+        detail25.delete(k);p.width=p.height=1;break
+       }
+      }
+     }
+     while(job?.missing.length&&detail25.has(job.missing.at(-1).key))job.missing.pop()
+     next25()
+    }
+   }
+   busy=true;worker.postMessage(pt)
+  }catch(e){fail25()}
+ }
+ function draw(ctx,w,h,cx,cy,scale,seed,redraw=null){
   prep(seed)
   if(!(w>0&&h>0&&scale>0))return
-  // 将一屏的计算量限制在约 25 万个地形点，避免超宽屏 / 手机反复缩放时超出缓存。
-  const p=2**round(log2(scale*min(.54,352/sqrt(w*h)))),r=scale/p
-  const left=cx*p-w/(2*r),top=cy*p-h/(2*r)
-  ctx.save();ctx.imageSmoothingEnabled=true
-  for(let j=floor(top/size);j<ceil((top+h/r)/size);j++)
-   for(let i=floor(left/size);i<ceil((left+w/r)/size);i++){
-    const pic=tile(i,j,p)
-    ctx.drawImage(pic,(i*size-1-left)*r,(j*size-1-top)*r,edge*r,edge*r)
+  const p=2**round(log2(scale*min(.54,352/sqrt(w*h))))
+  const layer=k=>{
+   const r=scale/k,l=cx*k-w/(2*r),t=cy*k-h/(2*r)
+   return {k,r,l,t,x0:floor(l/size),y0:floor(t/size),x1:ceil((l+w/r)/size),y1:ceil((t+h/r)/size)}
+  }
+  let v=layer(p),fine=false
+  if(redraw&&!disabled&&typeof Worker!=='undefined'){
+   const budget=w*h<520000?582:862
+   let k=2**(round(2*log2(scale*min(1.32,budget/sqrt(w*h))))/2)
+   let u=layer(k)
+   while((u.x1-u.x0)*(u.y1-u.y0)>112){k/=Math.SQRT2;u=layer(k)}
+   const tag=scale>=5&&k>p*1.2?[k,u.x0,u.x1,u.y0,u.y1].join(':'):''
+   if(tag!==(job?.tag||'')){
+    clearTimeout(timer);timer=0;job=null
+    if(tag){
+     const keys=new Set(),missing=[]
+     for(let y=u.y0;y<u.y1;y++)for(let x=u.x0;x<u.x1;x++){
+      const key=k+':'+x+':'+y
+      keys.add(key)
+      if(!detail25.has(key))missing.push({x,y,p:k,seed:world,key})
+     }
+     job={tag,keys,missing,redraw}
+     if(missing.length)timer=setTimeout(()=>{timer=0;next25()},105)
+     else job.ready=true
+    }
    }
+   if(job?.ready){v=u;fine=true}
+  }
+  const {r,l,t,x0,x1,y0,y1}=v
+  ctx.save();ctx.imageSmoothingEnabled=true
+  for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+   const pic=fine?detail25.get(v.k+':'+i+':'+j):tile(i,j,p)
+   ctx.drawImage(pic,(i*size-1-l)*r,(j*size-1-t)*r,edge*r,edge*r)
+  }
   ctx.restore()
  }
  return {sample,draw,clear}
@@ -22988,7 +23058,15 @@ const railGraph14=(()=>{
    if(options.length<3)add('via',used)
    return options
   }
-  return {seed,cx,cy,radius,nodes,edges,get,edge,neighbors,paths}
+  // 边界跟随实际生成的路网。外圈站可多出半格，缓存路网的原点也可能早于当前锚点。
+  const extent25=[cx-radius,cx+radius,cy-radius,cy+radius]
+  function cover(x,y){
+   extent25[0]=min(extent25[0],x);extent25[1]=max(extent25[1],x)
+   extent25[2]=min(extent25[2],y);extent25[3]=max(extent25[3],y)
+  }
+  for(const v of nodes.values())cover(v.x,v.y)
+  for(const e of edges)for(const pt of e.points)cover(pt[0],pt[1])
+  return {seed,cx,cy,radius,extent25,nodes,edges,get,edge,neighbors,paths}
  }
  return {build}
 })()
@@ -24274,7 +24352,8 @@ const logged19=(()=>{
    const theta=Math.atan2(b.y-a.y,b.x-a.x),span=hypot(a.x-b.x,a.y-b.y)*S
    g.save();g.translate(x,y);g.rotate(theta)
    g.transform(0,1,1,0,0,0)
-   g.globalAlpha=blend*smooth(25440,23300,s.d-d)
+   // 起点及车头附近逐步接回连续底图，避免片状历史测绘切断站区或河流。
+   g.globalAlpha=blend*smooth(25440,23300,s.d-d)*smooth(0,1250,d-s.origin)*smooth(0,1050,s.d-d)
    g.drawImage(img,-2.52*S,-span/2-.55,5.04*S,span+1.1)
    g.restore()
   }
@@ -24776,7 +24855,7 @@ function belt19(){
   g.globalCompositeOperation='destination-in';g.fillStyle=mat;g.fillRect(0,0,n,n)
   g.restore()
  }
- ctx.save();ctx.globalAlpha=smooth(5,26,S)
+ ctx.save();ctx.globalAlpha=smooth(12,85,S)
  ctx.drawImage(dst,t.mx-px,t.my-px,2*px,2*px);ctx.restore()
 }
 function probeAt19(x,y){
@@ -24867,7 +24946,12 @@ function probeAt19(x,y){
  function structural17(){
   if(netMode){
    const anchor=B.anchor,keep=selected?.id,open=armsOpen15,spot=spot15?.id,oldArm=armCandidate15,order=board14.scrollTop
+   const oldGraph=B.g
    B=board15()
+   if(B.g!==oldGraph){
+    if(all)overview()
+    else if(!following17){S=max(S,fit());bound()}
+   }
    $('atStat13').textContent=B.g.nodes.size.toLocaleString('zh-CN')+' 座车站'
    if(keep&&B.g.get(keep)&&(keep!==from14()?.id||offers[prefer]?.ids.length===1)){
     const index=prefer,offers0=offers
@@ -24950,11 +25034,7 @@ function probeAt19(x,y){
   let grid=districts17.get(key)
   if(!grid){
    if(districts17.size>=16)districts17.delete(districts17.keys().next().value)
-   const pic=document.createElement('canvas')
-   pic.width=pic.height=640
-   const c=pic.getContext('2d'),k=320/R
-   c.setTransform(k,0,0,k,320,320)
-   const random=rng(seed+71*n.id+9817)
+   const random=rng(seed+71*(n.cell25??n.id)+9817)
    const d=.095+random(.044),m=ceil(R/d),t=.8+random(.19)
    const ca=cos(n.angle),sa=sin(n.angle)
    const blocks=[]
@@ -24970,27 +25050,66 @@ function probeAt19(x,y){
     const park=random(1)>occupied
     blocks.push({x:l,y:top,park,w:r-l,h:bottom-top})
    }
+   // 取相邻区间曲线的实际里程点，转到街区局部坐标。每个地块只检查附近的短线段。
+   const seg=[]
+   if(n.cell25!=null){
+    for(const dest of B.g.neighbors(n.id)){
+     const edge=B.g.edge(n.id,dest.id),end={...dest,edge}
+     let a=0,b=0
+     for(let u=.06;u<=R+.42;u+=.06){
+      const p=trip15.path(n,end,u/edge.km)
+      const dx=p.x-n.x,dy=p.y-n.y,c=dx*ca+dy*sa,f=dy*ca-dx*sa
+      seg.push([a,b,c,f]);a=c;b=f
+     }
+    }
+   }else seg.push([-R-.3,0,R+.3,0])
    for(const b of blocks){
     const {x,y,park,w,h}=b
-    c.fillStyle=park?'#8fc480a6':random()<.27?'#ddcbbd':'#e4d6c9'
-    c.fillRect(x,y,w,h)
-    c.strokeStyle='#fffef2';c.lineWidth=.008;c.strokeRect(x,y,w,h)
+    b.color=park?'#8fc480a6':random()<.27?'#ddcbbd':'#e4d6c9'
+    b.items=[]
+    const local=seg.filter(([l,t,r,f])=>min(l,r)<=x+w+.03&&max(l,r)>=x-.03&&min(t,f)<=y+h+.03&&max(t,f)>=y-.03)
+    function clearLot(l,t,w,h){
+     const X=l+w*.5,Y=t+h*.5,margin=.012+hypot(w,h)*.5
+     return !local.some(([a,b,c,d])=>{
+      const dx=c-a,dy=d-b,k=clamp(((X-a)*dx+(Y-b)*dy)/(dx*dx+dy*dy||1))
+      return (X-a-k*dx)**2+(Y-b-k*dy)**2<margin*margin
+     })
+    }
     if(park){
-     for(let j=0;j<6;j++){c.fillStyle='#4c99664a';c.beginPath();c.arc(x+.017+random(w-.034),y+.017+random(h-.034),.008+random(.009),0,TAU);c.fill()}
+     for(let j=0;j<9;j++){
+      const a=x+.014+random(w-.028),f=y+.014+random(h-.028),r=.004+random(.006)
+      if(clearLot(a-r,f-r,2*r,2*r))b.items.push({a,f,r})
+     }
     }else{
-     const cols=w<.084||random()<.25?1:2,rows=h<.09||random()<.20?1:2
+     const cols=max(1,round(w/(.031+random(.022)))),rows=max(1,round(h/(.031+random(.022))))
      for(let j=0;j<cols*rows;j++){
-      const a=x+.009+j%cols*w/cols,f=y+.009+floor(j/cols)*h/rows
-      const width=(w/cols-.019)*(.55+random(.43)),height=(h/rows-.019)*(.52+random(.43))
-      c.fillStyle='#98908369';c.fillRect(a+.004,f+.005,width,height)
-      c.fillStyle=random(1)<.67?'#fff9f0':'#f3ede5';c.fillRect(a,f,width,height)
+      const a=x+.006+j%cols*w/cols,f=y+.006+floor(j/cols)*h/rows
+      const width=(w/cols-.012)*(.62+random(.37)),height=(h/rows-.012)*(.62+random(.37))
+      const fill=random()<.67?'#fff9f0':'#f5eee2'
+      if(clearLot(a,f,width,height))b.items.push({a,f,width,height,fill})
      }
     }
    }
-   grid={pic,R};districts17.set(key,grid)
+   grid={blocks,ca,sa};districts17.set(key,grid)
   }
-  ctx.save();ctx.translate(x,y);ctx.rotate(n.angle);ctx.globalAlpha=.91*smooth(36,95,S)
-  ctx.drawImage(grid.pic,-R*S,-R*S,2*R*S,2*R*S)
+  // 直接绘制可见街区，避免把固定大小的街区图片放大十几倍。
+  ctx.save();ctx.translate(x,y);ctx.rotate(n.angle);ctx.scale(S,S)
+  ctx.globalAlpha=.94*smooth(36,95,S)
+  for(const b of grid.blocks){
+   const dx=b.x+b.w/2,dy=b.y+b.h/2
+   const px=x+(dx*grid.ca-dy*grid.sa)*S,py=y+(dy*grid.ca+dx*grid.sa)*S,r=(b.w+b.h+.016)*S*.5
+   if(px< -r||py< -r||px>W+r||py>H+r)continue
+   ctx.fillStyle=b.color;ctx.fillRect(b.x,b.y,b.w,b.h)
+   ctx.strokeStyle='#fffef2';ctx.lineWidth=.007;ctx.strokeRect(b.x,b.y,b.w,b.h)
+   for(const o of b.items){
+    if(b.park){
+     ctx.fillStyle='#4c99664a';ctx.beginPath();ctx.arc(o.a,o.f,o.r,0,TAU);ctx.fill()
+    }else{
+     ctx.fillStyle='#998c7e6b';ctx.fillRect(o.a+.002,o.f+.0025,o.width,o.height)
+     ctx.fillStyle=o.fill;ctx.fillRect(o.a,o.f,o.width,o.height)
+    }
+   }
+  }
   ctx.restore()
  }
  // 近距离按铁路中心线取样，生态和聚落从行车场景读取。远处仍使用区域图的流域模型。
@@ -25057,8 +25176,8 @@ function probeAt19(x,y){
  function belt17(X,Y){
   if(!run15||S<36)return
   reliefMarks17(X,Y)
-  if(previous){const p=project16(previous.d);district17({...previous,...p},X,Y)}
-  for(const stop of run15.stops)district17(stop,X,Y)
+  if(previous&&!net14.node(previous.id)){const p=project16(previous.d);district17({...previous,...p},X,Y)}
+  for(const stop of run15.stops)if(!stop.node)district17(stop,X,Y)
  }
  function railDetail17(X,Y){
   if(!run15||S<62||selected||abs(cx-B.center.x)>W/S+2||abs(cy-B.center.y)>H/S+2)return
@@ -25149,16 +25268,25 @@ function probeAt19(x,y){
  function get(id){return rows[id-data.first]}
  function bounds(){
   if(netMode){
-   const a=net14.node(net14.goals.at(-1))||B
-   const r=B.radius
-   return [min(B.x-r,a.x-32),max(B.x+r,a.x+32),min(B.y-r,a.y-32),max(B.y+r,a.y+32)]
+   let [l,r,t,b]=B.g.extent25
+   // 额外保留站场、城市轮廓和当前行程的两端，不改变生成半径或可选站列表。
+   for(const p of [B.anchor,B.center,net14.node(net14.goals.at(-1))]){
+    if(!p)continue
+    l=min(l,p.x);r=max(r,p.x);t=min(t,p.y);b=max(b,p.y)
+   }
+   return [l-3,r+3,t-3,b+3]
   }
   let lo=Infinity,hi=-Infinity
   for(const a of rows){lo=min(lo,a.x);hi=max(hi,a.x)}
   return [lo,hi,rows.at(-1).y,rows[0].y]
  }
  function fit(){
-  if(netMode){const [l,r,t,b]=bounds();return max(.045,min((W-20)/(r-l),(H-20)/(b-t)))}
+  if(netMode){
+   const [l,r,t,b]=bounds()
+   // 给四角的工具、图例和可点选的站标留边，窄屏仍能看完整路网。
+   const px=min(70,W*.13),py=min(54,H*.15)
+   return max(.025,min((W-2*px)/(r-l),(H-2*py)/(b-t)))
+  }
   const [l,r,t,b]=bounds()
   return max(.065,min((W-84)/(r-l+1),(H-65)/(b-t+1)))
  }
@@ -25172,7 +25300,9 @@ function probeAt19(x,y){
  }
  function bound(){
   const [l,r,t,b]=bounds()
-  cx=clamp(cx,l-W*.23/S,r+W*.23/S);cy=clamp(cy,t-H*.09/S,b+H*.09/S)
+  // 只要视窗还与路网相交，就允许边缘站保持在手指或鼠标下方。
+  const dx=max(0,W*.5-5)/S,dy=max(0,H*.5-5)/S
+  cx=clamp(cx,l-dx,r+dx);cy=clamp(cy,t-dy,b+dy)
  }
  function redraw(){if(!frame&&inside())frame=requestAnimationFrame(paint)}
  function overview(){
@@ -25194,25 +25324,28 @@ function probeAt19(x,y){
   if(W<1||H<1)return
   dpr=min(window.devicePixelRatio||1,2,sqrt(3900000/(W*H)))
   canvas.width=round(W*dpr);canvas.height=round(H*dpr)
-  if(netMode&&selected&&oldW&&oldH&&(Math.abs(W-oldW)>150||Math.abs(H-oldH)>32)&&!all){showDest14();return}
+  if(netMode&&selected&&S<=9&&oldW&&oldH&&(Math.abs(W-oldW)>150||Math.abs(H-oldH)>32)&&!all){showDest14();return}
   if(all)overview();else{S=clamp(S,fit(),netMode?2450:2150);if(following17)pin17();else bound();redraw()}
  }
  function anchor(x,y,k,x0=x,y0=y){
-  const s=clamp(k,fit(),netMode?2450:2150)
-  if(k<fit()*1.01){overview();return}
+  if(!W||!H||!Number.isFinite(k)||!B)return
+  const floorScale=fit(),s=clamp(k,floorScale,netMode?2450:2150)
+  if(k<=floorScale&&k<S&&x===W/2&&y===H/2&&pts.size===0){overview();return}
+  if(s===S&&x===x0&&y===y0)return
   all=false
-  if(following17&&pts.size<=1&&hypot(x-W/2,y-H/2)<8){
+  if(following17&&pts.size===0&&x===W/2&&y===H/2){
    S=s;travel17(true,netMode&&S>=80);pin17();redraw();return
   }
   travel17(false)
-  cx+=(x0-W/2)/S-(x-W/2)/s
-  cy+=(y0-H/2)/S-(y-H/2)/s
+  const worldX=cx+(x0-W/2)/S,worldY=cy+(y0-H/2)/S
+  cx=worldX-(x-W/2)/s
+  cy=worldY-(y-H/2)/s
   S=s;bound();redraw()
  }
  function paint(){
   frame=0
   if(!inside()||!W||!H)return
-  ctx.setTransform(dpr,0,0,dpr,0,0)
+  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
   el.classList.toggle('fine17',S>70)
   if(mapScene19())return
   drawNet()
@@ -25371,13 +25504,16 @@ function probeAt19(x,y){
   e.preventDefault();if(!e.repeat)open();return true
  }
  function clickMap(x,y){hitNet(x,y)}
- function point(e){const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+ function point(e){
+  const b=canvas.getBoundingClientRect()
+  return [(e.clientX-b.left)*W/(b.width||W||1),(e.clientY-b.top)*H/(b.height||H||1)]
+ }
  function pos(){
   const [a,b]=pts.values()
   return !b?[...a,0]:[(a[0]+b[0])*.5,(a[1]+b[1])*.5,max(5,Math.hypot(a[0]-b[0],a[1]-b[1]))]
  }
  canvas.onpointerdown=e=>{
-  if(e.button>0)return
+  if(e.button>0||pts.size>=2||!W||!H)return
   canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,point(e));const v=pos()
   gesture={from:v,was:v,moved:pts.size>1}
  }
@@ -25385,11 +25521,10 @@ function probeAt19(x,y){
   if(!pts.has(e.pointerId))return
   pts.set(e.pointerId,point(e))
   const v=pos(),p=gesture.was,f=gesture.from
-  if(Math.hypot(v[0]-f[0],v[1]-f[1])>5)gesture.moved=true
-  if(gesture.moved){
-   if(!v[2]&&!p[2]){travel17(false);cx-=(v[0]-p[0])/S;cy-=(v[1]-p[1])/S;all=false;bound();redraw()}
-   else anchor(v[0],v[1],S*v[2]/(p[2]||v[2]),p[0],p[1])
-  }
+  if(!gesture.moved&&Math.hypot(v[0]-f[0],v[1]-f[1])<=5)return
+  gesture.moved=true
+  if(!v[2]&&!p[2]){travel17(false);cx-=(v[0]-p[0])/S;cy-=(v[1]-p[1])/S;all=false;bound();redraw()}
+  else anchor(v[0],v[1],S*v[2]/(p[2]||v[2]),p[0],p[1])
   gesture.was=v
  }
  canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>{
@@ -25431,15 +25566,32 @@ function probeAt19(x,y){
   if(road.length>1)fitRoute14([B.center,...road])
   else followNet()
  }
+ // 曲线可能绕入画面。按控制点的包围盒裁剪，已铺设的进路使用自身的测点。
+ const visibleBounds25=new WeakMap()
+ function intersects25(pts){
+  let box=visibleBounds25.get(pts)
+  if(!box){
+   let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity
+   for(const p of pts){
+    const x=p.x??p[0],y=p.y??p[1]
+    l=min(l,x);r=max(r,x);t=min(t,y);b=max(b,y)
+   }
+   box={l,r,t,b};visibleBounds25.set(pts,box)
+  }
+  const w=(W*.5+12)/S,h=(H*.5+12)/S
+  return box.l<=cx+w&&box.r>=cx-w&&box.t<=cy+h&&box.b>=cy-h
+ }
  function drawNet(){
   ctx.save()
   const covered22=scene22?.weight===1&&scene22.b.radius<scene22.reach*.64
-  if(!covered22)geo14.draw(ctx,W,H,cx,cy,S,seed)
+  if(!covered22)geo14.draw(ctx,W,H,cx,cy,S,seed,redraw)
   else {ctx.fillStyle='#d3deb9';ctx.fillRect(0,0,W,H)}
   ctx.restore()
   const X=x=>(x-cx)*S+W/2,Y=y=>(y-cy)*S+H/2
   const g=B.g,c=B.center,A=B.anchor,zoom=clamp(S/3,.22,1.6)
-  const mid=S<1.72,wide=S<.85,far=S<.48,rad=65/S
+  const mid=S<1.72,wide=S<.85,far=S<.48
+  // 外圈城镇和中心区域使用同一个比例尺。按整个城区裁剪，不只判断站标中心。
+  const rad=max(70/S,2.5)
   const wish=new Set(setup22?[]:net14.goals.map(a=>net14.node(a)?.id))
   const sel=selected?.id,preview=offers[prefer]
   const start22=setup22?origin22:null
@@ -25464,16 +25616,12 @@ function probeAt19(x,y){
 
   const plan=new Set(),prio=new Set(preview?.ids||[]),allLines=[[],[],[]],vis=[]
   const marked=setup22?-1:net14.goals.at(-1)??A.step
-  const edgeScreen=e=>{
-   if(!e)return false
-   const a=e.points[0],b=e.points.at(-1)
-   return min(a[0],b[0])-9<cx+W/2/S&&max(a[0],b[0])+9>cx-W/2/S&&min(a[1],b[1])-9<cy+H/2/S&&max(a[1],b[1])+9>cy-H/2/S
-  }
   const chart=!setup22&&S>=12?cartography18():null
   const linked22=new Map()
   if(typeof setup22==='undefined'||!setup22)for(const n of net14.route){
    if(n.edge?.link22)linked22.set(n.edge.key,n.edge)
   }
+  const edgeScreen=e=>e&&intersects25((e.link22?e:linked22.get(e.key))?.samples15||chart?.traces.get(e.key)||e.points)
   const poly=e=>{
    if(!e.link22&&linked22.has(e.key))e=linked22.get(e.key)
    if(e.link22){
@@ -25509,9 +25657,15 @@ function probeAt19(x,y){
    if(!nearStops22.has(v.id)&&(abs(v.x-cx)>W/(2*S)+rad||abs(v.y-cy)>H/(2*S)+rad))continue
    const {x,y}=pos22(v)
    vis.push({v,x,y})
-   if(S<1.26||v.level<3||S>55)continue
+   if(S>36&&!covered22){
+    const other=g.neighbors(v.id)[0]
+    const angle=other?Math.atan2(other.y-v.y,other.x-v.x):0
+    district17({...v,angle,cell25:Math.imul(v.i,9011)+v.j},X,Y)
+   }
+   if(S<1.26||v.level<3||S>=76)continue
    const size=clamp((v.level-1.5)*S*.88,1.8,80)
    ctx.save();ctx.translate(x,y);ctx.rotate(hash(v.i*19+v.j*39+315)*2.6)
+   ctx.globalAlpha=1-smooth(36,76,S)
    ctx.fillStyle='#d39f7470'
    ctx.beginPath();ctx.ellipse(0,0,size*1.21,size*.82,0,0,TAU);ctx.fill()
    if(size>6.3){
@@ -25542,6 +25696,12 @@ function probeAt19(x,y){
    stroke(col,w,dash)
   }
   const sq=Math.sqrt(zoom)
+  // 比例尺足够大时把铁路用地留出来，避免远方城镇的房屋或道路压在轨道上。
+  if(S>170&&!covered22){
+   ctx.save();ctx.globalAlpha=smooth(170,360,S)
+   for(let k=0;k<3;k++)trace(allLines[k],'#d0cbbd',max(6,S*(k===2?.022:.015)),0)
+   ctx.restore()
+  }
   trace(allLines[0],far?'#906d4180':'#9f6837',max(.45,1.48*zoom),wide?0:1.6,wide?[]:[5.4*sq,3.4*sq])
   trace(allLines[1],far?'#365a658a':wide?'#3d636bcc':'#416472',max(.44,1.68*zoom),wide?0:1.9*sq)
   trace(allLines[2],'#123d50',max(.92,3.48*zoom),wide?.69:2*sq)
@@ -26609,19 +26769,27 @@ function plot18(ctx,X,Y,pts){
 }
 function sideLines18(ctx,chart,X,Y,S){
  if(!chart)return
+ function continuation(a,b,color,width){
+  const r=4+width*.52
+  ctx.save();ctx.translate(X(b.x),Y(b.y));ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x))
+  ctx.beginPath()
+  for(const x of [0,r*1.22]){
+   ctx.moveTo(x-r*.76,-r*.78);ctx.lineTo(x,0);ctx.lineTo(x-r*.76,r*.78)
+  }
+  ctx.strokeStyle='#fffdf1';ctx.lineWidth=width*.72+2.8;ctx.stroke()
+  ctx.strokeStyle=color;ctx.lineWidth=width*.72+.6;ctx.stroke();ctx.restore()
+ }
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round'
  for(const u of chart.centers){
   if(u.spur){
    ctx.beginPath()
    const pts=u.spur
-   if(u.independent){
-    const a=pts[0],b=pts.at(-1)
-    const grad=ctx.createLinearGradient(X(a.x),Y(a.y),X(b.x),Y(b.y))
-    grad.addColorStop(0,'#455e71');grad.addColorStop(.74,'#455e71');grad.addColorStop(1,'#455e7100')
-    ctx.strokeStyle=grad
-   }else ctx.strokeStyle='#455e71'
    plot18(ctx,X,Y,pts)
-   ctx.lineWidth=clamp(S*.009,2.5,8);ctx.stroke()
+   const width=clamp(S*.009,2.5,8)
+   ctx.strokeStyle='#fffdf1ed';ctx.lineWidth=width+2;ctx.stroke()
+   ctx.strokeStyle='#455e71';ctx.lineWidth=width;ctx.stroke()
+   // 独立线在测绘终点标记续行方向，不伪造与邻近车站的联络线。
+   if(u.independent&&pts.length>1)continuation(pts.at(-2),pts.at(-1),'#455e71',width)
   }
  }
  if(S>=52){
@@ -26634,19 +26802,15 @@ function sideLines18(ctx,chart,X,Y,S){
 
  // 比例尺能分辨并行走廊时才分色，跨越空白区时绝不把两端直连。
  if(S>=22&&chart.parallel25.length){
-  // 区域图的轨道示意在缓存边缘并入干线颜色，不把细节显示边界画成断头线。
-  const p=project16(s.d),x=X(p.x),y=Y(p.y)
-  const fade=color=>{
-   const g=ctx.createRadialGradient(x,y,1.96*S,x,y,4.1*S)
-   g.addColorStop(0,color);g.addColorStop(1,color+'00')
-   return g
-  }
-  ctx.globalAlpha=smooth(22,64,S)
+  ctx.globalAlpha=smooth(22,54,S)
   for(const run of chart.parallel25){
+   const pts=run.lines[0],color=trafficTint25(run.fast),width=clamp(S*.0018,1.15,4)
    ctx.beginPath()
-   for(const pts of run.lines)plot18(ctx,X,Y,pts)
-   ctx.strokeStyle=fade('#fff9ee');ctx.lineWidth=clamp(S*.004,2.3,6);ctx.stroke()
-   ctx.strokeStyle=fade(trafficTint25(run.fast));ctx.lineWidth=clamp(S*.0018,1.15,4);ctx.stroke()
+   for(const line of run.lines)plot18(ctx,X,Y,line)
+   ctx.strokeStyle='#fff9ee';ctx.lineWidth=clamp(S*.004,2.3,6);ctx.stroke()
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+   if(run.first*S>6000)continuation(pts[1],pts[0],color,width)
+   if(run.last*S>6000)continuation(pts.at(-2),pts.at(-1),color,width)
   }
  }
  ctx.restore()
